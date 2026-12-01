@@ -1,4 +1,4 @@
-﻿// Function to switch theme
+// Function to switch theme
 function switchTheme(theme) {
     var checkSwitchTheme = document.getElementById('checkSwitchTheme');
 

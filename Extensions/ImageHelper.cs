@@ -1,4 +1,4 @@
-﻿using SkiaSharp;
+using SkiaSharp;
 using System.Text.RegularExpressions;
 
 namespace ELabel.Extensions

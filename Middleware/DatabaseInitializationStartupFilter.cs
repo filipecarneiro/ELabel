@@ -1,4 +1,4 @@
-﻿using ELabel.Controllers;
+using ELabel.Controllers;
 
 namespace ELabel.Middleware
 {

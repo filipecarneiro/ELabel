@@ -1,4 +1,4 @@
-﻿using ELabel.Extensions;
+using ELabel.Extensions;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;

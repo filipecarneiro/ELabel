@@ -1,4 +1,4 @@
-﻿namespace ELabel.Models
+namespace ELabel.Models
 {
     public class Producer
     {

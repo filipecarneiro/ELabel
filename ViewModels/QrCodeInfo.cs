@@ -1,4 +1,4 @@
-﻿using Net.Codecrete.QrCodeGenerator;
+using Net.Codecrete.QrCodeGenerator;
 using System.ComponentModel.DataAnnotations;
 
 namespace ELabel.ViewModels

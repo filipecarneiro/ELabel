@@ -1,4 +1,4 @@
-﻿//
+//
 // QR code generator library (.NET)
 // https://github.com/manuelbl/QrCodeGenerator
 //

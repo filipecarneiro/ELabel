@@ -1,4 +1,4 @@
-﻿namespace ELabel.Resources
+namespace ELabel.Resources
 {
     //This is a dummy class only, but currently it is required
     //It also must be named like your .resx files

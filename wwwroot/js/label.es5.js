@@ -1,4 +1,4 @@
-﻿// Function to switch theme
+// Function to switch theme
 'use strict';
 
 function switchTheme(theme) {

@@ -1,4 +1,4 @@
-﻿using ELabel.Models;
+using ELabel.Models;
 
 namespace ELabel.ViewModels
 {

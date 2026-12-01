@@ -1,4 +1,4 @@
-﻿using ELabel.Extensions;
+using ELabel.Extensions;
 using ELabel.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Diagnostics;

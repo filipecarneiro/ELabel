@@ -1,4 +1,4 @@
-﻿namespace ELabel.Extensions
+namespace ELabel.Extensions
 {
     public static class StringHelper
     {

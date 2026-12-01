@@ -1,4 +1,4 @@
-﻿using ELabel.Models;
+using ELabel.Models;
 using System.ComponentModel.DataAnnotations;
 
 namespace ELabel.ViewModels

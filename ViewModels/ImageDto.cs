@@ -1,4 +1,4 @@
-﻿namespace ELabel.ViewModels
+namespace ELabel.ViewModels
 {
     public class ImageDto
     {
