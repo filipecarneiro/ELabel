@@ -65,7 +65,6 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 });
 
 //builder.Services.AddTransient<UrlResolver>();
-builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 builder.Services.AddTransient<DatabaseInitializationController>();
 builder.Services.AddTransient<IStartupFilter, DatabaseInitializationStartupFilter>();

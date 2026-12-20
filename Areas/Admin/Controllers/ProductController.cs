@@ -1,6 +1,6 @@
-using AutoMapper;
 using ELabel.Data;
 using ELabel.Extensions;
+using ELabel.Mappings;
 using ELabel.Models;
 using ELabel.ViewModels;
 using Ganss.Excel;
@@ -18,14 +18,12 @@ namespace ELabel.Areas.Admin.Controllers
     public class ProductController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private readonly IMapper _mapper;
         private readonly Producer _producer;
         private readonly ILogger<ProductController> _logger;
 
-        public ProductController(ApplicationDbContext context, IMapper mapper, IOptions<Producer> producerConfiguration, ILogger<ProductController> logger)
+        public ProductController(ApplicationDbContext context, IOptions<Producer> producerConfiguration, ILogger<ProductController> logger)
         {
             _context = context;
-            _mapper = mapper;
             _producer = producerConfiguration.Value;
             _logger = logger;
         }
@@ -131,7 +129,7 @@ namespace ELabel.Areas.Admin.Controllers
             ViewBag.UniqueWineSugarContents = _context.Product.AsNoTracking().Select(p => p.WineInformation.SugarContent).Where(i => i.HasValue).Distinct().OrderBy(i => i).ToList();
             ViewBag.UniqueWineAppellations = _context.Product.AsNoTracking().Select(p => p.WineInformation.Appellation).Where(i => !string.IsNullOrWhiteSpace(i)).Distinct().OrderBy(i => i).ToList();
 
-            return View(_mapper.Map<IEnumerable<WineProductDetailsDto>>(query.ToList()));
+            return View(query.ToList().Select(product => product.ToDetailsDto()).ToList());
         }
 
         // GET: Product/Details/5
@@ -155,7 +153,7 @@ namespace ELabel.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            WineProductDetailsDto wineProductDetailsDto = _mapper.Map<WineProductDetailsDto>(product);
+            WineProductDetailsDto wineProductDetailsDto = product.ToDetailsDto();
 
             string baseUrl = UrlHelper.GetBaseUrl(Request);
             string labelUrl = product.GetAbsoluteLabelUrl(baseUrl, useRedirectUrl: true, useExternalShortUrl: true);
@@ -212,10 +210,7 @@ namespace ELabel.Areas.Admin.Controllers
         {
             if (ModelState.IsValid)
             {
-                Product product = _mapper.Map<Product>(wineProductCreateDto);
-                product.Id = Guid.NewGuid();
-                product.Kind = ProductKind.Wine;
-                //product.NutritionInformation = new NutritionInformation();
+                Product product = wineProductCreateDto.ToProduct();
 
                 _context.Add(product);
                 await _context.SaveChangesAsync();
@@ -244,7 +239,7 @@ namespace ELabel.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            WineProductEditDto wineProductEditDto = _mapper.Map<WineProductEditDto>(product);
+            WineProductEditDto wineProductEditDto = product.ToEditDto();
 
             ViewBag.Ingredients = GetAvailableIngredientsList();
             ViewBag.ProducerName = _producer.Name;
@@ -293,7 +288,7 @@ namespace ELabel.Areas.Admin.Controllers
             {
                 try
                 {
-                    _mapper.Map(wineProductEditDto, product);
+                    wineProductEditDto.ApplyTo(product);
                     _context.Update(product);
 
                     await StageProductIngredientsAsync(product.Id, wineProductEditDto.ProductIngredients);
@@ -367,7 +362,7 @@ namespace ELabel.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            return View(_mapper.Map<WineProductDetailsDto>(product));
+            return View(product.ToDetailsDto());
         }
 
         // POST: Product/Delete/5
@@ -429,7 +424,7 @@ namespace ELabel.Areas.Admin.Controllers
                 }
                 else
                 {
-                    _mapper.Map(productIngredientDto, productIngredient);
+                    productIngredient.IngredientId = productIngredientDto.IngredientId;
                     productIngredient.Order = ++order;
                     _context.Entry(productIngredient).State = EntityState.Modified;
                 }
@@ -497,7 +492,7 @@ namespace ELabel.Areas.Admin.Controllers
                                       .OrderBy(p => p.Name)
                                       .ToListAsync();
 
-            List<ProductExcelDto> products = _mapper.Map<List<ProductExcelDto>>(query);
+            List<ProductExcelDto> products = query.Select(product => product.ToExcelDto()).ToList();
 
             // TODO: Use UrlResolver, with Dependency Injection, to add the current Url
             string baseUrl = UrlHelper.GetBaseUrl(Request);
@@ -579,7 +574,7 @@ namespace ELabel.Areas.Admin.Controllers
             {
                 foreach (ProductExcelDto importedProduct in importedProducts)
                 {
-                    Product product = _mapper.Map<Product>(importedProduct);
+                    Product product = importedProduct.ToProduct();
                     product.Images.Clear();
                     product.ProductIngredients.Clear();
 

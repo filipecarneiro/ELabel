@@ -1,4 +1,3 @@
-using AutoMapper;
 using ELabel.Data;
 using ELabel.Extensions;
 using ELabel.Models;

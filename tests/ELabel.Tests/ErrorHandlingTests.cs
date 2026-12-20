@@ -1,4 +1,3 @@
-using AutoMapper;
 using ELabel.Areas.Admin.Controllers;
 using ELabel.Data;
 using ELabel.Extensions;
@@ -73,7 +72,7 @@ namespace ELabel.Tests
         {
             using (ApplicationDbContext context = _database.CreateContext())
             {
-                IngredientController controller = new(context, NewMapper(), NullLogger<IngredientController>.Instance);
+                IngredientController controller = new(context, NullLogger<IngredientController>.Instance);
 
                 await controller.Create(new IngredientDto
                 {
@@ -91,8 +90,6 @@ namespace ELabel.Tests
         }
 
         private static QrCodeController NewQrCodeController() => new(NullLogger<QrCodeController>.Instance);
-
-        private static IMapper NewMapper() => new MapperConfiguration(config => config.AddProfile<AutoMapperProfile>()).CreateMapper();
 
         public void Dispose() => _database.Dispose();
     }

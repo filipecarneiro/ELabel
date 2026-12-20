@@ -1,6 +1,6 @@
-using AutoMapper;
 using ELabel.Data;
 using ELabel.Extensions;
+using ELabel.Mappings;
 using ELabel.Models;
 using ELabel.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -14,13 +14,11 @@ namespace ELabel.Controllers
     public class LabelController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private readonly IMapper _mapper;
         private readonly Producer _producer;
 
-        public LabelController(ApplicationDbContext context, IMapper mapper, IOptions<Producer> producerConfiguration)
+        public LabelController(ApplicationDbContext context, IOptions<Producer> producerConfiguration)
         {
             _context = context;
-            _mapper = mapper;
             _producer = producerConfiguration.Value;
         }
 
@@ -70,7 +68,7 @@ namespace ELabel.Controllers
                 return null;
             }
 
-            LabelDto labelDto = _mapper.Map<LabelDto>(product);
+            LabelDto labelDto = product.ToLabelDto();
 
             if(labelDto.FoodBusinessOperator != null && String.IsNullOrWhiteSpace(labelDto.FoodBusinessOperator.Name))
             {

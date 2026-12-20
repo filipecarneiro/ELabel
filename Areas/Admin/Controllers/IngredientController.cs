@@ -1,6 +1,6 @@
-using AutoMapper;
 using ELabel.Data;
 using ELabel.Extensions;
+using ELabel.Mappings;
 using ELabel.Models;
 using ELabel.ViewModels;
 using Ganss.Excel;
@@ -15,13 +15,11 @@ namespace ELabel.Areas.Admin.Controllers
     public class IngredientController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private readonly IMapper _mapper;
         private readonly ILogger<IngredientController> _logger;
 
-        public IngredientController(ApplicationDbContext context, IMapper mapper, ILogger<IngredientController> logger)
+        public IngredientController(ApplicationDbContext context, ILogger<IngredientController> logger)
         {
             _context = context;
-            _mapper = mapper;
             _logger = logger;
         }
 
@@ -102,7 +100,7 @@ namespace ELabel.Areas.Admin.Controllers
 
             ViewBag.TopFiveCategories = _context.Ingredient.GroupBy(x => x.Category).Select(group => new { Category = group.Key, Count = group.Count() }).OrderByDescending(x => x.Count).Take(5).Select(g => g.Category).ToList();
 
-            return View(_mapper.Map<IEnumerable<IngredientDto>>(query.ToList()));
+            return View(query.ToList().Select(ingredient => ingredient.ToDto()).ToList());
         }
 
         // GET: Ingredient/Details/5
@@ -120,7 +118,7 @@ namespace ELabel.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            IngredientDto ingredientDto = _mapper.Map<IngredientDto>(ingredient);
+            IngredientDto ingredientDto = ingredient.ToDto();
 
             return View(ingredientDto);
         }
@@ -144,7 +142,7 @@ namespace ELabel.Areas.Admin.Controllers
 
             if (ModelState.IsValid)
             {
-                Ingredient ingredient = _mapper.Map<Ingredient>(ingredientDto);
+                Ingredient ingredient = ingredientDto.ToIngredient();
                 ingredient.Custom = true;
 
                 _context.Add(ingredient);
@@ -168,7 +166,7 @@ namespace ELabel.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            IngredientDto ingredientDto = _mapper.Map<IngredientDto>(ingredient);
+            IngredientDto ingredientDto = ingredient.ToDto();
 
             return View(ingredientDto);
         }
@@ -191,7 +189,7 @@ namespace ELabel.Areas.Admin.Controllers
             {
                 try
                 {
-                    Ingredient ingredient = _mapper.Map<Ingredient>(ingredientDto);
+                    Ingredient ingredient = ingredientDto.ToIngredient();
                     // ingredient.Custom = true;
 
                     _context.Update(ingredient);
@@ -229,7 +227,7 @@ namespace ELabel.Areas.Admin.Controllers
             }
 
             ViewBag.UsedBy = await _context.FindProductsUsingIngredientAsync(ingredient.Id);
-            return View(_mapper.Map<IngredientDto>(ingredient));
+            return View(ingredient.ToDto());
         }
 
         // POST: Ingredient/Delete/5
@@ -252,7 +250,7 @@ namespace ELabel.Areas.Admin.Controllers
             {
                 ModelState.AddModelError("CustomError", "This ingredient is still on the labels below. Remove it from those products first.");
                 ViewBag.UsedBy = usedBy;
-                return View(_mapper.Map<IngredientDto>(ingredient));
+                return View(ingredient.ToDto());
             }
 
             _context.Ingredient.Remove(ingredient);
@@ -287,7 +285,7 @@ namespace ELabel.Areas.Admin.Controllers
                                       .ThenBy(i => i.Category)
                                       .ToListAsync();
 
-            List<IngredientExcelDto> ingredients = _mapper.Map<List<IngredientExcelDto>>(query);
+            List<IngredientExcelDto> ingredients = query.Select(ingredient => ingredient.ToExcelDto()).ToList();
 
             byte[] byteArray;
             var excelMapper = new ExcelMapper();
@@ -354,7 +352,7 @@ namespace ELabel.Areas.Admin.Controllers
             {
                 foreach (IngredientExcelDto importedIngredient in importedIngredients)
                 {
-                    Ingredient ingredient = _mapper.Map<Ingredient>(importedIngredient);
+                    Ingredient ingredient = importedIngredient.ToIngredient();
 
                     if (ingredient.Id == Guid.Empty)
                     {
