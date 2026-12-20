@@ -4,7 +4,7 @@ author = "Filipe Carneiro"
 copyright = "Open-source <a class=\"text-muted text-decoration-none\" href=\"https://github.com/filipecarneiro/ELabel/blob/main/LICENSE.txt\">MIT Licensed</a>."
 
 theme = 'hugo-bootstrap-theme'
-languageCode = 'en-us'
+locale = 'en-us'
 
 disableKinds = ['taxonomy', 'term']
 
@@ -68,3 +68,16 @@ listTagFilter = false
 [[module.mounts]]
   source = "static"
   target = "static"
+# Declaring any content mount drops Hugo's default one, so content/ is listed too.
+[[module.mounts]]
+  source = "content"
+  target = "content"
+[[module.mounts]]
+  source = "../README.md"
+  target = "content/readme.md"
+
+# The root README has no front matter, so its page title is set here.
+[[cascade]]
+  title = "Open E-Label - GitHub project"
+  [cascade.target]
+    path = "/readme"

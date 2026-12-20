@@ -138,7 +138,7 @@ When you see something like `Now listening on: http://[::]:8080` on the log, ope
 
 ## 🙋 Contributing
 
-Contributions are welcome! Please read our [contributing guidelines](CONTRIBUTING.md) before getting started.
+Contributions are welcome! Please read our [contributing guidelines](https://github.com/filipecarneiro/ELabel/blob/main/CONTRIBUTING.md) before getting started.
 
 ### Translation
 
@@ -155,4 +155,4 @@ Check the current [localization statistics](https://app.lokalise.com/statistics/
 
 ## ⚖️ License
 
-Open E-Label is open-source under the MIT license. See the [LICENSE file](LICENSE.txt) for more information.
+Open E-Label is open-source under the MIT license. See the [LICENSE file](https://github.com/filipecarneiro/ELabel/blob/main/LICENSE.txt) for more information.
