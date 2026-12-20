@@ -10,7 +10,7 @@ using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using System.Globalization;
 using System.Net;
-using IPNetwork = Microsoft.AspNetCore.HttpOverrides.IPNetwork;
+using IPNetwork = System.Net.IPNetwork;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -59,7 +59,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     { 
         foreach (string knownNetwork in knownNetworks.Split(','))
         {
-            options.KnownNetworks.Add(IPNetwork.Parse(knownNetwork));
+            options.KnownIPNetworks.Add(IPNetwork.Parse(knownNetwork));
         }
     }
 });

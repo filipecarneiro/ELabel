@@ -93,7 +93,8 @@ namespace ELabel.Extensions
 
             if (resize)
             {
-                bitmap = bitmap.Resize(new SKImageInfo(width, height), SKFilterQuality.High);
+                // Mitchell cubic is what SkiaSharp maps the removed SKFilterQuality.High to.
+                bitmap = bitmap.Resize(new SKImageInfo(width, height), new SKSamplingOptions(SKCubicResampler.Mitchell));
             }
 
             SKData data = bitmap.Encode(SKEncodedImageFormat.Webp, quality);
