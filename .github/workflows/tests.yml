@@ -23,5 +23,8 @@ jobs:
         with:
           dotnet-version: 10.0.x
 
+      - name: Check the formatting
+        run: dotnet format whitespace ELabel.sln --verify-no-changes
+
       - name: Test
         run: dotnet test --solution ELabel.sln

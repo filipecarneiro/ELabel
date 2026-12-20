@@ -25,5 +25,16 @@ namespace ELabel.Tests
 
             Assert.True(smokeTest > 0 && scan > smokeTest && push > scan, "The workflow must smoke test, then scan, then push.");
         }
+
+        [Fact]
+        public void The_tests_workflow_fails_on_unformatted_code_before_testing()
+        {
+            string workflow = File.ReadAllText(Path.Combine(PipelineTests.RepositoryRoot(), ".github", "workflows", "tests.yml"));
+
+            int format = workflow.IndexOf("dotnet format whitespace ELabel.sln --verify-no-changes", StringComparison.Ordinal);
+            int test = workflow.IndexOf("dotnet test", StringComparison.Ordinal);
+
+            Assert.True(format > 0 && test > format, "The formatting check must run, and run before the tests.");
+        }
     }
 }
