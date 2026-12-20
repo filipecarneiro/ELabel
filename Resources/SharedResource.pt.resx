@@ -146,11 +146,6 @@
 		<value>Não beba ao conduzir um carro, moto ou operar máquinas</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Egg" xml:space="preserve">
-		<value>Ovo</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
 		<value>Etiqueta eletrónica fornecida por</value>
 		<comment>Footer</comment>
@@ -209,26 +204,6 @@
 	<data name="Metatartaric acid" xml:space="preserve">
 		<value>Ácido metatartárico</value>
 		<comment>Stabiliser</comment>
-	</data>
-	<data name="Milk" xml:space="preserve">
-		<value>Leite</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk casein" xml:space="preserve">
-		<value>Caseína do leite</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk products" xml:space="preserve">
-		<value>Produtos lácteos</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk protein" xml:space="preserve">
-		<value>Proteínas do leite</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
 	</data>
 	<data name="Nutrition Information" xml:space="preserve">
 		<value>Declaração Nutricional</value>
@@ -322,11 +297,6 @@
 	<data name="Sugar" xml:space="preserve">
 		<value>Açúcar</value>
 		<comment>EnrichmentSubstance</comment>
-	</data>
-	<data name="Sulphites" xml:space="preserve">
-		<value>Sulfitos</value>
-		<comment>Preservative</comment>
-		<comment>1</comment>
 	</data>
 	<data name="Tartaric acid" xml:space="preserve">
 		<value>Ácido tartárico</value>

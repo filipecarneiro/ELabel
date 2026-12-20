@@ -146,11 +146,6 @@
 		<value>Nepite pri vedení vozidla, motocykla alebo obsluhe strojov</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Egg" xml:space="preserve">
-		<value>Vajce</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
 		<value>Elektronický štítok poskytuje</value>
 		<comment>Footer</comment>
@@ -209,26 +204,6 @@
 	<data name="Metatartaric acid" xml:space="preserve">
 		<value>Kyselina metavínna</value>
 		<comment>Stabiliser</comment>
-	</data>
-	<data name="Milk" xml:space="preserve">
-		<value>Mlieko</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk casein" xml:space="preserve">
-		<value>Mliečny kazeín</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk products" xml:space="preserve">
-		<value>Mliečne výrobky</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk protein" xml:space="preserve">
-		<value>Mliečna bielkovina</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
 	</data>
 	<data name="Nutrition Information" xml:space="preserve">
 		<value>Výživové údaje</value>
@@ -322,11 +297,6 @@
 	<data name="Sugar" xml:space="preserve">
 		<value>Cukor</value>
 		<comment>EnrichmentSubstance</comment>
-	</data>
-	<data name="Sulphites" xml:space="preserve">
-		<value>Siričitany</value>
-		<comment>Preservative</comment>
-		<comment>1</comment>
 	</data>
 	<data name="Tartaric acid" xml:space="preserve">
 		<value>Kyselina vínna</value>

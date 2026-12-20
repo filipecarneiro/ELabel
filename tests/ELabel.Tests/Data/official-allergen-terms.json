@@ -1,0 +1,29 @@
+{
+  "source": "Delegated Regulation (EU) 2019/33, Annex I Part A (Article 41(1)), consolidated version CELEX 02019R0033-20250118",
+  "read": "2026-12-20 on eur-lex.europa.eu, each language's row from that language's version; the terms are taken out of their quotation marks and the words joining them. No Irish version exists",
+  "terms": {
+    "bg": {"sulphites": ["сулфити", "серен диоксид"], "eggs": ["яйце", "яйчен протеин", "яйчен продукт", "яйчен лизозим", "яйчен албумин"], "milk": ["мляко", "млечни продукти", "млечен казеин", "млечен протеин"]},
+    "es": {"sulphites": ["sulfitos", "dióxido de azufre"], "eggs": ["huevo", "proteína de huevo", "ovoproducto", "lisozima de huevo", "ovoalbúmina"], "milk": ["leche", "productos lácteos", "caseína de leche", "proteína de leche"]},
+    "cs": {"sulphites": ["siřičitany", "oxid siřičitý"], "eggs": ["vejce", "vaječná bílkovina", "výrobky z vajec", "vaječný lysozym", "vaječný albumin"], "milk": ["mléko", "výrobky z mléka", "mléčný kasein", "mléčná bílkovina"]},
+    "da": {"sulphites": ["sulfitter", "svovldioxid"], "eggs": ["æg", "ægprotein", "ægprodukt", "æglysozym", "ægalbumin"], "milk": ["mælk", "mælkeprodukt", "mælkecasein", "mælkeprotein"]},
+    "de": {"sulphites": ["Sulfite", "Schwefeldioxid"], "eggs": ["Ei", "Eiprotein", "Eiprodukt", "Lysozym aus Ei", "Albumin aus Ei"], "milk": ["Milch", "Milcherzeugnis", "Kasein aus Milch", "Milchprotein"]},
+    "et": {"sulphites": ["sulfitid", "vääveldioksiid"], "eggs": ["muna", "munaproteiin", "munatooted", "munalüsosüüm", "munaalbumiin"], "milk": ["piim", "piimatooted", "piimakaseiin", "piimaproteiin"]},
+    "el": {"sulphites": ["θειώδη", "διοξείδιο του θείου", "ανυδρίτης του θειώδους οξέος"], "eggs": ["αυγό", "πρωτεΐνη αυγού", "προϊόν αυγού", "λυσοζύμη αυγού", "αλβουμίνη αυγού"], "milk": ["γάλα", "προϊόντα γάλακτος", "καζεΐνη γάλακτος", "πρωτεΐνη γάλακτος"]},
+    "en": {"sulphites": ["sulphites", "sulfites", "sulphur dioxide", "sulfur dioxide"], "eggs": ["egg", "egg protein", "egg product", "egg lysozyme", "egg albumin"], "milk": ["milk", "milk products", "milk casein", "milk protein"]},
+    "fr": {"sulphites": ["sulfites", "anhydride sulfureux"], "eggs": ["œuf", "protéine de l'œuf", "produit de l'œuf", "lysozyme de l'œuf", "albumine de l'œuf"], "milk": ["lait", "produits du lait", "caséine du lait", "protéine du lait"]},
+    "hr": {"sulphites": ["sulfiti", "sumporov dioksid"], "eggs": ["jaje", "bjelančevine iz jaja", "proizvodi od jaja", "lizozim iz jaja", "albumin iz jaja"], "milk": ["mlijeko", "mliječni proizvodi", "kazein iz mlijeka", "mliječne bjelančevine"]},
+    "it": {"sulphites": ["solfiti", "anidride solforosa"], "eggs": ["uovo", "proteina dell'uovo", "derivati dell'uovo", "lisozima da uovo", "ovoalbumina"], "milk": ["latte", "derivati del latte", "caseina del latte", "proteina del latte"]},
+    "lv": {"sulphites": ["sulfīti", "sēra dioksīds"], "eggs": ["olas", "olu olbaltumviela", "olu produkts", "olu lizocīms", "olu albumīns"], "milk": ["piens", "piena produkts", "piena kazeīns", "piena olbaltumviela"]},
+    "lt": {"sulphites": ["sulfitai", "sieros dioksidas"], "eggs": ["kiaušiniai", "kiaušinių baltymai", "kiaušinių produktai", "kiaušinių lizocimas", "kiaušinių albuminas"], "milk": ["pienas", "pieno produktai", "pieno kazeinas", "pieno baltymai"]},
+    "hu": {"sulphites": ["szulfitok", "kén-dioxid"], "eggs": ["tojás", "tojásból származó fehérje", "tojástermék", "tojásból származó lizozim", "tojásból származó albumin"], "milk": ["tej", "tejtermékek", "tejkazein", "tejfehérje"]},
+    "mt": {"sulphites": ["sulfiti", "diossidu tal-kubrit"], "eggs": ["bajd", "proteina tal-bajd", "prodott tal-bajd", "liżożima tal-bajd", "albumina tal-bajd"], "milk": ["ħalib", "prodotti tal-ħalib", "kaseina tal-ħalib", "proteina tal-ħalib"]},
+    "nl": {"sulphites": ["sulfieten", "zwaveldioxide"], "eggs": ["ei", "eiproteïne", "eiderivaat", "eilysozym", "eialbumine"], "milk": ["melk", "melkderivaat", "melkcaseïne", "melkproteïnen"]},
+    "pl": {"sulphites": ["siarczyny", "dwutlenek siarki", "ditlenek siarki"], "eggs": ["jajo", "białko jaja", "produkty z jaj", "lizozym z jaja", "albumina z jaja"], "milk": ["mleko", "produkty mleczne", "kazeina z mleka", "białko mleka"]},
+    "pt": {"sulphites": ["sulfitos", "dióxido de enxofre"], "eggs": ["ovo", "proteína de ovo", "produto de ovo", "lisozima de ovo", "albumina de ovo"], "milk": ["leite", "produtos de leite", "caseína de leite", "proteína de leite"]},
+    "ro": {"sulphites": ["sulfiți", "dioxid de sulf"], "eggs": ["ouă", "proteine din ouă", "produse din ouă", "lizozimă din ouă", "albumină din ouă"], "milk": ["lapte", "produse din lapte", "cazeină din lapte", "proteine din lapte"]},
+    "sk": {"sulphites": ["siričitany", "oxid siričitý"], "eggs": ["vajce", "vaječná bielkovina", "výrobok z vajec", "vaječný lyzozým", "vaječný albumín"], "milk": ["mlieko", "výrobky z mlieka", "mliečne výrobky", "mliečny kazeín", "mliečna bielkovina"]},
+    "sl": {"sulphites": ["sulfiti", "žveplov dioksid"], "eggs": ["jajce", "jajčne beljakovine", "proizvod iz jajc", "jajčni lizocim", "jajčni albumin"], "milk": ["mleko", "proizvod iz mleka", "mlečni kazein", "mlečne beljakovine"]},
+    "fi": {"sulphites": ["sulfiittia", "sulfiitteja", "rikkidioksidia"], "eggs": ["kananmunaa", "kananmunaproteiinia", "kananmunatuotetta", "lysotsyymiä (kananmunasta)", "kananmuna-albumiinia"], "milk": ["maitoa", "maitotuotteita", "kaseiinia (maidosta)", "maitoproteiinia"]},
+    "sv": {"sulphites": ["sulfiter", "svaveldioxid"], "eggs": ["ägg", "äggprotein", "äggprodukt", "ägglysozym", "äggalbumin"], "milk": ["mjölk", "mjölkprodukter", "mjölkkasein", "mjölkprotein"]}
+  }
+}

@@ -146,11 +146,6 @@
 		<value>Nie pij podczas prowadzenia samochodu, motocykla lub obsługiwania maszyn</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Egg" xml:space="preserve">
-		<value>Jajko</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
 		<value>Etykieta elektroniczna dostarczona przez</value>
 		<comment>Footer</comment>
@@ -209,26 +204,6 @@
 	<data name="Metatartaric acid" xml:space="preserve">
 		<value>Kwas metawinowy</value>
 		<comment>Stabiliser</comment>
-	</data>
-	<data name="Milk" xml:space="preserve">
-		<value>Mleko</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk casein" xml:space="preserve">
-		<value>Kazeina mleczna</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk products" xml:space="preserve">
-		<value>Przetwory mleczne</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk protein" xml:space="preserve">
-		<value>Białko mleka</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
 	</data>
 	<data name="Nutrition Information" xml:space="preserve">
 		<value>Deklaracja żywieniowa</value>
@@ -322,11 +297,6 @@
 	<data name="Sugar" xml:space="preserve">
 		<value>Cukier</value>
 		<comment>EnrichmentSubstance</comment>
-	</data>
-	<data name="Sulphites" xml:space="preserve">
-		<value>Siarczyny</value>
-		<comment>Preservative</comment>
-		<comment>1</comment>
 	</data>
 	<data name="Tartaric acid" xml:space="preserve">
 		<value>Kwas winowy</value>

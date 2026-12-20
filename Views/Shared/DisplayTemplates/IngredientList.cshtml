@@ -75,18 +75,12 @@
                 }
                 else
                 {
-                    // Localization with string in database
-                    string? localizedName = ingredient.LocalizableStrings.GetLocalized(@System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName);
+                    // The law's name wins over the producer's translation; the database and then the resx name every other ingredient.
+                    string language = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
+                    string? localizedName = ELabel.Localization.IngredientNames.FindIngredientName(Glossary, ingredient.Name, language)
+                                            ?? ingredient.LocalizableStrings.GetLocalized(language);
 
-                    if (String.IsNullOrEmpty(localizedName))
-                    {
-                        // Localization with shared resources
-                        ingredientText = Localizer[ingredient.Name].Value;
-                    }
-                    else
-                    {
-                        ingredientText = localizedName;
-                    }
+                    ingredientText = String.IsNullOrEmpty(localizedName) ? Localizer[ingredient.Name].Value : localizedName;
                 }
 
                 string ingredientSpan = $"<span class='ingredient{(ingredient.Allergen ? " fw-bold" : "")}'>{ingredientText}</span>";

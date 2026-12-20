@@ -146,11 +146,6 @@
 		<value>Ne pijte dok vozite automobil, motocikl ili upravljajte strojevima</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Egg" xml:space="preserve">
-		<value>Jaje</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
 		<value>Elektronička naljepnica koju pruža</value>
 		<comment>Footer</comment>
@@ -209,26 +204,6 @@
 	<data name="Metatartaric acid" xml:space="preserve">
 		<value>Metatarinska kiselina</value>
 		<comment>Stabiliser</comment>
-	</data>
-	<data name="Milk" xml:space="preserve">
-		<value>Mlijeko</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk casein" xml:space="preserve">
-		<value>Kazein za mlijeko</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk products" xml:space="preserve">
-		<value>Mliječni proizvodi</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk protein" xml:space="preserve">
-		<value>Mliječna bjelančevina</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
 	</data>
 	<data name="Nutrition Information" xml:space="preserve">
 		<value>Nutritivna deklaracija</value>
@@ -322,11 +297,6 @@
 	<data name="Sugar" xml:space="preserve">
 		<value>Šećer</value>
 		<comment>EnrichmentSubstance</comment>
-	</data>
-	<data name="Sulphites" xml:space="preserve">
-		<value>Sulfiti</value>
-		<comment>Preservative</comment>
-		<comment>1</comment>
 	</data>
 	<data name="Tartaric acid" xml:space="preserve">
 		<value>Vinska kiselina</value>

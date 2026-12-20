@@ -146,11 +146,6 @@
 		<value>Drick inte när du kör bil, motorcykel eller använder maskiner</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Egg" xml:space="preserve">
-		<value>Ägg</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
 		<value>Elektronisk etikett tillhandahålls av</value>
 		<comment>Footer</comment>
@@ -209,26 +204,6 @@
 	<data name="Metatartaric acid" xml:space="preserve">
 		<value>Metavinsyra</value>
 		<comment>Stabiliser</comment>
-	</data>
-	<data name="Milk" xml:space="preserve">
-		<value>Mjölk</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk casein" xml:space="preserve">
-		<value>Mjölkkasein</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk products" xml:space="preserve">
-		<value>Mjölkprodukter</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
-	</data>
-	<data name="Milk protein" xml:space="preserve">
-		<value>Mjölkprotein</value>
-		<comment>ClarifyingAgent</comment>
-		<comment>1</comment>
 	</data>
 	<data name="Nutrition Information" xml:space="preserve">
 		<value>Näringsdeklaration</value>
@@ -322,11 +297,6 @@
 	<data name="Sugar" xml:space="preserve">
 		<value>Socker</value>
 		<comment>EnrichmentSubstance</comment>
-	</data>
-	<data name="Sulphites" xml:space="preserve">
-		<value>Sulfiter</value>
-		<comment>Preservative</comment>
-		<comment>1</comment>
 	</data>
 	<data name="Tartaric acid" xml:space="preserve">
 		<value>Vinsyra</value>

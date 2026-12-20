@@ -15,6 +15,9 @@ namespace ELabel.Localization
 
         /// <summary>The form of the term in that language, or null when the glossary lacks it.</summary>
         string? Find(string term, string language, GlossaryForm form);
+
+        /// <summary>The term with its source and languages, or null when the glossary lacks it.</summary>
+        GlossaryTerm? FindTerm(string term);
     }
 
     public static class GlossaryExtensions
@@ -101,6 +104,8 @@ namespace ELabel.Localization
 
         public string? Find(string term, string language, GlossaryForm form) =>
             Entry(term, language)?.Forms.GetValueOrDefault(form);
+
+        public GlossaryTerm? FindTerm(string term) => Terms.GetValueOrDefault(term);
 
         private GlossaryEntry? Entry(string term, string language) =>
             Terms.TryGetValue(term, out GlossaryTerm? found) ? found.Languages.GetValueOrDefault(language) : null;

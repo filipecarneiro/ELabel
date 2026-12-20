@@ -157,6 +157,22 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("de", "Kasein aus Milch")]
+        [InlineData("pt", "caseína de leite")]
+        [InlineData("en", "milk casein")]
+        public async Task An_allergen_takes_the_name_annex_i_gives_it_over_its_stored_translation(string language, string casein)
+        {
+            Product product = await AddProductAsync("HTTP-ALLERGEN-24");
+            await AddIngredientAsync(product, "Milk casein", IngredientCategory.ClarifyingAgent, allergen: true, new LocalizableStrings { Portuguese = "caseína" });
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-ALLERGEN-24");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<span class='ingredient fw-bold'>{casein}</span>", page);
+        }
+
+        [Theory]
         [InlineData("de", WineType.Sparkling, "mild")]
         [InlineData("de", WineType.White, "süß")]
         [InlineData("pt", WineType.Sparkling, "doce")]
@@ -226,14 +242,14 @@ namespace ELabel.IntegrationTests
             return AntiforgeryToken().Match(page).Groups[1].Value;
         }
 
-        private async Task AddIngredientAsync(Product product, string name, IngredientCategory category)
+        private async Task AddIngredientAsync(Product product, string name, IngredientCategory category, bool allergen = false, LocalizableStrings? translations = null)
         {
             using IServiceScope scope = _factory.Services.CreateScope();
             ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
             if (context.ProductIngredient.Any(pi => pi.ProductId == product.Id))
                 return;
 
-            Ingredient ingredient = new() { Id = Guid.NewGuid(), Name = name, Category = category, Allergen = false, Custom = true, LocalizableStrings = new() };
+            Ingredient ingredient = new() { Id = Guid.NewGuid(), Name = name, Category = category, Allergen = allergen, Custom = true, LocalizableStrings = translations ?? new() };
             context.Ingredient.Add(ingredient);
             context.ProductIngredient.Add(new ProductIngredient { Id = Guid.NewGuid(), ProductId = product.Id, IngredientId = ingredient.Id });
             await context.SaveChangesAsync(Token);
