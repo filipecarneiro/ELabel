@@ -7,6 +7,7 @@ using Ganss.Excel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace ELabel.Areas.Admin.Controllers
 {
@@ -49,11 +50,11 @@ namespace ELabel.Areas.Admin.Controllers
             if (!string.IsNullOrWhiteSpace(filterText))
             {
                 filterText = filterText.Trim().ToLower();
-                ushort filterUShort;
+                ushort? filterENumber = ParseENumber(filterText);
 
                 query = query.Where(t => t.Name.Contains(filterText, StringComparison.InvariantCultureIgnoreCase) ||
                                           EnumHelper.GetDisplayName(t.Category)?.ToLower() == filterText ||
-                                          t.ENumber != null && ushort.TryParse(filterText, out filterUShort) && t.ENumber == filterUShort ||
+                                          filterENumber != null && t.ENumber == filterENumber ||
                                           "allergen" == filterText && t.Allergen == true ||
                                           "custom" == filterText && t.Custom == true
                                          
@@ -256,6 +257,16 @@ namespace ELabel.Areas.Admin.Controllers
             _context.Ingredient.Remove(ingredient);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        /// <summary>Reads "300", "E300" or "e 300" as the E number 300.</summary>
+        internal static ushort? ParseENumber(string filterText)
+        {
+            string digits = filterText.Trim();
+            if (digits.StartsWith('e') || digits.StartsWith('E'))
+                digits = digits[1..].TrimStart();
+
+            return ushort.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out ushort eNumber) ? eNumber : null;
         }
 
         private async Task ValidateUniqueNameAsync(IngredientDto ingredientDto)
