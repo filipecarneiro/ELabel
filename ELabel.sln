@@ -9,6 +9,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ELabel.Tests", "tests\ELabel.Tests\ELabel.Tests.csproj", "{4DB94073-95EA-4B8B-9749-16C6087AA9FE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ELabel.IntegrationTests", "tests\ELabel.IntegrationTests\ELabel.IntegrationTests.csproj", "{8CB913B9-59AF-4343-B85B-ACC3F19E0A00}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -23,12 +25,17 @@ Global
 		{4DB94073-95EA-4B8B-9749-16C6087AA9FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4DB94073-95EA-4B8B-9749-16C6087AA9FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4DB94073-95EA-4B8B-9749-16C6087AA9FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8CB913B9-59AF-4343-B85B-ACC3F19E0A00}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8CB913B9-59AF-4343-B85B-ACC3F19E0A00}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8CB913B9-59AF-4343-B85B-ACC3F19E0A00}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8CB913B9-59AF-4343-B85B-ACC3F19E0A00}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{4DB94073-95EA-4B8B-9749-16C6087AA9FE} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{8CB913B9-59AF-4343-B85B-ACC3F19E0A00} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {3F0B2C34-302B-4B1F-99A8-F06CEC5F64F5}

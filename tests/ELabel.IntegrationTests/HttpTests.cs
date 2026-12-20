@@ -1,0 +1,200 @@
+using ELabel.Data;
+using ELabel.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
+using System.Net;
+using System.Text.RegularExpressions;
+
+namespace ELabel.IntegrationTests
+{
+    [Collection(ELabelCollection.Name)]
+    public partial class HttpTests
+    {
+        private const string LoginPath = "/Identity/Account/Login";
+
+        private readonly ELabelFactory _factory;
+
+        public HttpTests(ELabelFactory factory)
+        {
+            _factory = factory;
+        }
+
+        private static CancellationToken Token => TestContext.Current.CancellationToken;
+
+        [Fact]
+        public async Task The_app_is_healthy_once_it_reaches_the_database()
+        {
+            HttpResponseMessage response = await NewClient().GetAsync("/healthz", Token);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Theory]
+        [InlineData("/Identity/Account/Register")]
+        [InlineData("/Identity/Account/Manage")]
+        [InlineData("/Identity/Account/LoginWith2fa")]
+        [InlineData("/DatabaseInitialization/InitializeDatabase")]
+        public async Task Pages_that_were_open_to_anyone_are_gone(string path)
+        {
+            HttpResponseMessage response = await NewClient().GetAsync(path, Token);
+
+            Assert.True(response.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.Redirect, $"{path} answered {response.StatusCode}");
+            if (response.StatusCode == HttpStatusCode.Redirect)
+                Assert.StartsWith(LoginPath, response.Headers.Location!.PathAndQuery);
+        }
+
+        [Theory]
+        [InlineData("/Admin/Product")]
+        [InlineData("/Admin/Ingredient/Create")]
+        [InlineData("/Admin/Product/Export")]
+        public async Task The_admin_needs_a_signed_in_user(string path)
+        {
+            HttpResponseMessage response = await NewClient().GetAsync(path, Token);
+
+            Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+            Assert.StartsWith(LoginPath, response.Headers.Location!.PathAndQuery);
+        }
+
+        [Fact]
+        public async Task The_admin_signs_in_and_reaches_the_admin()
+        {
+            HttpClient client = NewClient();
+
+            HttpResponseMessage login = await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/Admin/Product", Token)).StatusCode);
+        }
+
+        [Fact]
+        public async Task A_return_url_to_another_site_falls_back_to_the_admin()
+        {
+            HttpResponseMessage login = await PostLoginAsync(NewClient(), DatabaseInitializer.AdminName, ELabelFactory.AdminPassword, "https://evil.example/");
+
+            Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
+            Assert.Equal("/Admin/", login.Headers.Location!.OriginalString);
+        }
+
+        [Fact]
+        public async Task Repeated_wrong_passwords_lock_the_account()
+        {
+            const string userName = "locked-user";
+            using (IServiceScope scope = _factory.Services.CreateScope())
+            {
+                UserManager<IdentityUser> users = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+                await users.CreateAsync(new IdentityUser { UserName = userName }, "Locked-User-Password1");
+            }
+
+            HttpClient client = NewClient();
+            string token = await GetLoginTokenAsync(client);
+            for (int attempt = 0; attempt < IdentitySetup.MaxFailedLoginAttempts; attempt++)
+                await PostLoginAsync(client, token, userName, "wrong-Password1", null);
+
+            HttpResponseMessage locked = await PostLoginAsync(client, token, userName, "Locked-User-Password1", null);
+
+            Assert.Equal(HttpStatusCode.OK, locked.StatusCode);
+            Assert.Contains("Too many failed attempts", await locked.Content.ReadAsStringAsync(Token));
+        }
+
+        [Fact]
+        public async Task A_label_is_public_and_found_by_its_sku()
+        {
+            Product product = await AddProductAsync("HTTP-TEST-24");
+
+            HttpResponseMessage response = await NewClient().GetAsync("/l/HTTP-TEST-24", Token);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Contains(product.Name, await response.Content.ReadAsStringAsync(Token));
+        }
+
+        [Theory]
+        [InlineData(LoginPath)]
+        [InlineData("/l/HTTP-HEADERS-24")]
+        [InlineData("/page-that-does-not-exist")]
+        public async Task Responses_leave_https_and_the_server_name_to_the_proxy(string path)
+        {
+            await AddProductAsync("HTTP-HEADERS-24");
+
+            HttpResponseMessage response = await NewClient().GetAsync(path, Token);
+
+            Assert.False(response.Headers.Contains("Strict-Transport-Security"));
+            Assert.False(response.Headers.Contains("Server"));
+            if (response.Headers.TryGetValues("X-Frame-Options", out IEnumerable<string>? frameOptions))
+                Assert.Single(frameOptions);
+        }
+
+        [Fact]
+        public async Task The_error_page_speaks_to_visitors()
+        {
+            HttpResponseMessage response = await NewClient().GetAsync("/Home/Error/500", Token);
+
+            string page = await response.Content.ReadAsStringAsync(Token);
+            Assert.DoesNotContain("ASPNETCORE_ENVIRONMENT", page);
+            Assert.Contains("site administrator", page);
+        }
+
+        private HttpClient NewClient() => _factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+
+        private static async Task<HttpResponseMessage> PostLoginAsync(HttpClient client, string userName, string password, string? returnUrl = null)
+        {
+            return await PostLoginAsync(client, await GetLoginTokenAsync(client), userName, password, returnUrl);
+        }
+
+        private static async Task<HttpResponseMessage> PostLoginAsync(HttpClient client, string token, string userName, string password, string? returnUrl)
+        {
+            string path = returnUrl == null ? LoginPath : $"{LoginPath}?ReturnUrl={Uri.EscapeDataString(returnUrl)}";
+            FormUrlEncodedContent form = new(new Dictionary<string, string>
+            {
+                ["Input.Username"] = userName,
+                ["Input.Password"] = password,
+                ["__RequestVerificationToken"] = token
+            });
+
+            return await client.PostAsync(path, form, Token);
+        }
+
+        private static async Task<string> GetLoginTokenAsync(HttpClient client)
+        {
+            string page = await client.GetStringAsync(LoginPath, Token);
+
+            return AntiforgeryToken().Match(page).Groups[1].Value;
+        }
+
+        private async Task<Product> AddProductAsync(string sku)
+        {
+            using IServiceScope scope = _factory.Services.CreateScope();
+            ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            Product? existing = context.Product.FirstOrDefault(p => p.Logistics.Sku == sku);
+            if (existing != null)
+                return existing;
+
+            Product product = new()
+            {
+                Id = Guid.NewGuid(),
+                Name = $"Integration Reserva {sku}",
+                Kind = ProductKind.Wine,
+                Volume = 0.75f,
+                WineInformation = new WineInformation(),
+                PackagingGases = PackagingGases.None,
+                NutritionInformation = new NutritionInformation(),
+                ResponsibleConsumption = new ResponsibleConsumption(),
+                Certifications = new Certifications(),
+                FoodBusinessOperator = new FoodBusinessOperator(),
+                Logistics = new Logistics { Sku = sku },
+                Portability = new Portability(),
+                CreatedOn = DateTime.UtcNow,
+                CreatedBy = "integration-test",
+                UpdatedOn = DateTime.UtcNow,
+                UpdatedBy = "integration-test"
+            };
+            context.Add(product);
+            await context.SaveChangesAsync(Token);
+
+            return product;
+        }
+
+        [GeneratedRegex("name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"")]
+        private static partial Regex AntiforgeryToken();
+    }
+}
