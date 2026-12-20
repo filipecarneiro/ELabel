@@ -24,13 +24,14 @@ namespace ELabel.Middleware
                 {
                     services.GetRequiredService<ApplicationDbContext>().Database.Migrate();
 
-                    string adminPassword = Environment.GetEnvironmentVariable("ELABEL_ADMIN_PASSWORD") ?? "Admin";
+                    string adminPassword = DatabaseInitializer.ReadAdminPassword(services.GetRequiredService<IConfiguration>());
                     services.GetRequiredService<DatabaseInitializer>().EnsureAdminAsync(adminPassword).GetAwaiter().GetResult();
                 }
                 catch (Exception ex)
                 {
                     var logger = services.GetRequiredService<ILogger<DatabaseInitializationStartupFilter>>();
-                    logger.LogError(ex, "An error occurred while initializing the database.");
+                    logger.LogCritical(ex, "The database could not be initialized; the app stops");
+                    throw;
                 }
             }
         }

@@ -98,6 +98,7 @@ Commission Delegated Regulations:
 To build the Open E-Label project using Visual Studio, follow these steps:
 
 1. Clone this repository to a local folder
+1. Set the admin password, which the app requires to start: `dotnet user-secrets set ADMIN_PASSWORD "<your password>"` (or the environment variable `ELABEL_ADMIN_PASSWORD`)
 1. Open `ELabel.sln` solution with Visual Studio
 1. Build and start the project
 
@@ -112,7 +113,7 @@ mkdir elabel && cd elabel
 wget https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docker-compose.yml
 ```
 
-2 Write your passwords to an .env file (change to your own passwords!):
+2 Write your passwords to an .env file (change to your own passwords!). The app does not start without `ADMIN_PASSWORD`:
 
 ```shell
 echo "MSSQL_SA_PASSWORD=MyStrongPassword" >> .env
