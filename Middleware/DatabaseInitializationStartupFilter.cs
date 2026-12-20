@@ -1,4 +1,5 @@
-using ELabel.Controllers;
+using ELabel.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace ELabel.Middleware
 {
@@ -21,12 +22,13 @@ namespace ELabel.Middleware
 
                 try
                 {
-                    var databaseInitializationController = services.GetRequiredService<DatabaseInitializationController>();
-                    databaseInitializationController.InitializeDatabase().Wait();
+                    services.GetRequiredService<ApplicationDbContext>().Database.Migrate();
+
+                    string adminPassword = Environment.GetEnvironmentVariable("ELABEL_ADMIN_PASSWORD") ?? "Admin";
+                    services.GetRequiredService<DatabaseInitializer>().EnsureAdminAsync(adminPassword).GetAwaiter().GetResult();
                 }
                 catch (Exception ex)
                 {
-                    // Handle exceptions appropriately, e.g., log or throw
                     var logger = services.GetRequiredService<ILogger<DatabaseInitializationStartupFilter>>();
                     logger.LogError(ex, "An error occurred while initializing the database.");
                 }

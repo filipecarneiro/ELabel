@@ -1,4 +1,3 @@
-using ELabel.Controllers;
 using ELabel.Data;
 using ELabel.Middleware;
 using ELabel.Models;
@@ -73,7 +72,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 
 //builder.Services.AddTransient<UrlResolver>();
 
-builder.Services.AddTransient<DatabaseInitializationController>();
+builder.Services.AddTransient<DatabaseInitializer>();
 builder.Services.AddTransient<IStartupFilter, DatabaseInitializationStartupFilter>();
 
 // Configure supported cultures and localization options

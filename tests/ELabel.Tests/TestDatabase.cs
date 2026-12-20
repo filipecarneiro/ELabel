@@ -1,8 +1,10 @@
 using ELabel.Data;
 using ELabel.Models;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace ELabel.Tests
 {
@@ -28,6 +30,24 @@ namespace ELabel.Tests
                 .Options;
 
             return new ApplicationDbContext(options, new HttpContextAccessor());
+        }
+
+        /// <summary>
+        /// Identity services over this database, configured as the app configures them.
+        /// </summary>
+        public ServiceProvider CreateIdentityServices()
+        {
+            ServiceCollection services = new();
+            services.AddLogging();
+            services.AddDataProtection();
+            services.AddHttpContextAccessor();
+            services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(_connection));
+            services.AddIdentity<IdentityUser, IdentityRole>()
+                    .AddEntityFrameworkStores<ApplicationDbContext>()
+                    .AddDefaultTokenProviders();
+            services.AddTransient<DatabaseInitializer>();
+
+            return services.BuildServiceProvider();
         }
 
         public async Task<Product> AddProductAsync(string name, ushort? vintage = null, string? sku = null, ulong? ean = null)
