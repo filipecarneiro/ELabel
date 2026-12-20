@@ -274,6 +274,11 @@ namespace ELabel.Areas.Admin.Controllers
                 ModelState.AddModelError("CustomError", "Redirect link is not an absolute url! Write a link with 'https://...'");
             }
 
+            if (await _context.IsSkuInUseAsync(wineProductEditDto.Logistics.Sku, id))
+            {
+                ModelState.AddModelError("Logistics.Sku", $"SKU '{wineProductEditDto.Logistics.Sku}' is already used by another product. Each label needs its own SKU (for example, add the vintage: 0849-25).");
+            }
+
             if (ModelState.IsValid)
             {
                 try
@@ -451,6 +456,16 @@ namespace ELabel.Areas.Admin.Controllers
             return _context.Product.Where(e => e.Name == name && e.Volume == volume && e.WineInformation.Vintage == wineVintage).AsNoTracking().FirstOrDefault()?.Id;
         }
 
+        internal static List<string> FindRepeatedSkus(IEnumerable<ProductExcelDto> products)
+        {
+            return products.Select(p => p.Logistics?.Sku)
+                           .Where(sku => !string.IsNullOrWhiteSpace(sku))
+                           .GroupBy(sku => sku!)
+                           .Where(group => group.Count() > 1)
+                           .Select(group => group.Key)
+                           .ToList();
+        }
+
         private SelectList GetAvailableIngredientsList()
         {
             var ingredients = _context.Ingredient
@@ -536,7 +551,7 @@ namespace ELabel.Areas.Admin.Controllers
                 try
                 {
                     ExcelMapper excelMapper = new ExcelMapper(memoryStream);
-                    importedProducts = excelMapper.Fetch<ProductExcelDto>("Products");
+                    importedProducts = excelMapper.Fetch<ProductExcelDto>("Products").ToList();
                 }
                 catch (Exception e)
                 {
@@ -548,6 +563,13 @@ namespace ELabel.Areas.Admin.Controllers
             if (importedProducts == null || !importedProducts.Any())
             {
                 ModelState.AddModelError("CustomError", "Empty excel!");
+                return View(importFileUpload);
+            }
+
+            List<string> repeatedSkus = FindRepeatedSkus(importedProducts);
+            if (repeatedSkus.Count > 0)
+            {
+                ModelState.AddModelError("CustomError", $"The file repeats the SKU {string.Join(", ", repeatedSkus)}. Each product needs its own SKU; nothing was imported.");
                 return View(importFileUpload);
             }
 
@@ -564,6 +586,12 @@ namespace ELabel.Areas.Admin.Controllers
                         Guid? existingId = FindProductId(product.Name, product.Volume, product.WineInformation.Vintage);
 
                         product.Id = existingId == null ? Guid.NewGuid() : existingId.Value;
+                    }
+
+                    if (await _context.IsSkuInUseAsync(product.Logistics.Sku, product.Id))
+                    {
+                        ModelState.AddModelError("CustomError", $"SKU '{product.Logistics.Sku}' of '{product.Name}' is already used by another product; nothing was imported.");
+                        return View(importFileUpload);
                     }
 
                     if (ProductExists(product.Id))

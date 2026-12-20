@@ -67,6 +67,13 @@ namespace ELabel.Data
                 .WithMany(e => e.Products)
                 .UsingEntity<ProductIngredient>();
 
+            // The public label URL resolves by SKU, so two products must never share one.
+            modelBuilder.Entity<Product>().OwnsOne(
+                product => product.Logistics, builder =>
+                {
+                    builder.HasIndex(logistics => logistics.Sku).IsUnique();
+                });
+
             modelBuilder.Entity<Ingredient>().OwnsOne(
                 ingredient => ingredient.LocalizableStrings, builder =>
                 {

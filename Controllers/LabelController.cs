@@ -33,7 +33,7 @@ namespace ELabel.Controllers
                 return NotFound();
             }
 
-            Guid? id = FindProductId(code);
+            Guid? id = await _context.FindLabelProductIdAsync(code, HttpContext.RequestAborted);
 
             if (id == null)
             {
@@ -53,34 +53,6 @@ namespace ELabel.Controllers
             }
 
             return View(labelDto);
-        }
-
-        private Guid? FindProductId(string? code)
-        {
-            Guid? id = _context.Product.Where(p => p.Logistics.Sku == code).AsNoTracking().FirstOrDefault()?.Id;
-
-            if (id is not null)
-                return id;
-
-            ulong ean;
-            if (ulong.TryParse(code, out ean))
-            { 
-                id = _context.Product.Where(p => p.Logistics.Ean == ean).AsNoTracking().FirstOrDefault()?.Id;
-
-                if (id is not null)
-                    return id;
-            }
-
-            Guid guid;
-            if (Guid.TryParse(code, out guid))
-            {
-                id = _context.Product.Where(p => p.Id == guid).AsNoTracking().FirstOrDefault()?.Id;
-
-                if (id is not null)
-                    return id;
-            }
-
-            return null;
         }
 
         private async Task<LabelDto?> GetLabelAsync(Guid id)

@@ -15,8 +15,8 @@
             <p class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Product").FirstOrDefault()?.Description</p>
             <hr />
 
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            @Html.ValidationMessage("CustomError", new { @class = "text-danger" })
+            @* The form is long: list every error here, not only at its field. *@
+            <div asp-validation-summary="All" class="text-danger"></div>
             <input type="hidden" asp-for="Id" />
             
             <div class="mb-3">

@@ -17,7 +17,7 @@ namespace ELabel.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.10")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -372,134 +372,87 @@ namespace ELabel.Data.Migrations
                 {
                     b.OwnsOne("ELabel.Models.LocalizableStrings", "LocalizableStrings", b1 =>
                         {
-                            b1.Property<Guid>("IngredientId")
-                                .HasColumnType("uniqueidentifier");
+                            b1.Property<Guid>("IngredientId");
 
                             b1.Property<string>("Bulgarian")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("bg")
-                                .HasAnnotation("Relational:JsonPropertyName", "bg");
+                                .HasJsonPropertyName("bg");
 
                             b1.Property<string>("Croatian")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("hr")
-                                .HasAnnotation("Relational:JsonPropertyName", "hr");
+                                .HasJsonPropertyName("hr");
 
                             b1.Property<string>("Czech")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("cs")
-                                .HasAnnotation("Relational:JsonPropertyName", "cs");
+                                .HasJsonPropertyName("cs");
 
                             b1.Property<string>("Danish")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("da")
-                                .HasAnnotation("Relational:JsonPropertyName", "da");
+                                .HasJsonPropertyName("da");
 
                             b1.Property<string>("Dutch")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("nl")
-                                .HasAnnotation("Relational:JsonPropertyName", "nl");
+                                .HasJsonPropertyName("nl");
 
                             b1.Property<string>("English")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("en")
-                                .HasAnnotation("Relational:JsonPropertyName", "en");
+                                .HasJsonPropertyName("en");
 
                             b1.Property<string>("Estonian")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("et")
-                                .HasAnnotation("Relational:JsonPropertyName", "et");
+                                .HasJsonPropertyName("et");
 
                             b1.Property<string>("Finnish")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("fi")
-                                .HasAnnotation("Relational:JsonPropertyName", "fi");
+                                .HasJsonPropertyName("fi");
 
                             b1.Property<string>("French")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("fr")
-                                .HasAnnotation("Relational:JsonPropertyName", "fr");
+                                .HasJsonPropertyName("fr");
 
                             b1.Property<string>("German")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("de")
-                                .HasAnnotation("Relational:JsonPropertyName", "de");
+                                .HasJsonPropertyName("de");
 
                             b1.Property<string>("Greek")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("el")
-                                .HasAnnotation("Relational:JsonPropertyName", "el");
+                                .HasJsonPropertyName("el");
 
                             b1.Property<string>("Hungarian")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("hu")
-                                .HasAnnotation("Relational:JsonPropertyName", "hu");
+                                .HasJsonPropertyName("hu");
 
                             b1.Property<string>("Irish")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("ga")
-                                .HasAnnotation("Relational:JsonPropertyName", "ga");
+                                .HasJsonPropertyName("ga");
 
                             b1.Property<string>("Italian")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("it")
-                                .HasAnnotation("Relational:JsonPropertyName", "it");
+                                .HasJsonPropertyName("it");
 
                             b1.Property<string>("Latvian")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("lv")
-                                .HasAnnotation("Relational:JsonPropertyName", "lv");
+                                .HasJsonPropertyName("lv");
 
                             b1.Property<string>("Lithuanian")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("lt")
-                                .HasAnnotation("Relational:JsonPropertyName", "lt");
+                                .HasJsonPropertyName("lt");
 
                             b1.Property<string>("Maltese")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("mt")
-                                .HasAnnotation("Relational:JsonPropertyName", "mt");
+                                .HasJsonPropertyName("mt");
 
                             b1.Property<string>("Polish")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("pl")
-                                .HasAnnotation("Relational:JsonPropertyName", "pl");
+                                .HasJsonPropertyName("pl");
 
                             b1.Property<string>("Portuguese")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("pt")
-                                .HasAnnotation("Relational:JsonPropertyName", "pt");
+                                .HasJsonPropertyName("pt");
 
                             b1.Property<string>("Romanian")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("ro")
-                                .HasAnnotation("Relational:JsonPropertyName", "ro");
+                                .HasJsonPropertyName("ro");
 
                             b1.Property<string>("Slovak")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("sk")
-                                .HasAnnotation("Relational:JsonPropertyName", "sk");
+                                .HasJsonPropertyName("sk");
 
                             b1.Property<string>("Slovene")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("sl")
-                                .HasAnnotation("Relational:JsonPropertyName", "sl");
+                                .HasJsonPropertyName("sl");
 
                             b1.Property<string>("Spanish")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("es")
-                                .HasAnnotation("Relational:JsonPropertyName", "es");
+                                .HasJsonPropertyName("es");
 
                             b1.Property<string>("Swedish")
-                                .HasColumnType("nvarchar(max)")
-                                .HasColumnName("sv")
-                                .HasAnnotation("Relational:JsonPropertyName", "sv");
+                                .HasJsonPropertyName("sv");
 
                             b1.HasKey("IngredientId");
 
                             b1.ToTable("Ingredient");
 
-                            b1.ToJson("LocalizableStrings");
+                            b1
+                                .ToJson("LocalizableStrings")
+                                .HasColumnType("nvarchar(max)");
 
                             b1.WithOwner()
                                 .HasForeignKey("IngredientId");
@@ -585,6 +538,10 @@ namespace ELabel.Data.Migrations
                                 .HasColumnName("Sku");
 
                             b1.HasKey("ProductId");
+
+                            b1.HasIndex("Sku")
+                                .IsUnique()
+                                .HasFilter("[Sku] IS NOT NULL");
 
                             b1.ToTable("Product");
 
