@@ -9,18 +9,21 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 ARG TARGETARCH
+# The release workflow passes the tag; 0.0.0 marks a build that is not a release.
+ARG VERSION=0.0.0
 WORKDIR /src
 COPY ["ELabel.csproj", "."]
 # One architecture only: the packages carry native libraries for every platform, most of the image otherwise.
 RUN dotnet restore "./ELabel.csproj" -a $TARGETARCH -p:Configuration=$BUILD_CONFIGURATION
 COPY . .
 WORKDIR "/src/."
-RUN dotnet build "ELabel.csproj" -c $BUILD_CONFIGURATION -a $TARGETARCH --no-restore -o /app/build
+RUN dotnet build "ELabel.csproj" -c $BUILD_CONFIGURATION -a $TARGETARCH -p:Version=$VERSION --no-restore -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
 ARG TARGETARCH
-RUN dotnet publish "ELabel.csproj" -c $BUILD_CONFIGURATION -a $TARGETARCH --no-self-contained --no-restore -o /app/publish /p:UseAppHost=false
+ARG VERSION=0.0.0
+RUN dotnet publish "ELabel.csproj" -c $BUILD_CONFIGURATION -a $TARGETARCH -p:Version=$VERSION --no-self-contained --no-restore -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
