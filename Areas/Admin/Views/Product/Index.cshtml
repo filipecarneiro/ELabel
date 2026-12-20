@@ -128,11 +128,19 @@
                             <li><a class="dropdown-item" asp-action="Edit" asp-route-id="@item?.Id">Edit</a></li>
                             @if (item != null && item.Images != null && item.Images.Count > 0)
                             {
-                                <li><a class="dropdown-item" asp-action="DeleteImage" asp-route-id="@item.Id">Delete image</a></li>
+                                <li>
+                                    <form method="post" asp-action="DeleteImage" asp-route-id="@item.Id" data-confirm="Delete every size of this product's image?">
+                                        <button type="submit" class="dropdown-item">Delete image</button>
+                                    </form>
+                                </li>
                             }
                             <li><a class="dropdown-item" asp-action="ChangeImage" asp-route-id="@item?.Id">Change image</a></li>
                             <li><a class="dropdown-item" asp-action="Delete" asp-route-id="@item?.Id">Delete</a></li>
-                            <li><a class="dropdown-item" asp-action="Duplicate" asp-route-id="@item?.Id">Duplicate</a></li>
+                            <li>
+                                <form method="post" asp-action="Duplicate" asp-route-id="@item?.Id">
+                                    <button type="submit" class="dropdown-item">Duplicate</button>
+                                </form>
+                            </li>
                             <li><a class="dropdown-item" asp-action="Details" asp-route-id="@item?.Id">Details</a></li>
                         </ul>
                     </div>

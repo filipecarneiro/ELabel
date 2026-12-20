@@ -317,7 +317,9 @@ namespace ELabel.Areas.Admin.Controllers
             return View(wineProductEditDto);
         }
 
-        // GET: Product/Duplicate
+        // POST: Product/Duplicate/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Duplicate(Guid? id)
         {
             if (id == null || _context.Product == null)
@@ -691,7 +693,9 @@ namespace ELabel.Areas.Admin.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Get: Product/DeleteImage/5
+        // POST: Product/DeleteImage/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteImage(Guid id)
         {
             if (_context.Image == null)

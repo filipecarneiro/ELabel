@@ -22,11 +22,15 @@
     <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
     @if (Model != null && Model.Images != null && Model.Images.Count > 0)
     {
-        <a asp-action="DeleteImage" asp-route-id="@Model?.Id">Delete image</a> <span>|</span>
+        <form class="d-inline" method="post" asp-action="DeleteImage" asp-route-id="@Model?.Id" data-confirm="Delete every size of this product's image?">
+            <button type="submit" class="btn btn-link p-0 align-baseline text-decoration-none">Delete image</button>
+        </form> <span>|</span>
     }
     <a asp-action="ChangeImage" asp-route-id="@Model?.Id">Change image</a> |
     <a asp-action="Delete" asp-route-id="@Model?.Id">Delete</a> |
-    <a asp-action="Duplicate" asp-route-id="@Model?.Id">Duplicate</a> |
+    <form class="d-inline" method="post" asp-action="Duplicate" asp-route-id="@Model?.Id">
+        <button type="submit" class="btn btn-link p-0 align-baseline text-decoration-none">Duplicate</button>
+    </form> |
     <a asp-action="Index">Back to List</a>
 </div>
 
