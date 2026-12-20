@@ -38,27 +38,24 @@ namespace ELabel.Areas.Admin.Controllers
             ViewBag.SortParmAllergen = sortOrder == "Allergen" ? "-Allergen" : "Allergen";
             ViewBag.SortParmCustom = sortOrder == "Custom" ? "-Custom" : "Custom";
 
-            var query = _context.Ingredient
-                                .AsNoTracking()
-                                .OrderBy(i => i.Name)
-                                .ThenBy(i => i.Category)
-                                .AsQueryable()
-                                .AsEnumerable();
+            IQueryable<Ingredient> query = _context.Ingredient.AsNoTracking();
 
-            // Filter
+            // Filter, in the database: every term is computed here so the query translates to SQL.
 
             if (!string.IsNullOrWhiteSpace(filterText))
             {
                 filterText = filterText.Trim().ToLower();
+                string nameText = filterText;
                 ushort? filterENumber = ParseENumber(filterText);
+                List<IngredientCategory> categories = FindCategoriesNamed(filterText);
+                bool allergens = filterText == "allergen";
+                bool custom = filterText == "custom";
 
-                query = query.Where(t => t.Name.Contains(filterText, StringComparison.InvariantCultureIgnoreCase) ||
-                                          EnumHelper.GetDisplayName(t.Category)?.ToLower() == filterText ||
-                                          filterENumber != null && t.ENumber == filterENumber ||
-                                          "allergen" == filterText && t.Allergen == true ||
-                                          "custom" == filterText && t.Custom == true
-                                         
-                                   );
+                query = query.Where(t => t.Name.ToLower().Contains(nameText) ||
+                                         categories.Contains(t.Category) ||
+                                         filterENumber != null && t.ENumber == filterENumber ||
+                                         allergens && t.Allergen ||
+                                         custom && t.Custom);
             }
 
             // Sort
@@ -257,6 +254,13 @@ namespace ELabel.Areas.Admin.Controllers
             _context.Ingredient.Remove(ingredient);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        internal static List<IngredientCategory> FindCategoriesNamed(string filterText)
+        {
+            return Enum.GetValues<IngredientCategory>()
+                       .Where(category => string.Equals(EnumHelper.GetDisplayName(category), filterText.Trim(), StringComparison.InvariantCultureIgnoreCase))
+                       .ToList();
         }
 
         /// <summary>Reads "300", "E300" or "e 300" as the E number 300.</summary>
