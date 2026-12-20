@@ -8,6 +8,9 @@
     // Article 32(2) requires the declaration per 100 ml; Article 33 allows a portion only in addition, quantified.
     bool hasPortion = Model.PortionVolume != 100f;
     NutritionInformation[] columns = hasPortion ? [Model.ScaledTo(100f), Model] : [Model];
+
+    // Article 34(5) lets negligible nutrients leave the table for one statement beside it.
+    IReadOnlyList<string> negligible = NegligibleNutrients.GlossaryTerms(columns[0]);
 }
 
 <table class="table table-responsive w-100 mb-3">
@@ -40,59 +43,82 @@
                 </td>
             }
         </tr>
-        <tr>
-            <th scope="row" class="border-0 first-letter-upper">@Nutrient("fat")</th>
-            @foreach (NutritionInformation column in columns)
-            {
-                <td class="text-end">
-                    <nutrient value="@column.FatTotal" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
-                </td>
-            }
-        </tr>
-        <tr>
-            <th scope="row" class="fst-italic ps-5">@Nutrient("of which saturates")</th>
-            @foreach (NutritionInformation column in columns)
-            {
-                <td class="text-end">
-                    <nutrient value="@column.FatSaturates" tolerance="0.1f" max-decimals="1" unit="g"></nutrient>
-                </td>
-            }
-        </tr>
-        <tr>
-            <th scope="row" class="border-0 first-letter-upper">@Nutrient("carbohydrate")</th>
-            @foreach (NutritionInformation column in columns)
-            {
-                <td class="text-end">
-                    <nutrient value="@column.CarbohydrateTotal" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
-                </td>
-            }
-        </tr>
-        <tr>
-            <th scope="row" class="fst-italic ps-5">@Nutrient("of which sugars")</th>
-            @foreach (NutritionInformation column in columns)
-            {
-                <td class="text-end">
-                    <nutrient value="@column.CarbohydrateSugar" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
-                </td>
-            }
-        </tr>
-        <tr>
-            <th scope="row" class="first-letter-upper">@Nutrient("protein")</th>
-            @foreach (NutritionInformation column in columns)
-            {
-                <td class="text-end">
-                    <nutrient value="@column.Protein" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
-                </td>
-            }
-        </tr>
-        <tr>
-            <th scope="row" class="first-letter-upper">@Nutrient("salt")</th>
-            @foreach (NutritionInformation column in columns)
-            {
-                <td class="text-end text-break">
-                    <nutrient value="@column.Salt" tolerance="0.0125f" max-decimals="2" unit="g"></nutrient>
-                </td>
-            }
-        </tr>
+        @if (!negligible.Contains("fat"))
+        {
+            <tr>
+                <th scope="row" class="@(negligible.Contains("saturates") ? "" : "border-0 ")first-letter-upper">@Nutrient("fat")</th>
+                @foreach (NutritionInformation column in columns)
+                {
+                    <td class="text-end">
+                        <nutrient value="@column.FatTotal" tolerance="@NegligibleNutrients.Fat" max-decimals="1" unit="g"></nutrient>
+                    </td>
+                }
+            </tr>
+        }
+        @if (!negligible.Contains("saturates"))
+        {
+            <tr>
+                <th scope="row" class="fst-italic ps-5">@Nutrient("of which saturates")</th>
+                @foreach (NutritionInformation column in columns)
+                {
+                    <td class="text-end">
+                        <nutrient value="@column.FatSaturates" tolerance="@NegligibleNutrients.Saturates" max-decimals="1" unit="g"></nutrient>
+                    </td>
+                }
+            </tr>
+        }
+        @if (!negligible.Contains("carbohydrate"))
+        {
+            <tr>
+                <th scope="row" class="@(negligible.Contains("sugars") ? "" : "border-0 ")first-letter-upper">@Nutrient("carbohydrate")</th>
+                @foreach (NutritionInformation column in columns)
+                {
+                    <td class="text-end">
+                        <nutrient value="@column.CarbohydrateTotal" tolerance="@NegligibleNutrients.Carbohydrate" max-decimals="1" unit="g"></nutrient>
+                    </td>
+                }
+            </tr>
+        }
+        @if (!negligible.Contains("sugars"))
+        {
+            <tr>
+                <th scope="row" class="fst-italic ps-5">@Nutrient("of which sugars")</th>
+                @foreach (NutritionInformation column in columns)
+                {
+                    <td class="text-end">
+                        <nutrient value="@column.CarbohydrateSugar" tolerance="@NegligibleNutrients.Sugars" max-decimals="1" unit="g"></nutrient>
+                    </td>
+                }
+            </tr>
+        }
+        @if (!negligible.Contains("protein"))
+        {
+            <tr>
+                <th scope="row" class="first-letter-upper">@Nutrient("protein")</th>
+                @foreach (NutritionInformation column in columns)
+                {
+                    <td class="text-end">
+                        <nutrient value="@column.Protein" tolerance="@NegligibleNutrients.Protein" max-decimals="1" unit="g"></nutrient>
+                    </td>
+                }
+            </tr>
+        }
+        @if (!negligible.Contains("salt"))
+        {
+            <tr>
+                <th scope="row" class="first-letter-upper">@Nutrient("salt")</th>
+                @foreach (NutritionInformation column in columns)
+                {
+                    <td class="text-end text-break">
+                        <nutrient value="@column.Salt" tolerance="@NegligibleNutrients.Salt" max-decimals="2" unit="g"></nutrient>
+                    </td>
+                }
+            </tr>
+        }
     </tbody>
 </table>
+
+@if (negligible.Count > 0)
+{
+    <p class="first-letter-upper">@Nutrient("contains negligible amounts of"): @string.Join(", ", negligible.Select(Nutrient)).</p>
+}

@@ -15,7 +15,8 @@
     "reg-2019-33-art-48a-6": "Delegated Regulation (EU) 2019/33, Article 48a(6), consolidated version CELEX 02019R0033-20250118",
     "reg-1169-2011-art-18-1": "Regulation (EU) No 1169/2011, Article 18(1), consolidated version CELEX 02011R1169-20250401",
     "reg-1169-2011-ch-iv-3": "Regulation (EU) No 1169/2011, title of Chapter IV Section 3 and title of Article 32, consolidated version CELEX 02011R1169-20250401",
-    "reg-1169-2011-art-33": "Regulation (EU) No 1169/2011, title of Article 33, consolidated version CELEX 02011R1169-20250401"
+    "reg-1169-2011-art-33": "Regulation (EU) No 1169/2011, title of Article 33, consolidated version CELEX 02011R1169-20250401",
+    "reg-1169-2011-art-34-5": "Regulation (EU) No 1169/2011, Article 34(5), consolidated version CELEX 02011R1169-20250401"
   },
   "terms": {
     "Acidity regulator": {
@@ -511,6 +512,35 @@
         "sv": {"official": "invariable", "forms": {"invariable": "varav mättat fett"}}
       }
     },
+    "saturates": {
+      "source": "reg-1169-2011-annex-xv",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "наситени мастни киселини"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "zasićene masne kiseline"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "nasycené mastné kyseliny"}},
+        "da": {"official": "invariable", "forms": {"invariable": "mættede fedtsyrer"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "verzadigde vetzuren"}},
+        "en": {"official": "invariable", "forms": {"invariable": "saturates"}},
+        "et": {"official": "invariable", "forms": {"invariable": "küllastunud rasvhapped"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "tyydyttynyttä"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "acides gras saturés"}},
+        "de": {"official": "invariable", "forms": {"invariable": "gesättigte Fettsäuren"}},
+        "el": {"official": "invariable", "forms": {"invariable": "κορεσμένα"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "telített zsírsavak"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "sáitheáin"}},
+        "it": {"official": "invariable", "forms": {"invariable": "acidi grassi saturi"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "piesātinātās taukskābes"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "sočiųjų riebalų rūgščių"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "saturati"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "kwasy tłuszczowe nasycone (kwasy nasycone)"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "saturados"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "acizi grași saturați"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "nasýtené mastné kyseliny"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "nasičene maščobe"}},
+        "es": {"official": "invariable", "forms": {"invariable": "saturadas"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "mättat fett"}}
+      }
+    },
     "carbohydrate": {
       "source": "reg-1169-2011-annex-xv",
       "languages": {
@@ -567,6 +597,35 @@
         "sl": {"official": "invariable", "forms": {"invariable": "od tega sladkorji"}},
         "es": {"official": "invariable", "forms": {"invariable": "de los cuales azúcares"}},
         "sv": {"official": "invariable", "forms": {"invariable": "varav sockerarter"}}
+      }
+    },
+    "sugars": {
+      "source": "reg-1169-2011-annex-xv",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "захари"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "šećeri"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "cukry"}},
+        "da": {"official": "invariable", "forms": {"invariable": "sukkerarter"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "suikers"}},
+        "en": {"official": "invariable", "forms": {"invariable": "sugars"}},
+        "et": {"official": "invariable", "forms": {"invariable": "suhkrud"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "sokereita"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "sucres"}},
+        "de": {"official": "invariable", "forms": {"invariable": "Zucker"}},
+        "el": {"official": "invariable", "forms": {"invariable": "σάκχαρα"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "cukrok"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "siúcraí"}},
+        "it": {"official": "invariable", "forms": {"invariable": "zuccheri"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "cukuri"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "cukrų"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "zokkor"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "cukry"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "açúcares"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "zaharuri"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "cukry"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "sladkorji"}},
+        "es": {"official": "invariable", "forms": {"invariable": "azúcares"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "sockerarter"}}
       }
     },
     "protein": {
@@ -2307,6 +2366,35 @@
         "sl": {"official": "invariable", "forms": {"invariable": "na porcijo"}},
         "es": {"official": "invariable", "forms": {"invariable": "por porción"}},
         "sv": {"official": "invariable", "forms": {"invariable": "per portion"}}
+      }
+    },
+    "contains negligible amounts of": {
+      "source": "reg-1169-2011-art-34-5",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "Съдържа незначителни количества"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "Sadrži zanemarive količine"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "Obsahuje zanedbatelné množství"}},
+        "da": {"official": "invariable", "forms": {"invariable": "Indeholder ubetydelige mængder af"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "Bevat verwaarloosbare hoeveelheden"}},
+        "en": {"official": "invariable", "forms": {"invariable": "Contains negligible amounts of"}},
+        "et": {"official": "invariable", "forms": {"invariable": "Sisaldab väheolulisel määral"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "sisältää vähäisiä määriä"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "Contient des quantités négligeables de"}},
+        "de": {"official": "invariable", "forms": {"invariable": "Enthält geringfügige Mengen von"}},
+        "el": {"official": "invariable", "forms": {"invariable": "Περιέχει αμελητέες ποσότητες των"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "Elhanyagolható mennyiségben tartalmaz"}, "note": "Article 34(5) writes 'Elhanyagolható mennyiségű …-t tartalmaz', with the gap inside; the label lists the nutrients after a colon instead"},
+        "ga": {"official": "invariable", "forms": {"invariable": "méideanna diomaibhseacha ann"}, "note": "Article 34(5) writes 'méideanna diomaibhseacha … ann', with the gap inside; the label lists the nutrients after a colon instead"},
+        "it": {"official": "invariable", "forms": {"invariable": "contiene quantità trascurabili di"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "Satur nelielu daudzumu"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "Sudėtyje yra labai mažas kiekis"}, "note": "Article 34(5) writes 'Sudėtyje yra labai mažas … kiekis', with the gap inside; the label lists the nutrients after a colon instead"},
+        "mt": {"official": "invariable", "forms": {"invariable": "Fih ammonti negliġibbli ta'"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "Zawiera znikome ilości"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "Contém quantidades negligenciáveis de"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "Conține cantități neglijabile de"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "obsahuje zanedbateľné množstvá"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "Vsebuje zanemarljive količine"}},
+        "es": {"official": "invariable", "forms": {"invariable": "Contiene cantidades insignificantes de"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "Innehåller obetydlig mängd av"}}
       }
     }
   }

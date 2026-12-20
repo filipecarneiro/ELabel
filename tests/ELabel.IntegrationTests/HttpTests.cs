@@ -146,7 +146,7 @@ namespace ELabel.IntegrationTests
         [InlineData("en", "fat", "of which saturates")]
         public async Task The_nutrition_table_names_nutrients_as_annex_xv_does(string language, string fat, string saturates)
         {
-            await AddProductAsync("HTTP-NUTRITION-24");
+            await AddProductAsync("HTTP-NUTRITION-24", nutrition: new NutritionInformation { FatTotal = 2f, FatSaturates = 1f });
             HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-NUTRITION-24");
             request.Headers.AcceptLanguage.ParseAdd(language);
 
@@ -293,6 +293,21 @@ namespace ELabel.IntegrationTests
             Assert.Contains($"<h3 class=\"first-letter-upper\">{heading}</h3>", page);
             Assert.Contains($"<th scope=\"col\" class=\"text-end fw-normal\">{caption}</th>", page);
             Assert.DoesNotContain("(100 ml)", page);
+        }
+
+        [Theory]
+        [InlineData("pt", "Contém quantidades negligenciáveis de: lípidos, saturados, proteínas, sal.")]
+        [InlineData("en", "Contains negligible amounts of: fat, saturates, protein, salt.")]
+        public async Task Negligible_nutrients_leave_the_table_for_the_statement_of_article_34_5(string language, string statement)
+        {
+            await AddProductAsync("HTTP-NEGLIGIBLE-29", nutrition: new NutritionInformation { Energy = new Energy(70f), CarbohydrateTotal = 2.6f, CarbohydrateSugar = 0.6f, Protein = 0.1f, Salt = 0.01f });
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-NEGLIGIBLE-29");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<p class=\"first-letter-upper\">{statement}</p>", page);
+            Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(page, "<th scope=\"row\"").Count - 1);
         }
 
         [Fact]
