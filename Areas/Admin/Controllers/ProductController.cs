@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
 
 namespace ELabel.Areas.Admin.Controllers
@@ -431,6 +432,8 @@ namespace ELabel.Areas.Admin.Controllers
             }
         }
 
+        private const int MaxImportErrorsShown = 10;
+
         /// <summary>
         /// The export carries only the 1x image, so regenerating from an unchanged one would drop the larger sizes.
         /// </summary>
@@ -459,6 +462,45 @@ namespace ELabel.Areas.Admin.Controllers
                            .Where(group => group.Count() > 1)
                            .Select(group => group.Key)
                            .ToList();
+        }
+
+        /// <summary>
+        /// Applies the rules of the product form to each row, which ExcelMapper does not; rows are numbered as Excel shows them.
+        /// </summary>
+        internal static List<string> ValidateImportedProducts(IEnumerable<ProductExcelDto> products)
+        {
+            RangeAttribute volumeRange = new(typeof(float), Product.MinVolume, Product.MaxVolume)
+            {
+                ParseLimitsInInvariantCulture = true,
+                ConvertValueInInvariantCulture = true,
+                ErrorMessage = Product.VolumeRangeMessage
+            };
+
+            List<string> errors = [];
+            int row = 1;
+            foreach (ProductExcelDto product in products)
+            {
+                row++;
+                List<ValidationResult> results = [];
+
+                if (string.IsNullOrWhiteSpace(product.Name))
+                    results.Add(new ValidationResult("The name is required."));
+                else if (product.Name.Length > 100)
+                    results.Add(new ValidationResult("The name has more than 100 characters."));
+
+                if (product.Brand?.Length > 100)
+                    results.Add(new ValidationResult("The brand has more than 100 characters."));
+
+                if (product.Volume != null && !volumeRange.IsValid(product.Volume))
+                    results.Add(new ValidationResult(Product.VolumeRangeMessage));
+
+                foreach (object part in new object?[] { product.WineInformation, product.Logistics, product.FoodBusinessOperator, product.Portability }.OfType<object>())
+                    Validator.TryValidateObject(part, new ValidationContext(part), results, validateAllProperties: true);
+
+                errors.AddRange(results.Select(result => $"Row {row} ('{product.Name}'): {result.ErrorMessage}"));
+            }
+
+            return errors;
         }
 
         internal static List<string> FindUnknownIngredients(IEnumerable<ProductExcelDto> products, IReadOnlySet<Guid> knownIngredientIds)
@@ -583,6 +625,14 @@ namespace ELabel.Areas.Admin.Controllers
             if (repeatedSkus.Count > 0)
             {
                 ModelState.AddModelError("CustomError", $"The file repeats the SKU {string.Join(", ", repeatedSkus)}. Each product needs its own SKU; nothing was imported.");
+                return View(importFileUpload);
+            }
+
+            List<string> invalidRows = ValidateImportedProducts(importedProducts);
+            if (invalidRows.Count > 0)
+            {
+                string more = invalidRows.Count > MaxImportErrorsShown ? $" And {invalidRows.Count - MaxImportErrorsShown} more." : "";
+                ModelState.AddModelError("CustomError", $"{string.Join(" ", invalidRows.Take(MaxImportErrorsShown))}{more} Nothing was imported.");
                 return View(importFileUpload);
             }
 

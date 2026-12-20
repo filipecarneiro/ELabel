@@ -53,6 +53,45 @@ namespace ELabel.Tests
             Assert.Empty(ProductController.FindUnknownIngredients([red], new HashSet<Guid> { grapes }));
         }
 
+        [Fact]
+        public void Valid_rows_report_nothing()
+        {
+            ProductExcelDto row = Row("RED-24");
+            row.Volume = 0.75f;
+
+            Assert.Empty(ProductController.ValidateImportedProducts([row]));
+        }
+
+        [Fact]
+        public void Rows_breaking_the_form_rules_are_reported_with_their_excel_row()
+        {
+            ProductExcelDto good = Row("RED-24");
+            ProductExcelDto volume = Row("RED-25");
+            volume.Name = "Magnum";
+            volume.Volume = 750;
+            ProductExcelDto sku = Row("red 25");
+            sku.Name = "Lower";
+            ProductExcelDto vintage = Row("RED-26");
+            vintage.Name = "Future";
+            vintage.WineInformation.Vintage = 3000;
+
+            List<string> errors = ProductController.ValidateImportedProducts([good, volume, sku, vintage]);
+
+            Assert.Equal(3, errors.Count);
+            Assert.Equal($"Row 3 ('Magnum'): {Product.VolumeRangeMessage}", errors[0]);
+            Assert.StartsWith("Row 4 ('Lower'): Please use only capital letters", errors[1]);
+            Assert.StartsWith("Row 5 ('Future'): The field Vintage must be between 1 and 2099", errors[2]);
+        }
+
+        [Fact]
+        public void A_row_without_a_name_is_reported()
+        {
+            ProductExcelDto row = Row("RED-24");
+            row.Name = " ";
+
+            Assert.Equal(["Row 2 (' '): The name is required."], ProductController.ValidateImportedProducts([row]));
+        }
+
         private static ProductExcelDto Row(string? sku)
         {
             Product product = TestDatabase.NewProduct("Row", 2025, sku);
