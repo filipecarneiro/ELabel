@@ -16,6 +16,15 @@ namespace ELabel.Tests
             Assert.Contains("AddServerHeader = false", File.ReadAllText(Path.Combine(RepositoryRoot(), "Program.cs")));
         }
 
+        [Fact]
+        public void The_database_is_migrated_once_at_startup()
+        {
+            string root = RepositoryRoot();
+
+            Assert.DoesNotContain("Migrate()", File.ReadAllText(Path.Combine(root, "Program.cs")));
+            Assert.Single(File.ReadAllText(Path.Combine(root, "Middleware", "DatabaseInitializationStartupFilter.cs")).Split("Database.Migrate()").Skip(1));
+        }
+
         internal static string RepositoryRoot()
         {
             DirectoryInfo? directory = new(AppContext.BaseDirectory);

@@ -127,12 +127,7 @@ if (app.Environment.IsDevelopment())
 }
 else
 {
-    using (var scope = app.Services.CreateScope())
-    {
-        var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-        db.Database.Migrate();
-    }
-
+    // The database is migrated by DatabaseInitializationStartupFilter, in every environment.
     app.UseExceptionHandler("/Home/Error/500");
 }
 
