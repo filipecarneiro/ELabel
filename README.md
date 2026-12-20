@@ -19,6 +19,7 @@ Electronic labels provide ***allergy***, ***energy***, ***ingredient*** and ***n
 
 We believe that technology to provide non-commercial nutrition information to benefit consumers should be made available for free.
 
+<p>
 <img title="Bulgarian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/bg.svg" alt="Bulgarian" />
 <img title="Croatian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/hr.svg" alt="Croatian" />
 <img title="Czech" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/cz.svg" alt="Czech" />
@@ -43,6 +44,7 @@ We believe that technology to provide non-commercial nutrition information to be
 <img title="Slovene" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/si.svg" alt="Slovene" />
 <img title="Spanish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/es.svg" alt="Spanish" />
 <img title="Swedish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/se.svg" alt="Swedish" />
+</p>
 
 ## 🧾 Features
 
