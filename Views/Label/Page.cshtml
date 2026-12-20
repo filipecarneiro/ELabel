@@ -93,7 +93,7 @@
 @if (Model.NutritionInformation is not null && Model.NutritionInformation.Energy is not null)
 {
     <div class="pb-3">
-        <h3>@Localizer["Nutrition Information"]</h3>
+        <h3>@Glossary.GetOfficial("nutrition declaration", CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h3>
         <div>
 
         @Html.DisplayFor(model => model.NutritionInformation)

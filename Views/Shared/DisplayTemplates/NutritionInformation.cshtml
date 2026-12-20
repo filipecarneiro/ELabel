@@ -8,7 +8,15 @@
 }
 
 <table class="table table-responsive caption-top w-100 mb-3">
-    <caption class="text-end border-bottom pe-2">@Localizer["Nutritions per"]&nbsp;@Html.DisplayFor(model => model.PortionVolume)</caption>
+    @* Article 32(2) of 1169/2011 words the caption for 100 ml; another portion has no legal wording. *@
+    @if (Model.PortionVolume == 100f)
+    {
+        <caption class="text-end border-bottom pe-2">@Nutrient("per 100 ml")</caption>
+    }
+    else
+    {
+        <caption class="text-end border-bottom pe-2">@Localizer["Nutritions per"]&nbsp;@Html.DisplayFor(model => model.PortionVolume)</caption>
+    }
 
     <tbody>
         <tr>

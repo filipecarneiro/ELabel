@@ -255,6 +255,35 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("pt", "Declaração nutricional", "por 100 ml")]
+        [InlineData("fr", "Déclaration nutritionnelle", "pour 100 ml")]
+        [InlineData("en", "Nutrition declaration", "per 100 ml")]
+        public async Task The_nutrition_table_is_headed_and_captioned_as_1169_2011_words_it(string language, string heading, string caption)
+        {
+            await AddProductAsync("HTTP-NUTRITION-25");
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-NUTRITION-25");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<h3>{heading}</h3>", page);
+            Assert.Contains($">{caption}</caption>", page);
+        }
+
+        [Fact]
+        public async Task A_portion_other_than_100_ml_keeps_the_translated_caption()
+        {
+            await AddProductAsync("HTTP-PORTION-26", portionVolume: 150f);
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-PORTION-26");
+            request.Headers.AcceptLanguage.ParseAdd("en");
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.DoesNotContain(">per 100 ml</caption>", page);
+            Assert.Matches(@"<caption[^>]*>[^<]*150[^<]*</caption>", page);
+        }
+
+        [Theory]
         [InlineData("pt", "ingredientes")]
         [InlineData("de", "Zutaten")]
         [InlineData("cs", "složení")]
@@ -370,7 +399,7 @@ namespace ELabel.IntegrationTests
             await context.SaveChangesAsync(Token);
         }
 
-        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None)
+        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, float portionVolume = 100f)
         {
             using IServiceScope scope = _factory.Services.CreateScope();
             ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -386,7 +415,7 @@ namespace ELabel.IntegrationTests
                 Volume = 0.75f,
                 WineInformation = wine ?? new WineInformation(),
                 PackagingGases = gases,
-                NutritionInformation = new NutritionInformation(),
+                NutritionInformation = new NutritionInformation { PortionVolume = portionVolume },
                 ResponsibleConsumption = new ResponsibleConsumption(),
                 Certifications = new Certifications(),
                 FoodBusinessOperator = new FoodBusinessOperator { Type = operatorType, Name = "Quinta de Teste" },

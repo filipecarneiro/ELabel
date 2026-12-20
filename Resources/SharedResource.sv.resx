@@ -114,13 +114,6 @@
 		<value>Ingredienser och näringsinformation</value>
 		<comment>Open graph meta description.</comment>
 	</data>
-	<data name="Nutrition Information" xml:space="preserve">
-		<value>Näringsdeklaration</value>
-		<comment>Nutrition Information&#13; &#13; The presentation of the nutrition declaration is regulated in Article 34 of the FIC Regulation.&#13; &#13; The order of presentation of the different elements of the nutrition declaration is defined in Annex XV of the FIC Regulation.&#13; &#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20180101&amp;qid=1701362311604</comment>
-		<comment>The presentation of the nutrition declaration is regulated in Article 34 of the FIC Regulation.</comment>
-		<comment>The order of presentation of the different elements of the nutrition declaration is defined in Annex XV of the FIC Regulation.</comment>
-		<comment>https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20180101&amp;qid=1701362311604</comment>
-	</data>
 	<data name="Nutritions per" xml:space="preserve">
 		<value>Näring per</value>
 		<comment>Nutrition Information&#13; &#13; Energy values and nutrition values must be indicated per 100 g or per 100 ml (Article 32(2) of the FIC Regulation).&#13; &#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20180101&amp;qid=1701362311604</comment>

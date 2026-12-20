@@ -13,7 +13,8 @@
     "reg-2019-934-annex-ii-a": "Delegated Regulation (EU) 2019/934, Annex II, Section A, point 2, first indent, consolidated version CELEX 02019R0934-20241229",
     "reg-2019-33-art-46": "Delegated Regulation (EU) 2019/33, Article 46(2) to (4), consolidated version CELEX 02019R0033-20250118; the placeholder for the name and a trailing colon are left out",
     "reg-2019-33-art-48a-6": "Delegated Regulation (EU) 2019/33, Article 48a(6), consolidated version CELEX 02019R0033-20250118",
-    "reg-1169-2011-art-18-1": "Regulation (EU) No 1169/2011, Article 18(1), consolidated version CELEX 02011R1169-20250401"
+    "reg-1169-2011-art-18-1": "Regulation (EU) No 1169/2011, Article 18(1), consolidated version CELEX 02011R1169-20250401",
+    "reg-1169-2011-ch-iv-3": "Regulation (EU) No 1169/2011, title of Chapter IV Section 3 and title of Article 32, consolidated version CELEX 02011R1169-20250401"
   },
   "terms": {
     "Acidity regulator": {
@@ -2218,6 +2219,64 @@
         "sl": {"official": "invariable", "forms": {"invariable": "sestavine"}},
         "es": {"official": "invariable", "forms": {"invariable": "ingredientes"}},
         "sv": {"official": "invariable", "forms": {"invariable": "ingredienser"}}
+      }
+    },
+    "nutrition declaration": {
+      "source": "reg-1169-2011-ch-iv-3",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "Обявяване на хранителната стойност"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "Nutritivna deklaracija"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "Výživové údaje"}},
+        "da": {"official": "invariable", "forms": {"invariable": "Næringsdeklaration"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "Voedingswaardevermelding"}},
+        "en": {"official": "invariable", "forms": {"invariable": "Nutrition declaration"}},
+        "et": {"official": "invariable", "forms": {"invariable": "Toitumisalane teave"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "Ravintoarvoilmoitus"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "Déclaration nutritionnelle"}},
+        "de": {"official": "invariable", "forms": {"invariable": "Nährwertdeklaration"}},
+        "el": {"official": "invariable", "forms": {"invariable": "Διατροφική δήλωση"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "Tápértékjelölés"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "Dearbhú cothúcháin"}},
+        "it": {"official": "invariable", "forms": {"invariable": "Dichiarazione nutrizionale"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "Paziņojums par uzturvērtību"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "Maistingumo deklaracija"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "Dikjarazzjoni dwar in-nutrizzjoni"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "Informacja o wartości odżywczej"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "Declaração nutricional"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "Declarația nutrițională"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "Výživové údaje"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "Označba hranilne vrednosti"}},
+        "es": {"official": "invariable", "forms": {"invariable": "Información nutricional"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "Näringsdeklaration"}}
+      }
+    },
+    "per 100 ml": {
+      "source": "reg-1169-2011-ch-iv-3",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "в 100 ml"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "na 100 ml"}, "note": "The title of Article 32 shares one preposition between 100 g and 100 ml ('Izražavanje na 100 g ili 100 ml'); it is repeated before 100 ml"},
+        "cs": {"official": "invariable", "forms": {"invariable": "na 100 ml"}, "note": "The title of Article 32 shares one preposition between 100 g and 100 ml ('Vyjádření v jednotkách na 100 g nebo 100 ml'); it is repeated before 100 ml"},
+        "da": {"official": "invariable", "forms": {"invariable": "pr. 100 ml"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "in 100 ml"}, "note": "The title of Article 32 shares one preposition between 100 g and 100 ml ('Uitdrukking in 100 g of 100 ml'); it is repeated before 100 ml"},
+        "en": {"official": "invariable", "forms": {"invariable": "per 100 ml"}},
+        "et": {"official": "invariable", "forms": {"invariable": "100 ml kohta"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "100:aa millilitraa kohti"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "pour 100 ml"}, "note": "The title of Article 32 shares one preposition between 100 g and 100 ml ('Expression pour 100 g ou 100 ml'); it is repeated before 100 ml"},
+        "de": {"official": "invariable", "forms": {"invariable": "je 100 ml"}},
+        "el": {"official": "invariable", "forms": {"invariable": "ανά 100 ml"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "100 ml-re"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "in aghaidh an 100 ml"}},
+        "it": {"official": "invariable", "forms": {"invariable": "per 100 ml"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "uz 100 ml"}, "note": "The title of Article 32 shares one preposition between 100 g and 100 ml ('Vērtības norādīšana uz 100 g vai 100 ml'); it is repeated before 100 ml"},
+        "lt": {"official": "invariable", "forms": {"invariable": "100 ml"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "għal kull 100 ml"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "na 100 ml"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "por 100 ml"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "per 100 ml"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "na 100 ml"}, "note": "The title of Article 32 shares one preposition between 100 g and 100 ml ('Vyjadrenie na 100 g alebo 100 ml'); it is repeated before 100 ml"},
+        "sl": {"official": "invariable", "forms": {"invariable": "na 100 ml"}},
+        "es": {"official": "invariable", "forms": {"invariable": "por 100 ml"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "per 100 ml"}}
       }
     }
   }
