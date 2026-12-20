@@ -138,6 +138,8 @@ namespace ELabel.Areas.Admin.Controllers
         {
             ingredientDto.Id = Guid.NewGuid();
 
+            await ValidateUniqueNameAsync(ingredientDto);
+
             if (ModelState.IsValid)
             {
                 Ingredient ingredient = _mapper.Map<Ingredient>(ingredientDto);
@@ -181,6 +183,8 @@ namespace ELabel.Areas.Admin.Controllers
                 return NotFound();
             }
 
+            await ValidateUniqueNameAsync(ingredientDto);
+
             if (ModelState.IsValid)
             {
                 try
@@ -222,6 +226,7 @@ namespace ELabel.Areas.Admin.Controllers
                 return NotFound();
             }
 
+            ViewBag.UsedBy = await _context.FindProductsUsingIngredientAsync(ingredient.Id);
             return View(_mapper.Map<IngredientDto>(ingredient));
         }
 
@@ -235,13 +240,30 @@ namespace ELabel.Areas.Admin.Controllers
                 return Problem("Entity set 'ApplicationDbContext.Ingredient'  is null.");
             }
             var ingredient = await _context.Ingredient.FindAsync(id);
-            if (ingredient != null)
+            if (ingredient == null)
             {
-                _context.Ingredient.Remove(ingredient);
+                return RedirectToAction(nameof(Index));
             }
 
+            List<string> usedBy = await _context.FindProductsUsingIngredientAsync(id);
+            if (usedBy.Count > 0)
+            {
+                ModelState.AddModelError("CustomError", "This ingredient is still on the labels below. Remove it from those products first.");
+                ViewBag.UsedBy = usedBy;
+                return View(_mapper.Map<IngredientDto>(ingredient));
+            }
+
+            _context.Ingredient.Remove(ingredient);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        private async Task ValidateUniqueNameAsync(IngredientDto ingredientDto)
+        {
+            if (await _context.IsIngredientNameInUseAsync(ingredientDto.Name, ingredientDto.Category, ingredientDto.Id))
+            {
+                ModelState.AddModelError(nameof(IngredientDto.Name), $"There is already an ingredient '{ingredientDto.Name}' in this category.");
+            }
         }
 
         private bool IngredientExists(Guid id)

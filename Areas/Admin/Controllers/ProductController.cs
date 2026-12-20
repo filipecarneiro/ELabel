@@ -279,85 +279,21 @@ namespace ELabel.Areas.Admin.Controllers
                 ModelState.AddModelError("Logistics.Sku", $"SKU '{wineProductEditDto.Logistics.Sku}' is already used by another product. Each label needs its own SKU (for example, add the vintage: 0849-25).");
             }
 
+            if (FindRepeatedIngredientIds(wineProductEditDto.ProductIngredients).Count > 0)
+            {
+                ModelState.AddModelError("CustomError", "Duplicated ingredient! Please remove the repeated ingredient from the list.");
+            }
+
             if (ModelState.IsValid)
             {
                 try
                 {
-                    // Update Product
-
                     _mapper.Map(wineProductEditDto, product);
-
                     _context.Update(product);
-                    await _context.SaveChangesAsync();
 
-                    // Update Product Ingredients
+                    await StageProductIngredientsAsync(product.Id, wineProductEditDto.ProductIngredients);
 
-                    var productIngredients = await _context.ProductIngredient
-                                                           .Where(pi => pi.ProductId == product.Id)
-                                                           .ToListAsync();
-
-                    //_context.ChangeTracker.DetectChanges();
-                    //Console.WriteLine(_context.ChangeTracker.DebugView.LongView);
-
-                    productIngredients.ForEach(pi =>
-                    {
-                        _context.Entry(pi).State = EntityState.Deleted;
-                    });
-
-                    short order = 0;
-                    foreach (ProductIngredientDto productIngredientDto in wineProductEditDto.ProductIngredients.OrderBy(pi => pi.Order))
-                    {
-                        bool duplicated = wineProductEditDto.ProductIngredients.Where(pi => pi.ToDelete == false && pi.IngredientId == productIngredientDto.IngredientId).Count() > 1;
-                        if (duplicated)
-                        {
-                            ModelState.AddModelError("CustomError", "Duplicated ingredient! Please remove the repeated ingredient from the list.");
-
-                            ViewBag.Ingredients = GetAvailableIngredientsList();
-                            return View(wineProductEditDto);
-                        }
-
-                        ProductIngredient? auxProductIngredient = productIngredients
-                                                                    .Where(pi => pi.Id == productIngredientDto.Id && pi.ProductId == product.Id).FirstOrDefault();
-
-                        if (productIngredientDto.ToDelete)
-                        {
-                            if (auxProductIngredient == null)
-                                continue;
-
-                            _mapper.Map(productIngredientDto, auxProductIngredient);
-
-                            _context.Entry(auxProductIngredient).State = EntityState.Deleted;
-                            _context.Remove(auxProductIngredient);
-
-                            continue;
-                        }
-
-                        if (auxProductIngredient == null)
-                        {
-                            auxProductIngredient = new ProductIngredient()
-                            {
-                                Id = Guid.NewGuid(),
-                                ProductId = product.Id,
-                                IngredientId = productIngredientDto.IngredientId
-                            };
-
-                            auxProductIngredient.Order = ++order;
-
-                            _context.Entry(auxProductIngredient).State = EntityState.Added;
-                            _context.Add(auxProductIngredient);
-
-                        }
-                        else
-                        {
-                            _mapper.Map(productIngredientDto, auxProductIngredient);
-
-                            auxProductIngredient.Order = ++order;
-
-                            _context.Entry(auxProductIngredient).State = EntityState.Modified;
-                            _context.Update(auxProductIngredient);
-                        }
-                    }
-
+                    // One save, so a failure leaves neither the product nor its ingredients half updated.
                     await _context.SaveChangesAsync();
                 }
                 catch (DbUpdateConcurrencyException)
@@ -454,6 +390,51 @@ namespace ELabel.Areas.Admin.Controllers
         private Guid? FindProductId(string name, float? volume, ushort? wineVintage)
         {
             return _context.Product.Where(e => e.Name == name && e.Volume == volume && e.WineInformation.Vintage == wineVintage).AsNoTracking().FirstOrDefault()?.Id;
+        }
+
+        private async Task StageProductIngredientsAsync(Guid productId, IEnumerable<ProductIngredientDto> productIngredientDtos)
+        {
+            List<ProductIngredient> productIngredients = await _context.ProductIngredient
+                                                                      .Where(pi => pi.ProductId == productId)
+                                                                      .ToListAsync();
+
+            // Rows the form no longer lists are removed; the loop revives the ones it keeps.
+            productIngredients.ForEach(pi => _context.Entry(pi).State = EntityState.Deleted);
+
+            short order = 0;
+            foreach (ProductIngredientDto productIngredientDto in productIngredientDtos.OrderBy(pi => pi.Order))
+            {
+                ProductIngredient? productIngredient = productIngredients.FirstOrDefault(pi => pi.Id == productIngredientDto.Id);
+
+                if (productIngredientDto.ToDelete)
+                    continue;
+
+                if (productIngredient == null)
+                {
+                    _context.Add(new ProductIngredient()
+                    {
+                        Id = Guid.NewGuid(),
+                        ProductId = productId,
+                        IngredientId = productIngredientDto.IngredientId,
+                        Order = ++order
+                    });
+                }
+                else
+                {
+                    _mapper.Map(productIngredientDto, productIngredient);
+                    productIngredient.Order = ++order;
+                    _context.Entry(productIngredient).State = EntityState.Modified;
+                }
+            }
+        }
+
+        internal static List<Guid> FindRepeatedIngredientIds(IEnumerable<ProductIngredientDto> productIngredients)
+        {
+            return productIngredients.Where(pi => !pi.ToDelete)
+                                     .GroupBy(pi => pi.IngredientId)
+                                     .Where(group => group.Count() > 1)
+                                     .Select(group => group.Key)
+                                     .ToList();
         }
 
         internal static List<string> FindRepeatedSkus(IEnumerable<ProductExcelDto> products)

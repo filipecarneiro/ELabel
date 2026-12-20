@@ -65,7 +65,16 @@ namespace ELabel.Data
             modelBuilder.Entity<Product>()
                 .HasMany(e => e.Ingredients)
                 .WithMany(e => e.Products)
-                .UsingEntity<ProductIngredient>();
+                .UsingEntity<ProductIngredient>(
+                    // Deleting an ingredient must never silently change the labels that list it.
+                    ingredient => ingredient.HasOne(pi => pi.Ingredient)
+                                            .WithMany(i => i.ProductIngredients)
+                                            .HasForeignKey(pi => pi.IngredientId)
+                                            .OnDelete(DeleteBehavior.Restrict),
+                    product => product.HasOne(pi => pi.Product)
+                                      .WithMany(p => p.ProductIngredients)
+                                      .HasForeignKey(pi => pi.ProductId)
+                                      .OnDelete(DeleteBehavior.Cascade));
 
             // The public label URL resolves by SKU, so two products must never share one.
             modelBuilder.Entity<Product>().OwnsOne(

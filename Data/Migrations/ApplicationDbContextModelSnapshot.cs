@@ -711,7 +711,7 @@ namespace ELabel.Data.Migrations
                     b.HasOne("ELabel.Models.Ingredient", "Ingredient")
                         .WithMany("ProductIngredients")
                         .HasForeignKey("IngredientId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("ELabel.Models.Product", "Product")

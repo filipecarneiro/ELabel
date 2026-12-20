@@ -11,7 +11,7 @@ namespace ELabel.Tests
     /// </summary>
     internal sealed class TestDatabase : IDisposable
     {
-        private readonly SqliteConnection _connection = new("DataSource=:memory:");
+        private readonly SqliteConnection _connection = new("DataSource=:memory:;Foreign Keys=True");
 
         public TestDatabase()
         {
@@ -39,6 +39,32 @@ namespace ELabel.Tests
             await context.SaveChangesAsync(TestContext.Current.CancellationToken);
 
             return product;
+        }
+
+        public async Task<Ingredient> AddIngredientAsync(string name, IngredientCategory category = IngredientCategory.Preservative)
+        {
+            Ingredient ingredient = new()
+            {
+                Id = Guid.NewGuid(),
+                Name = name,
+                Category = category,
+                Allergen = false,
+                Custom = true,
+                LocalizableStrings = new LocalizableStrings()
+            };
+
+            using ApplicationDbContext context = CreateContext();
+            context.Add(ingredient);
+            await context.SaveChangesAsync(TestContext.Current.CancellationToken);
+
+            return ingredient;
+        }
+
+        public async Task AddToLabelAsync(Product product, Ingredient ingredient, short order = 1)
+        {
+            using ApplicationDbContext context = CreateContext();
+            context.Add(new ProductIngredient { Id = Guid.NewGuid(), ProductId = product.Id, IngredientId = ingredient.Id, Order = order });
+            await context.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 
         public static Product NewProduct(string name, ushort? vintage = null, string? sku = null, ulong? ean = null)
