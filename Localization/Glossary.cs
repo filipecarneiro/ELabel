@@ -35,7 +35,8 @@ namespace ELabel.Localization
     }
 
     /// <param name="Official">The form whose text is copied from the source act; every other form awaits native review.</param>
-    public sealed record GlossaryEntry(GlossaryForm Official, IReadOnlyDictionary<GlossaryForm, string> Forms, GrammaticalGender? Gender)
+    /// <param name="Note">Why the official text is not the act's own term in that language, which also awaits native review.</param>
+    public sealed record GlossaryEntry(GlossaryForm Official, IReadOnlyDictionary<GlossaryForm, string> Forms, GrammaticalGender? Gender, string? Note = null)
     {
         public string OfficialText => Forms[Official];
 
@@ -129,8 +130,10 @@ namespace ELabel.Localization
                     throw new InvalidDataException("a form is blank");
                 if (official.Number == GrammaticalNumber.Invariable && forms.Count > 1)
                     throw new InvalidDataException("an invariable term has no other forms");
+                if (file.Note is not null && string.IsNullOrWhiteSpace(file.Note))
+                    throw new InvalidDataException("the note is blank");
 
-                return new GlossaryEntry(official, forms.ToFrozenDictionary(), ReadGender(file.Gender));
+                return new GlossaryEntry(official, forms.ToFrozenDictionary(), ReadGender(file.Gender), file.Note);
             }
             catch (Exception exception) when (exception is FormatException or InvalidDataException)
             {
@@ -149,6 +152,6 @@ namespace ELabel.Localization
 
         private sealed record TermFile(string Source, Dictionary<string, EntryFile> Languages);
 
-        private sealed record EntryFile(string Official, Dictionary<string, string> Forms, string? Gender = null);
+        private sealed record EntryFile(string Official, Dictionary<string, string> Forms, string? Gender = null, string? Note = null);
     }
 }

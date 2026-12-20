@@ -86,14 +86,6 @@
 		<value>Η εμφιάλωση μπορεί να γίνει σε προστατευτική ατμόσφαιρα</value>
 		<comment>Packaging gases&#13; Article 48a(6) of Delegated Regulation (EU) 2019/33 clearly states, ‘the indication of additives falling under the&#13; category “packaging gases” in the list of ingredients may be replaced by the specific particular “Bottled in a&#13; protective atmosphere” or “Bottling may happen in a protective atmosphere”’. &#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208</comment>
 	</data>
-	<data name="Brut" xml:space="preserve">
-		<value>Brut</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Brut nature" xml:space="preserve">
-		<value>Brut φύση</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
 	<data name="Calcium sulphate" xml:space="preserve">
 		<value>Θειικό ασβέστιο</value>
 		<comment>AcidityRegulator</comment>
@@ -154,10 +146,6 @@
 		<value>Μην πίνετε όταν οδηγείτε αυτοκίνητο, μοτοσικλέτα ή χειρίζεστε μηχανήματα</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Dry" xml:space="preserve">
-		<value>Στεγνός</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
 	<data name="Egg" xml:space="preserve">
 		<value>Αυγό</value>
 		<comment>ClarifyingAgent</comment>
@@ -174,14 +162,6 @@
 	<data name="Expedition liqueur" xml:space="preserve">
 		<value>Λικέρ Expedition</value>
 		<comment>RawMaterial</comment>
-	</data>
-	<data name="Extra brut" xml:space="preserve">
-		<value>Extra brut</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Extra dry" xml:space="preserve">
-		<value>Εξαιρετικά ξηρό</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
 		<value>Ενισχυμένος οίνος</value>
@@ -225,14 +205,6 @@
 	<data name="Malic acid" xml:space="preserve">
 		<value>Μηλικό οξύ</value>
 		<comment>AcidityRegulator</comment>
-	</data>
-	<data name="Medium dry" xml:space="preserve">
-		<value>Μέτριο ξηρό</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Medium sweet" xml:space="preserve">
-		<value>Μέτριο γλυκό</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
 	</data>
 	<data name="Metatartaric acid" xml:space="preserve">
 		<value>Μετατρυγικό οξύ</value>
@@ -355,10 +327,6 @@
 		<value>Θειώδη</value>
 		<comment>Preservative</comment>
 		<comment>1</comment>
-	</data>
-	<data name="Sweet" xml:space="preserve">
-		<value>Γλυκό</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
 	</data>
 	<data name="Tartaric acid" xml:space="preserve">
 		<value>Τρυγικό οξύ</value>

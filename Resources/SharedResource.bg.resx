@@ -86,14 +86,6 @@
 		<value>Бутилирането може да се извършва в защитна атмосфера</value>
 		<comment>Packaging gases&#13; Article 48a(6) of Delegated Regulation (EU) 2019/33 clearly states, ‘the indication of additives falling under the&#13; category “packaging gases” in the list of ingredients may be replaced by the specific particular “Bottled in a&#13; protective atmosphere” or “Bottling may happen in a protective atmosphere”’. &#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208</comment>
 	</data>
-	<data name="Brut" xml:space="preserve">
-		<value>Брут</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Brut nature" xml:space="preserve">
-		<value>Brut nature</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
 	<data name="Calcium sulphate" xml:space="preserve">
 		<value>Калциев сулфат</value>
 		<comment>AcidityRegulator</comment>
@@ -154,10 +146,6 @@
 		<value>Не употребявайте алкохол, когато шофирате автомобил, мотоциклет или работите с машини.</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Dry" xml:space="preserve">
-		<value>Сух</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
 	<data name="Egg" xml:space="preserve">
 		<value>Яйца</value>
 		<comment>ClarifyingAgent</comment>
@@ -174,14 +162,6 @@
 	<data name="Expedition liqueur" xml:space="preserve">
 		<value>Експедиционен ликьор</value>
 		<comment>RawMaterial</comment>
-	</data>
-	<data name="Extra brut" xml:space="preserve">
-		<value>Екстра брут</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Extra dry" xml:space="preserve">
-		<value>екстра сухо</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
 		<value>Бяло вино</value>
@@ -225,14 +205,6 @@
 	<data name="Malic acid" xml:space="preserve">
 		<value>Ябълчена киселина</value>
 		<comment>AcidityRegulator</comment>
-	</data>
-	<data name="Medium dry" xml:space="preserve">
-		<value>Средно сух</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Medium sweet" xml:space="preserve">
-		<value>Средно сладко</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
 	</data>
 	<data name="Metatartaric acid" xml:space="preserve">
 		<value>Метаварова киселина</value>
@@ -355,10 +327,6 @@
 		<value>Сулфити</value>
 		<comment>Preservative</comment>
 		<comment>1</comment>
-	</data>
-	<data name="Sweet" xml:space="preserve">
-		<value>Сладка</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
 	</data>
 	<data name="Tartaric acid" xml:space="preserve">
 		<value>Винена киселина</value>

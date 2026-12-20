@@ -1,0 +1,32 @@
+{
+  "sources": {
+    "sparkling": "Delegated Regulation (EU) 2019/33, Annex III Part A (Article 47(1)), consolidated version CELEX 02019R0033-20250118",
+    "other": "Delegated Regulation (EU) 2019/33, Annex III Part B (Article 52(1)), consolidated version CELEX 02019R0033-20250118",
+    "read": "2026-12-20 on eur-lex.europa.eu; every language version prints the same multilingual lists, which do not name the language of each term, so a glossary term can only be checked to belong to its list. The English version is under 'terms'; 'versions' holds the lists that a language version prints differently (no Irish version exists)"
+  },
+  "terms": {
+    "sparkling: brut nature": ["brut nature", "naturherb", "bruto natural", "pas dosé", "dosage zéro", "natūralusis briutas", "īsts bruts", "přírodně tvrdé", "popolnoma suho", "dosaggio zero", "брют натюр", "brut natur"],
+    "sparkling: extra brut": ["extra brut", "extra herb", "ekstra briutas", "ekstra brut", "ekstra bruts", "zvláště tvrdé", "extra bruto", "izredno suho", "ekstra wytrawne", "екстра брют"],
+    "sparkling: brut": ["brut", "herb", "briutas", "bruts", "tvrdé", "bruto", "zelo suho", "bardzo wytrawne", "брют"],
+    "sparkling: extra dry": ["extra dry", "extra trocken", "extra seco", "labai sausas", "ekstra kuiv", "ekstra sausais", "különlegesen száraz", "wytrawne", "suho", "zvláště suché", "extra suché", "екстра сухо", "extra sec", "ekstra tør", "vrlo suho"],
+    "sparkling: dry": ["sec", "trocken", "secco", "asciutto", "dry", "tør", "ξηρός", "seco", "torr", "kuiva", "sausas", "kuiv", "sausais", "száraz", "półwytrawne", "polsuho", "suché", "сухо", "suho"],
+    "sparkling: medium dry": ["demi-sec", "halbtrocken", "abboccato", "medium dry", "halvtør", "ημίξηρος", "semi seco", "meio seco", "halvtorr", "puolikuiva", "pusiau sausas", "poolkuiv", "pussausais", "félszáraz", "półsłodkie", "polsladko", "polosuché", "polosladké", "полусухо", "polusuho"],
+    "sparkling: sweet": ["doux", "mild", "dolce", "sweet", "sød", "γλυκός", "dulce", "doce", "söt", "makea", "saldus", "magus", "édes", "ħelu", "słodkie", "sladko", "sladké", "сладко", "dulce", "saldais", "slatko"],
+    "other: dry": ["сухо", "seco", "suché", "tør", "trocken", "kuiv", "ξηρός", "dry", "sec", "secco", "asciutto", "sausais", "sausas", "száraz", "droog", "wytrawne", "seco", "sec", "suho", "kuiva", "torrt"],
+    "other: medium dry": ["полусухо", "semiseco", "polosuché", "halvtør", "halbtrocken", "poolkuiv", "ημίξηρος", "medium dry", "demi-sec", "abboccato", "pussausais", "pusiau sausas", "félszáraz", "halfdroog", "półwytrawne", "meio seco", "adamado", "demisec", "polsuho", "puolikuiva", "halvtorrt", "polusuho"],
+    "other: medium sweet": ["полусладко", "semidulce", "polosladké", "halvsød", "lieblich", "poolmagus", "ημίγλυκος", "medium", "medium sweet", "moelleux", "amabile", "pussaldais", "pusiau saldus", "félédes", "halfzoet", "półsłodkie", "meio doce", "demidulce", "polsladko", "puolimakea", "halvsött", "poluslatko"],
+    "other: sweet": ["сладко", "dulce", "sladké", "sød", "süss", "magus", "γλυκός", "sweet", "doux", "dolce", "saldais", "saldus", "édes", "ħelu", "zoet", "słodkie", "doce", "dulce", "sladko", "makea", "sött", "slatko"]
+  },
+  "versions": {
+    "de": {
+      "other: sweet": ["сладко", "dulce", "sladké", "sød", "süß", "magus", "γλυκός", "sweet", "doux", "dolce", "saldais", "saldus", "édes", "ħelu", "zoet", "słodkie", "doce", "dulce", "sladko", "makea", "sött", "slatko"]
+    },
+    "et": {
+      "sparkling: extra brut": ["ekstra brut", "ekstra herb", "ekstra briutas", "ekstra brut", "ekstra bruts", "zvláště tvrdé", "ekstra bruto", "izredno suho", "ekstra wytrawne", "екстра брют"],
+      "sparkling: extra dry": ["ekstra dry", "ekstra trocken", "ekstra seco", "labai sausas", "ekstra kuiv", "ekstra sausais", "különlegesen száraz", "wytrawne", "suho", "zvláště suché", "ekstra suché", "екстра сухо", "ekstra sec", "ekstra tør", "vrlo suho"]
+    },
+    "mt": {
+      "sparkling: brut nature": ["brut nature", "naturherb", "bruto natural", "pas dosé", "dosage zéro", "natūralusis briutas", "īsts bruts", "přírodně tvrdé", "popolnoma suho", "dosaggio żero", "брют натюр", "brut natur"]
+    }
+  }
+}

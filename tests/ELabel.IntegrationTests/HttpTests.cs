@@ -157,6 +157,23 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("de", WineType.Sparkling, "mild")]
+        [InlineData("de", WineType.White, "süß")]
+        [InlineData("pt", WineType.Sparkling, "doce")]
+        [InlineData("en", WineType.White, "sweet")]
+        public async Task The_label_names_the_sugar_content_as_annex_iii_does_for_its_wine(string language, WineType type, string sweet)
+        {
+            string sku = $"HTTP-SUGAR-{(int)type}-24";
+            await AddProductAsync(sku, new WineInformation { Type = type, SugarContent = WineSugarContent.Sweet });
+            HttpRequestMessage request = new(HttpMethod.Get, $"/l/{sku}");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Matches($@"<div class=""p-2 first-letter-upper"">\s*{Regex.Escape(sweet)}\s*</div>", page);
+        }
+
+        [Theory]
         [InlineData(LoginPath)]
         [InlineData("/l/HTTP-HEADERS-24")]
         [InlineData("/page-that-does-not-exist")]
@@ -222,7 +239,7 @@ namespace ELabel.IntegrationTests
             await context.SaveChangesAsync(Token);
         }
 
-        private async Task<Product> AddProductAsync(string sku)
+        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null)
         {
             using IServiceScope scope = _factory.Services.CreateScope();
             ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -236,7 +253,7 @@ namespace ELabel.IntegrationTests
                 Name = $"Integration Reserva {sku}",
                 Kind = ProductKind.Wine,
                 Volume = 0.75f,
-                WineInformation = new WineInformation(),
+                WineInformation = wine ?? new WineInformation(),
                 PackagingGases = PackagingGases.None,
                 NutritionInformation = new NutritionInformation(),
                 ResponsibleConsumption = new ResponsibleConsumption(),

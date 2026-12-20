@@ -86,14 +86,6 @@
 		<value>Buteljering kan ske i en skyddande atmosfär</value>
 		<comment>Packaging gases&#13; Article 48a(6) of Delegated Regulation (EU) 2019/33 clearly states, ‘the indication of additives falling under the&#13; category “packaging gases” in the list of ingredients may be replaced by the specific particular “Bottled in a&#13; protective atmosphere” or “Bottling may happen in a protective atmosphere”’. &#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208</comment>
 	</data>
-	<data name="Brut" xml:space="preserve">
-		<value>Brut</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Brut nature" xml:space="preserve">
-		<value>Brut natur</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
 	<data name="Calcium sulphate" xml:space="preserve">
 		<value>Kalciumsulfat</value>
 		<comment>AcidityRegulator</comment>
@@ -154,10 +146,6 @@
 		<value>Drick inte när du kör bil, motorcykel eller använder maskiner</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Dry" xml:space="preserve">
-		<value>Torr</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
 	<data name="Egg" xml:space="preserve">
 		<value>Ägg</value>
 		<comment>ClarifyingAgent</comment>
@@ -174,14 +162,6 @@
 	<data name="Expedition liqueur" xml:space="preserve">
 		<value>Expedition likör</value>
 		<comment>RawMaterial</comment>
-	</data>
-	<data name="Extra brut" xml:space="preserve">
-		<value>Extra brut</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Extra dry" xml:space="preserve">
-		<value>Extra torr</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
 		<value>Starkvin</value>
@@ -225,14 +205,6 @@
 	<data name="Malic acid" xml:space="preserve">
 		<value>Äppelsyra</value>
 		<comment>AcidityRegulator</comment>
-	</data>
-	<data name="Medium dry" xml:space="preserve">
-		<value>Medium torr</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Medium sweet" xml:space="preserve">
-		<value>Medium söt</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
 	</data>
 	<data name="Metatartaric acid" xml:space="preserve">
 		<value>Metavinsyra</value>
@@ -355,10 +327,6 @@
 		<value>Sulfiter</value>
 		<comment>Preservative</comment>
 		<comment>1</comment>
-	</data>
-	<data name="Sweet" xml:space="preserve">
-		<value>Söt</value>
-		<comment>Check glossary with tag "Wine sugar content"</comment>
 	</data>
 	<data name="Tartaric acid" xml:space="preserve">
 		<value>Vinsyra</value>

@@ -156,7 +156,7 @@ Wherever EU law defines a term, its translation must be the wording of the offic
 
 The law gives one form of each term, and not always the same number in every language: the Italian text of Regulation 1169/2011 uses the plural where the English uses the singular. The label shows the official form; the other forms are translations that await review by native speakers, and the test output lists them per language.
 
-Today the tests check, in every language, the ingredient categories against [official-ingredient-categories.json](tests/ELabel.Tests/Data/official-ingredient-categories.json) and the rows of the nutrition table against Annex XV of Regulation 1169/2011, kept in [official-nutrition-declaration.json](tests/ELabel.Tests/Data/official-nutrition-declaration.json), so a translation that drifts from the law fails the build.
+Today the tests check, in every language, the ingredient categories against [official-ingredient-categories.json](tests/ELabel.Tests/Data/official-ingredient-categories.json) and the rows of the nutrition table against Annex XV of Regulation 1169/2011, kept in [official-nutrition-declaration.json](tests/ELabel.Tests/Data/official-nutrition-declaration.json), and the sugar content against the lists of Annex III of Delegated Regulation 2019/33, kept in [official-sugar-content.json](tests/ELabel.Tests/Data/official-sugar-content.json), so a translation that drifts from the law fails the build.
 
 To correct or add a translation, open a pull request that edits the glossary or the resource file and cites the EUR-Lex text (CELEX number and article or annex) it comes from. Proofreading by native speakers is a big help, above all for the forms the law does not give and for the sentences it does not define.
 

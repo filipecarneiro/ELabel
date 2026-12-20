@@ -118,6 +118,9 @@ namespace ELabel.Tests
         [InlineData("""
             "Salt": {"source": "s", "languages": {"pt": {"official": "invariable", "forms": {"invariable": "sal", "plural": "sais"}}}}
             """, "invariable term has no other forms")]
+        [InlineData("""
+            "Salt": {"source": "s", "languages": {"pt": {"official": "invariable", "forms": {"invariable": "sal"}, "note": ""}}}
+            """, "note is blank")]
         public void A_malformed_file_is_refused_with_the_reason(string term, string reason)
         {
             InvalidDataException refused = Assert.Throws<InvalidDataException>(() => Load(term));
@@ -133,10 +136,15 @@ namespace ELabel.Tests
         }
 
         private static IEnumerable<(string Term, string Language, string Text)> UnverifiedForms() =>
-            from term in Embedded.Terms
-            from language in term.Value.Languages
-            from form in language.Value.UnverifiedForms
-            select (term.Key, language.Key, language.Value.Forms[form]);
+            (from term in Embedded.Terms
+             from language in term.Value.Languages
+             from form in language.Value.UnverifiedForms
+             select (term.Key, language.Key, language.Value.Forms[form]))
+            .Concat(
+                from term in Embedded.Terms
+                from language in term.Value.Languages
+                where language.Value.Note is not null
+                select (term.Key, language.Key, $"{language.Value.OfficialText} ({language.Value.Note})"));
 
         private static IEnumerable<string> LabelLanguages() =>
             Directory.GetFiles(Path.Combine(PipelineTests.RepositoryRoot(), "Resources"), "SharedResource.*.resx")

@@ -1,5 +1,8 @@
 @model ELabel.ViewModels.LabelDto
+@using System.Globalization
+@using ELabel.Localization
 @inject IHtmlLocalizer<SharedResource> Localizer
+@inject IGlossary Glossary
 
 @{
     ViewData["Title"] = @Model.Title;
@@ -43,8 +46,8 @@
 
         @if (Model.WineInformation is not null && Model.WineInformation.SugarContent is not null)
         {
-            <div class="p-2">
-                @Localizer[EnumHelper.GetDisplayName(Model.WineInformation.SugarContent)!]
+            <div class="p-2 first-letter-upper">
+                @Glossary.GetOfficial(SugarContentTerms.GlossaryTerm(Model.WineInformation.SugarContent.Value, Model.WineInformation.Type), CultureInfo.CurrentCulture.TwoLetterISOLanguageName)
             </div>
         }
 
