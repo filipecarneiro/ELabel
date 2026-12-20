@@ -5,7 +5,7 @@ namespace ELabel.Extensions
 {
     public class OptimizedImage
     {
-        public OptimizedImage(string contentType, byte[] content, int width, int height,string? pixelDensity)
+        public OptimizedImage(string contentType, byte[] content, int width, int height, string? pixelDensity)
         {
             ContentType = contentType;
             Content = content;
@@ -24,7 +24,8 @@ namespace ELabel.Extensions
 
         public string? PixelDensity { get; }
 
-        public int BiggerSideLenght {
+        public int BiggerSideLenght
+        {
             get
             {
                 return Width >= Height ? Width : Height;
@@ -110,7 +111,7 @@ namespace ELabel.Extensions
         {
             List<OptimizedImage?> images = new List<OptimizedImage?>();
 
-            foreach(var size in sizes)
+            foreach (var size in sizes)
             {
                 OptimizedImage? optimizedImage = Optimize(content, size.SideLenght, size.SideLenght, size.PixelDensity, quality);
 

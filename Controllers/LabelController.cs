@@ -70,7 +70,7 @@ namespace ELabel.Controllers
 
             LabelDto labelDto = product.ToLabelDto();
 
-            if(labelDto.FoodBusinessOperator != null && String.IsNullOrWhiteSpace(labelDto.FoodBusinessOperator.Name))
+            if (labelDto.FoodBusinessOperator != null && String.IsNullOrWhiteSpace(labelDto.FoodBusinessOperator.Name))
             {
                 labelDto.FoodBusinessOperator.Name = _producer.Name;
             }

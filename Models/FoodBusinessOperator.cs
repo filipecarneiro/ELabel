@@ -15,7 +15,7 @@ namespace ELabel.Models
 
         [Column("FBOName")]
         [Ganss.Excel.Column("FBOName")]
-        [Display(Name = "Name", Description = "Food business operator name.")] 
+        [Display(Name = "Name", Description = "Food business operator name.")]
         [StringLength(100)]
         [DataType(DataType.Text)]
         [MaxLength(100)]

@@ -10,7 +10,7 @@ namespace ELabel.Models
     public class Image : BaseEntity
     {
         public static int MinBiggerSideLenght = 500;
-        public static int MaxBiggerSideLenght = MinBiggerSideLenght* 4;
+        public static int MaxBiggerSideLenght = MinBiggerSideLenght * 4;
         public static readonly List<(int SideLenght, string PixelDensity)> DefaultSizes = new()
         {
             (MinBiggerSideLenght / 4, "0.25x"),

@@ -21,7 +21,7 @@ namespace ELabel.Areas.Admin.Controllers
         }
 
         // GET: Image/Download/5
-        [ResponseCache(Duration = 60*60*24*30)]
+        [ResponseCache(Duration = 60 * 60 * 24 * 30)]
         public async Task<IActionResult> Download(Guid? id)
         {
             if (id == null || _context.Image == null)

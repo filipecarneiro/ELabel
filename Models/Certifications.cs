@@ -20,7 +20,7 @@ namespace ELabel.Models
 
         public bool HasAny()
         {
-            if(Organic || Vegetarian || Vegan)
+            if (Organic || Vegetarian || Vegan)
                 return true;
 
             return false;

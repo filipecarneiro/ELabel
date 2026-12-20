@@ -58,7 +58,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
 
     string? knownNetworks = builder.Configuration.GetValue<string>("KnownNetworks");
     if (!String.IsNullOrWhiteSpace(knownNetworks))
-    { 
+    {
         foreach (string knownNetwork in knownNetworks.Split(','))
         {
             options.KnownIPNetworks.Add(IPNetwork.Parse(knownNetwork));

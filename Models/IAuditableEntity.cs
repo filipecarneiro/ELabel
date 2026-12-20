@@ -25,8 +25,10 @@ namespace ELabel.Models
             }
         }
 
-        DateTime UpdatedOnToLocalTime { 
-            get {
+        DateTime UpdatedOnToLocalTime
+        {
+            get
+            {
                 return UpdatedOn.ToLocalTime();
             }
         }

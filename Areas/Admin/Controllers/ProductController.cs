@@ -68,7 +68,7 @@ namespace ELabel.Areas.Admin.Controllers
                                           p.WineInformation.SugarContent != null && EnumHelper.GetDisplayName(p.WineInformation.SugarContent)?.ToLower() == filterText ||
                                           p.WineInformation.Appellation != null && p.WineInformation.Appellation.Contains(filterText, StringComparison.InvariantCultureIgnoreCase) ||
                                           p.Logistics.Sku != null && p.Logistics.Sku.Contains(filterText, StringComparison.InvariantCultureIgnoreCase)
-                                         
+
                                    );
             }
 
@@ -160,7 +160,7 @@ namespace ELabel.Areas.Admin.Controllers
             string labelUrl = product.GetAbsoluteLabelUrl(baseUrl, useRedirectUrl: true, useExternalShortUrl: true);
             string filename = "QR Code " + product.GetTitle();
 
-            QrCodeInfo qrCodeInfo = new QrCodeInfo( labelUrl, filename);
+            QrCodeInfo qrCodeInfo = new QrCodeInfo(labelUrl, filename);
             wineProductDetailsDto.QrCodeInfo = qrCodeInfo;
 
             ViewBag.ProducerName = _producer.Name;
@@ -544,7 +544,7 @@ namespace ELabel.Areas.Admin.Controllers
             var query = await _context.Product
                                       .Include(p => p.Images.Where(i => i.PixelDensity == Image.ExportPixelDensity))
                                       .Include(p => p.ProductIngredients.OrderBy(pi => pi.Order))
-                                        //.ThenInclude(pi => pi.Ingredient)
+                                      //.ThenInclude(pi => pi.Ingredient)
                                       .AsSplitQuery()
                                       .AsNoTracking()
                                       .OrderBy(p => p.Name)
@@ -556,7 +556,7 @@ namespace ELabel.Areas.Admin.Controllers
             string baseUrl = UrlHelper.GetBaseUrl(Request);
             foreach (ProductExcelDto product in products)
             {
-                if(product.Code is not null)
+                if (product.Code is not null)
                     product.LabelUrl = Product.GetAbsoluteLabelUrl(baseUrl, product.Code);
             }
 
@@ -675,7 +675,7 @@ namespace ELabel.Areas.Admin.Controllers
 
                     await _context.SaveChangesAsync();
 
-                    if(importedProduct.IngredientIdList != null)
+                    if (importedProduct.IngredientIdList != null)
                     {
                         // Delete existing Product Ingredients
 
@@ -734,7 +734,7 @@ namespace ELabel.Areas.Admin.Controllers
 
                         // Add images to database
 
-                        foreach(OptimizedImage? optimizedImage in optimizedImages)
+                        foreach (OptimizedImage? optimizedImage in optimizedImages)
                         {
                             if (optimizedImage == null)
                                 continue;
@@ -867,7 +867,7 @@ namespace ELabel.Areas.Admin.Controllers
 
                 // Add images to database
 
-                foreach(OptimizedImage? optimizedImage in optimizedImages)
+                foreach (OptimizedImage? optimizedImage in optimizedImages)
                 {
                     if (optimizedImage == null)
                         continue;

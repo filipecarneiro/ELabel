@@ -113,7 +113,7 @@ namespace ELabel.Models
         public NutritionInformation DeepCopy()
         {
             NutritionInformation other = (NutritionInformation)this.MemberwiseClone();
-            
+
             other.Energy = new Energy(this.Energy.Kilocalorie, this.Energy.Kilojoule);
 
             return other;

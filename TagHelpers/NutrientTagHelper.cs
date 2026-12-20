@@ -54,12 +54,12 @@ namespace ELabel.TagHelpers
                 valueRange = ValueRange.Zero;
                 decimals = 0;
             }
-            else if(Value > 0 && Value <= Tolerance)
-            { 
+            else if (Value > 0 && Value <= Tolerance)
+            {
                 valueRange = ValueRange.Low;
                 decimals = MaxDecimals;
             }
-            else if(Value > Tolerance && Value < highValue) 
+            else if (Value > Tolerance && Value < highValue)
             {
                 valueRange = ValueRange.Normal;
                 decimals = MaxDecimals;

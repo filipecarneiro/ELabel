@@ -157,7 +157,7 @@ namespace Net.Codecrete.QrCodeGenerator
         /// or the resulting image is wider than 32,768 pixels.</exception>
         public static byte[] ToJpeg(this QrCode qrCode, int scale, int border)
         {
-            SKColor background = new SKColor(255,255,255,254);
+            SKColor background = new SKColor(255, 255, 255, 254);
             return qrCode.ToJpeg(scale, border, SKColors.Black, background);
         }
 

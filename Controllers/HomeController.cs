@@ -53,7 +53,7 @@ namespace ELabel.Controllers
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error([FromRoute] int? id)
         {
-            if(id != null && id == 404)
+            if (id != null && id == 404)
             {
                 StatusCodeReExecuteFeature? statusCodeReExecuteFeature = (StatusCodeReExecuteFeature?)HttpContext.Features.Get<IStatusCodeReExecuteFeature>();
 
