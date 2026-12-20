@@ -165,13 +165,6 @@
 </form>
 
 <div>
-    @*
-    @if (Model != null && Model.Image != null)
-    {
-        <a asp-action="DeleteImage" asp-route-id="@Model?.Id">Delete image</a> <span>|</span>
-    }
-    <a asp-action="ChangeImage" asp-route-id="@Model?.Id">Change image</a> |
-    *@
     <a asp-action="Index">Back to List</a>
 </div>
 
@@ -181,30 +174,31 @@
     <script>
         $(document).ready(function () {
 
-            $("#buttonRemove").on('click', function () {
+            // Each request posts the whole list, so a second click before the answer would lose the first change.
+            function updateIngredients(button, url) {
+                const buttons = $("#buttonAdd, #buttonRemove").prop("disabled", true);
                 $.ajax({
-                    async: true,
                     data: $('#form').serialize(),
                     type: "POST",
-                    url: '/Admin/Product/RemoveIngredient',
+                    url: url,
                     success: function (partialView) {
-                        console.log("partialView: " + partialView);
                         $('#productIngredientsContainer').html(partialView);
+                    },
+                    error: function (xhr) {
+                        console.error("Updating the ingredients failed", url, xhr.status);
+                    },
+                    complete: function () {
+                        buttons.prop("disabled", false);
                     }
                 });
+            }
+
+            $("#buttonRemove").on('click', function () {
+                updateIngredients(this, '/Admin/Product/RemoveIngredient');
             });
 
             $("#buttonAdd").on('click', function () {
-                $.ajax({
-                    async: true,
-                    data: $('#form').serialize(),
-                    type: "POST",
-                    url: '/Admin/Product/AddIngredient',
-                    success: function (partialView) {
-                        console.log("partialView: " + partialView);
-                        $('#productIngredientsContainer').html(partialView);
-                    }
-                });
+                updateIngredients(this, '/Admin/Product/AddIngredient');
             });
         });
     </script>

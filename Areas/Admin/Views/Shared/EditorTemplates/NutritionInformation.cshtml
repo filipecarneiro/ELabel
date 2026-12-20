@@ -118,22 +118,16 @@
         var portionVolume = parseFloat(inputPortionVolume.value)
 
         var alcohol = parseFloat(inputLabAnalysisAlcohol.value)
-        console.log("alcohol = " + alcohol)
 
         var residualSugar = parseFloat(inputLabAnalysisResidualSugar.value)
-        console.log("residualSugar = " + residualSugar)
 
         var totalAcidity = parseFloat(inputLabAnalysisTotalAcidity.value)
-        console.log("totalAcidity = " + totalAcidity)
 
         var kilocalories = ((7.9 * alcohol) * 7) + (residualSugar * 4) + (totalAcidity * 4)
-        console.log("kilocalories = " + kilocalories)
 
         var kilocaloriesPerPortion = (portionVolume / 1000) * kilocalories
-        console.log("kilocaloriesPerPortion = " + kilocaloriesPerPortion)
 
         var carbohydrateSugarPerPortion = (portionVolume / 1000) * residualSugar
-        console.log("carbohydrateSugarPerPortion = " + carbohydrateSugarPerPortion)
 
         inputEnergyKilocalorie.value = Math.ceil(kilocaloriesPerPortion * 10) / 10
         inputCarbohydrateSugar.value = Math.ceil(carbohydrateSugarPerPortion * 10) / 10
