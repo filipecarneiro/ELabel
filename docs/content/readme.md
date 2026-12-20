@@ -45,23 +45,39 @@ We believe that technology to provide non-commercial nutrition information to be
 
 ## 📖 EU Regulations
 
-Regulations (EU) of the European Parliament and of the Council:
+Last reviewed in December 2026. Links point to the latest consolidated version on EUR-Lex.
 
-- [EU 2021/2117](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02021R2117-20211206) amending Regulations:
-	- [EU 1308/2013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02013R1308-20231208&qid=1701283989850) establishing a common organisation of the markets in agricultural products
-	- [EU 1151/2012](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02012R1151-20220608&qid=1701284230571) on quality schemes for agricultural products and foodstuffs
-	- [EU 251/2014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02014R0251-20231208&qid=1701284265305) on the definition, description, presentation, labelling and the protection of geographical indications of aromatised wine products (**aromatised wine labelling**)
-	- [EU 228/2013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02013R0228-20211207&qid=1701284298071) laying down specific measures for agriculture in the outermost regions of the Union
-- [EU 1169/2011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20180101&qid=1701362311604) provision of food information to consumers (**food labelling**)
-- [EU 2019/934](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32019R0934&qid=1701362513497) regards wine-growing areas where the alcoholic strength may be increased...
-- [EU 2019/33](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208) regards applications for protection of designations of origin, geographical indications and traditional terms in the wine sector
-- [EU 1308/2013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02013R1308-20231208) establishing a common organisation of the markets in agricultural products
+### Wine labelling
+
+Regulations of the European Parliament and of the Council:
+
+- [EU 1308/2013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R1308-20260818) establishing a common organisation of the markets in agricultural products (**wine labelling**, Articles 119 to 122), amended by:
+	- [EU 2021/2117](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021R2117) introducing the ingredient list, the nutrition declaration and the electronic label, applicable since 8 December 2023
+	- [EU 2026/471](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R0471) (**wine package**): the terms "alcohol-free" and "reduced alcohol" and the indication "produced by de-alcoholisation" from 19 September 2027, no ingredient list or nutrition declaration for products intended solely for export, and powers for the Commission to set a common pictogram and layout for the electronic label
+- [EU 251/2014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02014R0251-20260318) on the definition, description, presentation, labelling and the protection of geographical indications of aromatised wine products (**aromatised wine labelling**)
+- [EU 1169/2011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02011R1169-20250401) on the provision of food information to consumers (**food labelling**)
+- [EU 2024/1143](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1143-20260318) on geographical indications for wine, spirit drinks and agricultural products, repealing [EU 1151/2012](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02012R1151-20220608) from 13 May 2024
+- [EU 228/2013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0228-20250627) laying down specific measures for agriculture in the outermost regions of the Union
+
+Commission Delegated Regulations:
+
+- [EU 2019/33](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20250118) on protected designations of origin, geographical indications, traditional terms, **labelling and presentation** in the wine sector (compulsory particulars, bottler and producer indications, sugar content terms)
+- [EU 2019/934](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0934-20241229) on oenological practices, including the additives and processing aids that may appear in the ingredient list
+
+### Packaging and packaging waste
+
+- [EU 2025/40](https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng) on packaging and packaging waste (**PPWR**), applicable since 12 August 2026 and repealing Directive 94/62/EC:
+	- Article 15(6): the packaging manufacturer's name, registered trade name or trademark, postal address and, where available, electronic contact, shown on the packaging or through a QR code or another data carrier
+	- Article 12: harmonised material composition (sorting) label, mandatory from 12 August 2028 at the earliest, once the Commission adopts the implementing acts on label formats and digital marking
+	- Article 12(5): information given through a data carrier must not be shown with sales or marketing content, and only the personal data needed to give access to it may be collected
 
 ### Notes
 
 - [C/2023/1190](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ:C_202301190) Questions and answers on the implementation of new EU wine labelling provisions
+- [C/2024/694](https://eur-lex.europa.eu/eli/C/2024/694/oj/eng) Questions and answers on the de-alcoholisation of wines
 - [Guidance document](https://food.ec.europa.eu/system/files/2016-10/labelling_nutrition-vitamins_minerals-guidance_tolerances_1212_en.pdf) Guidance document on the tolerances for nutrition labelling purposes
 - [Guidance table](https://food.ec.europa.eu/system/files/2016-10/labelling_nutrition-vitamins_minerals-guidance_tolerances_summary_table_012013_en.pdf) Guidance document tolerances: Simplified summary table
+- [PPWR FAQ](https://environment.ec.europa.eu/publications/faq-packaging-and-packaging-waste-regulation-ppwr_en) Frequently asked questions on the Packaging and Packaging Waste Regulation
 
 ## 📱How to Use
 
