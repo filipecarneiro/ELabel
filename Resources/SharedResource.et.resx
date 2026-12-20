@@ -102,10 +102,6 @@
 		<value>Karamell</value>
 		<comment>Other</comment>
 	</data>
-	<data name="Carbohydrate" xml:space="preserve">
-		<value>Süsivesikute</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Carbon dioxide" xml:space="preserve">
 		<value>Süsinikdioksiid</value>
 		<comment>RawMaterial</comment>
@@ -171,10 +167,6 @@
 		<value>Elektrooniline märgis, mille on esitanud:</value>
 		<comment>Footer</comment>
 	</data>
-	<data name="Energy" xml:space="preserve">
-		<value>Energia</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Enrichment substance" xml:space="preserve">
 		<value>Rikastav aine</value>
 		<comment>IngredientCategory</comment>
@@ -190,10 +182,6 @@
 	<data name="Extra dry" xml:space="preserve">
 		<value>Eriti kuiv</value>
 		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Fat" xml:space="preserve">
-		<value>Rasv</value>
-		<comment>Nutrition Information</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
 		<value>Kangendatud vein</value>
@@ -323,10 +311,6 @@
 		<value>Tootja</value>
 		<comment>Indication of the producer.&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
 	</data>
-	<data name="Protein" xml:space="preserve">
-		<value>Proteiin</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Raw material" xml:space="preserve">
 		<value>Toormaterjal</value>
 		<comment>IngredientCategory</comment>
@@ -342,10 +326,6 @@
 	<data name="Rosé wine" xml:space="preserve">
 		<value>Roosa vein</value>
 		<comment>WineType</comment>
-	</data>
-	<data name="Salt" xml:space="preserve">
-		<value>Sool</value>
-		<comment>Nutrition Information</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Valige keel</value>
@@ -407,13 +387,5 @@
 	<data name="Yeast mannoproteins" xml:space="preserve">
 		<value>Pärmi mannoproteiinid</value>
 		<comment>Stabiliser</comment>
-	</data>
-	<data name="of which Saturates" xml:space="preserve">
-		<value>millest küllastunud</value>
-		<comment>Nutrition Information</comment>
-	</data>
-	<data name="of which Sugars" xml:space="preserve">
-		<value>millest suhkrud</value>
-		<comment>Nutrition Information</comment>
 	</data>
 </root>

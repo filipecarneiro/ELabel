@@ -102,10 +102,6 @@
 		<value>Karamela</value>
 		<comment>Other</comment>
 	</data>
-	<data name="Carbohydrate" xml:space="preserve">
-		<value>Ogljikovih hidratov</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Carbon dioxide" xml:space="preserve">
 		<value>Ogljikov dioksid</value>
 		<comment>RawMaterial</comment>
@@ -171,10 +167,6 @@
 		<value>Elektronska nalepka, ki jo zagotavlja</value>
 		<comment>Footer</comment>
 	</data>
-	<data name="Energy" xml:space="preserve">
-		<value>Energija</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Enrichment substance" xml:space="preserve">
 		<value>Snov za obogatitev</value>
 		<comment>IngredientCategory</comment>
@@ -190,10 +182,6 @@
 	<data name="Extra dry" xml:space="preserve">
 		<value>Zelo suho</value>
 		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Fat" xml:space="preserve">
-		<value>Fat</value>
-		<comment>Nutrition Information</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
 		<value>Okrepljeno vino</value>
@@ -323,10 +311,6 @@
 		<value>Proizvaja</value>
 		<comment>Indication of the producer.&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
 	</data>
-	<data name="Protein" xml:space="preserve">
-		<value>Beljakovina</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Raw material" xml:space="preserve">
 		<value>Surovina</value>
 		<comment>IngredientCategory</comment>
@@ -342,10 +326,6 @@
 	<data name="Rosé wine" xml:space="preserve">
 		<value>Vino rosé</value>
 		<comment>WineType</comment>
-	</data>
-	<data name="Salt" xml:space="preserve">
-		<value>Sol</value>
-		<comment>Nutrition Information</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Izberite jezik</value>
@@ -407,13 +387,5 @@
 	<data name="Yeast mannoproteins" xml:space="preserve">
 		<value>Manoproteini kvasovk</value>
 		<comment>Stabiliser</comment>
-	</data>
-	<data name="of which Saturates" xml:space="preserve">
-		<value>od tega nasičene maščobe</value>
-		<comment>Nutrition Information</comment>
-	</data>
-	<data name="of which Sugars" xml:space="preserve">
-		<value>od tega sladkorji</value>
-		<comment>Nutrition Information</comment>
 	</data>
 </root>

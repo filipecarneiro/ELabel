@@ -61,6 +61,7 @@ namespace ELabel.Tests
         [InlineData("singular", GrammaticalNumber.Singular, GlossaryForm.Nominative)]
         [InlineData("plural", GrammaticalNumber.Plural, GlossaryForm.Nominative)]
         [InlineData("genitive.plural", GrammaticalNumber.Plural, "genitive")]
+        [InlineData("invariable", GrammaticalNumber.Invariable, GlossaryForm.Nominative)]
         public void A_form_key_names_number_and_case(string key, GrammaticalNumber number, string grammaticalCase)
         {
             GlossaryForm form = GlossaryForm.Parse(key);
@@ -77,6 +78,14 @@ namespace ELabel.Tests
         public void A_malformed_form_key_is_refused(string key)
         {
             Assert.Throws<FormatException>(() => GlossaryForm.Parse(key));
+        }
+
+        [Fact]
+        public void A_term_the_label_always_shows_fails_loudly_when_missing()
+        {
+            KeyNotFoundException missing = Assert.Throws<KeyNotFoundException>(() => Embedded.GetOfficial("salt", "xx"));
+
+            Assert.Contains("'salt' in 'xx'", missing.Message);
         }
 
         [Fact]
@@ -106,6 +115,9 @@ namespace ELabel.Tests
         [InlineData("""
             "Sweetener": {"source": "s", "languages": {"pt": {"official": "singular", "forms": {"singular": "Edulcorante"}, "verified": true}}}
             """, "verified")]
+        [InlineData("""
+            "Salt": {"source": "s", "languages": {"pt": {"official": "invariable", "forms": {"invariable": "sal", "plural": "sais"}}}}
+            """, "invariable term has no other forms")]
         public void A_malformed_file_is_refused_with_the_reason(string term, string reason)
         {
             InvalidDataException refused = Assert.Throws<InvalidDataException>(() => Load(term));

@@ -78,3 +78,8 @@ a {
 .sign {
     max-height: 50px;
 }
+
+// Glossary terms keep the law's lower case; the row shows an initial capital.
+.first-letter-upper::first-letter {
+    text-transform: uppercase;
+}

@@ -141,6 +141,22 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("pt", "lípidos", "dos quais saturados")]
+        [InlineData("lt", "riebalai", "iš kurių sočiųjų riebalų rūgščių")]
+        [InlineData("en", "fat", "of which saturates")]
+        public async Task The_nutrition_table_names_nutrients_as_annex_xv_does(string language, string fat, string saturates)
+        {
+            await AddProductAsync("HTTP-NUTRITION-24");
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-NUTRITION-24");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<th scope=\"row\" class=\"border-0 first-letter-upper\">{fat}</th>", page);
+            Assert.Contains($"<th scope=\"row\" class=\"fst-italic ps-5\">{saturates}</th>", page);
+        }
+
+        [Theory]
         [InlineData(LoginPath)]
         [InlineData("/l/HTTP-HEADERS-24")]
         [InlineData("/page-that-does-not-exist")]

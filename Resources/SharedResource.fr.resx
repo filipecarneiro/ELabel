@@ -102,10 +102,6 @@
 		<value>Caramel</value>
 		<comment>Other</comment>
 	</data>
-	<data name="Carbohydrate" xml:space="preserve">
-		<value>Glucides</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Carbon dioxide" xml:space="preserve">
 		<value>Dioxyde de carbone</value>
 		<comment>RawMaterial</comment>
@@ -170,10 +166,6 @@
 		<value>Étiquette électronique fournie par</value>
 		<comment>Footer</comment>
 	</data>
-	<data name="Energy" xml:space="preserve">
-		<value>Énergie</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Enrichment substance" xml:space="preserve">
 		<value>Substances utilisées pour l’enrichissement</value>
 		<comment>IngredientCategory</comment>
@@ -189,10 +181,6 @@
 	<data name="Extra dry" xml:space="preserve">
 		<value>Extra sec</value>
 		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Fat" xml:space="preserve">
-		<value>Graisse</value>
-		<comment>Nutrition Information</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
 		<value>Vin fortifié</value>
@@ -318,10 +306,6 @@
 		<value>Produit par</value>
 		<comment>Indication of the producer.&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
 	</data>
-	<data name="Protein" xml:space="preserve">
-		<value>Protéine</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Raw material" xml:space="preserve">
 		<value>Matières premières</value>
 		<comment>IngredientCategory</comment>
@@ -337,10 +321,6 @@
 	<data name="Rosé wine" xml:space="preserve">
 		<value>Vin rosé</value>
 		<comment>WineType</comment>
-	</data>
-	<data name="Salt" xml:space="preserve">
-		<value>Sel</value>
-		<comment>Nutrition Information</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Sélection de la langue</value>
@@ -401,13 +381,5 @@
 	<data name="Yeast mannoproteins" xml:space="preserve">
 		<value>Mannoprotéines de levure</value>
 		<comment>Stabiliser</comment>
-	</data>
-	<data name="of which Saturates" xml:space="preserve">
-		<value>Dont gras saturés </value>
-		<comment>Nutrition Information</comment>
-	</data>
-	<data name="of which Sugars" xml:space="preserve">
-		<value>Dont sucres</value>
-		<comment>Nutrition Information</comment>
 	</data>
 </root>

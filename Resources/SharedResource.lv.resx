@@ -102,10 +102,6 @@
 		<value>Karamele</value>
 		<comment>Other</comment>
 	</data>
-	<data name="Carbohydrate" xml:space="preserve">
-		<value>Ogļhidrātu</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Carbon dioxide" xml:space="preserve">
 		<value>Ogļskābā gāze</value>
 		<comment>RawMaterial</comment>
@@ -171,10 +167,6 @@
 		<value>Elektronisko etiķeti, ko nodrošina</value>
 		<comment>Footer</comment>
 	</data>
-	<data name="Energy" xml:space="preserve">
-		<value>Enerģija</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Enrichment substance" xml:space="preserve">
 		<value>Bagātināšanas viela</value>
 		<comment>IngredientCategory</comment>
@@ -190,10 +182,6 @@
 	<data name="Extra dry" xml:space="preserve">
 		<value>Īpaši sauss</value>
 		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Fat" xml:space="preserve">
-		<value>Tauki</value>
-		<comment>Nutrition Information</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
 		<value>Stiprināts vīns</value>
@@ -323,10 +311,6 @@
 		<value>Režisors</value>
 		<comment>Indication of the producer.&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
 	</data>
-	<data name="Protein" xml:space="preserve">
-		<value>Olbaltumvielas</value>
-		<comment>Nutrition Information</comment>
-	</data>
 	<data name="Raw material" xml:space="preserve">
 		<value>Izejviela</value>
 		<comment>IngredientCategory</comment>
@@ -342,10 +326,6 @@
 	<data name="Rosé wine" xml:space="preserve">
 		<value>Rozā vīns</value>
 		<comment>WineType</comment>
-	</data>
-	<data name="Salt" xml:space="preserve">
-		<value>Sāls</value>
-		<comment>Nutrition Information</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Izvēlēties valodu</value>
@@ -407,13 +387,5 @@
 	<data name="Yeast mannoproteins" xml:space="preserve">
 		<value>Rauga mannoproteīni</value>
 		<comment>Stabiliser</comment>
-	</data>
-	<data name="of which Saturates" xml:space="preserve">
-		<value>no tiem piesātinātās taukskābes</value>
-		<comment>Nutrition Information</comment>
-	</data>
-	<data name="of which Sugars" xml:space="preserve">
-		<value>no tiem cukuri</value>
-		<comment>Nutrition Information</comment>
 	</data>
 </root>

@@ -9289,3 +9289,7 @@ a {
 .sign {
   max-height: 50px;
 }
+
+.first-letter-upper::first-letter {
+  text-transform: uppercase;
+}

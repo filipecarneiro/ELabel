@@ -17,6 +17,15 @@ namespace ELabel.Localization
         string? Find(string term, string language, GlossaryForm form);
     }
 
+    public static class GlossaryExtensions
+    {
+        /// <summary>The official wording of a term the label always shows; its absence is a defect of the glossary.</summary>
+        /// <exception cref="KeyNotFoundException">The glossary lacks the term in that language.</exception>
+        public static string GetOfficial(this IGlossary glossary, string term, string language) =>
+            glossary.FindOfficial(term, language)
+            ?? throw new KeyNotFoundException($"The glossary lacks '{term}' in '{language}'.");
+    }
+
     public enum GrammaticalGender
     {
         Masculine,
@@ -118,6 +127,8 @@ namespace ELabel.Localization
                     throw new InvalidDataException($"its official form '{official}' is missing");
                 if (forms.Values.Any(string.IsNullOrWhiteSpace))
                     throw new InvalidDataException("a form is blank");
+                if (official.Number == GrammaticalNumber.Invariable && forms.Count > 1)
+                    throw new InvalidDataException("an invariable term has no other forms");
 
                 return new GlossaryEntry(official, forms.ToFrozenDictionary(), ReadGender(file.Gender));
             }

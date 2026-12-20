@@ -1,12 +1,18 @@
 @model NutritionInformation
 @inject IHtmlLocalizer<SharedResource> Localizer
+@inject ELabel.Localization.IGlossary Glossary
+@{
+    // Row names are the Annex XV wording of Regulation (EU) No 1169/2011, kept in lower case as the law writes them.
+    string language = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
+    string Nutrient(string term) => ELabel.Localization.GlossaryExtensions.GetOfficial(Glossary, term, language);
+}
 
 <table class="table table-responsive caption-top w-100 mb-3">
     <caption class="text-end border-bottom pe-2">@Localizer["Nutritions per"]&nbsp;@Html.DisplayFor(model => model.PortionVolume)</caption>
 
     <tbody>
         <tr>
-            <th scope="row" rowspan="2">@Localizer["Energy"]</th>
+            <th scope="row" rowspan="2" class="first-letter-upper">@Nutrient("energy")</th>
             <td class="text-end">
                 <energy value="@Model.Energy.KilojouleValue" unit="kJ"></energy>
             </td>
@@ -17,37 +23,37 @@
             </td>
         </tr>
         <tr>
-            <th scope="row" class="border-0">@Localizer["Fat"]</th>
+            <th scope="row" class="border-0 first-letter-upper">@Nutrient("fat")</th>
             <td class="text-end">
                 <nutrient value="@Model.FatTotal" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
             </td>
         </tr>
         <tr>
-            <th scope="row" class="fst-italic ps-5">@Localizer["of which Saturates"]</th>
+            <th scope="row" class="fst-italic ps-5">@Nutrient("of which saturates")</th>
             <td class="text-end">
                 <nutrient value="@Model.FatSaturates" tolerance="0.1f" max-decimals="1" unit="g"></nutrient>
             </td>
         </tr>
         <tr>
-            <th scope="row" class="border-0">@Localizer["Carbohydrate"]</th>
+            <th scope="row" class="border-0 first-letter-upper">@Nutrient("carbohydrate")</th>
             <td class="text-end">
                 <nutrient value="@Model.CarbohydrateTotal" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
             </td>
         </tr>
         <tr>
-            <th scope="row" class="fst-italic ps-5">@Localizer["of which Sugars"]</th>
+            <th scope="row" class="fst-italic ps-5">@Nutrient("of which sugars")</th>
             <td class="text-end">
                 <nutrient value="@Model.CarbohydrateSugar" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
             </td>
         </tr>
         <tr>
-            <th scope="row">@Localizer["Protein"]</th>
+            <th scope="row" class="first-letter-upper">@Nutrient("protein")</th>
             <td class="text-end">
                 <nutrient value="@Model.Protein" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
             </td>
         </tr>
         <tr>
-            <th scope="row">@Localizer["Salt"]</th>
+            <th scope="row" class="first-letter-upper">@Nutrient("salt")</th>
             <td class="text-end text-break">
                 <nutrient value="@Model.Salt" tolerance="0.0125f" max-decimals="2" unit="g"></nutrient>
             </td>
