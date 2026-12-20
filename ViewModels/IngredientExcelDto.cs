@@ -6,7 +6,7 @@ namespace ELabel.ViewModels
     {
         public required Guid Id { get; set; }
 
-        public required string Name { get; set; }
+        public required string Name { get; set => field = value?.Trim()!; }
 
         public required IngredientCategory Category { get; set; }
 

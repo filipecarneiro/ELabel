@@ -11,7 +11,7 @@ namespace ELabel.ViewModels
         [Required]
         [StringLength(100)]
         [DataType(DataType.Text)]
-        public required string Name { get; set; }
+        public required string Name { get; set => field = value?.Trim()!; }
 
         [Required]
         [EnumDataType(typeof(IngredientCategory))]
