@@ -43,6 +43,15 @@ jobs:
           ELABEL_IMAGE: elabel:smoke
         run: dotnet test --project tests/ELabel.ImageTests
 
+      # Fails the release on a critical or high vulnerability that already has a fix, so the fix ships first.
+      - name: Scan the image for vulnerabilities
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: elabel:smoke
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'
+
       - name: Log in to Docker Hub
         uses: docker/login-action@v4
         with:
