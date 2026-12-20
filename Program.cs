@@ -32,6 +32,7 @@ builder.Configuration.AddEnvironmentVariables(prefix: "ELABEL_");
 builder.Services.AddELabelIdentity();
 builder.Services.AddLoginRateLimiter();
 builder.Services.AddPrivateByDefault();
+builder.Services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database");
 
 // Only the scaffolded Login and Logout pages exist: the default Identity UI would expose Register to anyone.
 builder.Services.ConfigureApplicationCookie(options =>
@@ -166,5 +167,8 @@ app.MapControllerRoute(
 );
 
 app.MapRazorPages();
+
+// For the reverse proxy and the CI smoke test: 200 when the app reaches its database, 503 otherwise.
+app.MapHealthChecks("/healthz").AllowAnonymous().DisableRateLimiting();
 
 app.Run();

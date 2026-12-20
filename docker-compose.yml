@@ -15,7 +15,8 @@ services:
       Producer__Name: 'My Winery'
       ELABEL_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
     depends_on:
-      - db
+      db:
+        condition: service_healthy
 
   db:
     restart: always
@@ -32,6 +33,10 @@ services:
       ACCEPT_EULA: Y
       MSSQL_PID: Express
       MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 10s
+      retries: 30
 
 volumes:
   data:

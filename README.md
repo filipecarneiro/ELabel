@@ -133,7 +133,7 @@ docker compose up -d
 docker compose logs -f
 ```
 
-`db` will take some time in the first start, so the app will restart a couple of times. Be patient!
+`db` takes some time on the first start; the app waits until the database answers its health check. `http://<host>/healthz` answers 200 once the app reaches the database.
 
 When you see something like `Now listening on: http://[::]:8080` on the log, open your browser with the server name or IP address.
 
