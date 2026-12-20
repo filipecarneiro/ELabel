@@ -234,6 +234,22 @@ namespace ELabel.IntegrationTests
             Assert.Contains($"alt=\"{alt}\"", page);
         }
 
+        [Theory]
+        [InlineData("HTTP-PROVENANCE-31", "PT", "pl", "Wskazanie miejsca wytworzenia: Portugalia")]
+        [InlineData("HTTP-PROVENANCE-32", "ZA", "de", "Angabe der Herkunft: Südafrika")]
+        [InlineData("HTTP-PROVENANCE-33", "PT", "bg", "Обозначение на мястото на произход: Португалия")]
+        [InlineData("HTTP-PROVENANCE-34", "XK", "en", "Indication of provenance: XK")]
+        public async Task The_country_of_origin_is_named_after_the_title_of_article_45(string sku, string country, string language, string provenance)
+        {
+            await AddProductAsync(sku, country: country);
+            HttpRequestMessage request = new(HttpMethod.Get, $"/l/{sku}");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<span class=\"d-block first-letter-upper\">{provenance}</span>", page);
+        }
+
         [Fact]
         public async Task The_ean_is_separated_from_its_label_by_a_non_breaking_space()
         {
@@ -456,7 +472,7 @@ namespace ELabel.IntegrationTests
             await context.SaveChangesAsync(Token);
         }
 
-        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, NutritionInformation? nutrition = null, ulong? ean = null, Certifications? certifications = null)
+        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, NutritionInformation? nutrition = null, ulong? ean = null, Certifications? certifications = null, string? country = null)
         {
             using IServiceScope scope = _factory.Services.CreateScope();
             ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -476,7 +492,7 @@ namespace ELabel.IntegrationTests
                 ResponsibleConsumption = new ResponsibleConsumption(),
                 Certifications = certifications ?? new Certifications(),
                 FoodBusinessOperator = new FoodBusinessOperator { Type = operatorType, Name = "Quinta de Teste" },
-                Logistics = new Logistics { Sku = sku, Ean = ean },
+                Logistics = new Logistics { Sku = sku, Ean = ean, Country = country },
                 Portability = new Portability(),
                 CreatedOn = DateTime.UtcNow,
                 CreatedBy = "integration-test",

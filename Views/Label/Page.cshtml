@@ -3,6 +3,7 @@
 @using ELabel.Localization
 @inject IHtmlLocalizer<SharedResource> Localizer
 @inject IGlossary Glossary
+@inject ICountryNames CountryNames
 
 @{
     ViewData["Title"] = @Model.Title;
@@ -182,7 +183,9 @@
                 }
                 @if (Model.Logistics?.Country is not null)
                 {
-                    <span>@Model.Logistics?.Country</span>
+                    string language = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
+                    @* Article 45 of 2019/33 names the particular; the country keeps its code when the authority table lacks it. *@
+                    <span class="d-block first-letter-upper">@Glossary.GetOfficial("indication of provenance", language): @(CountryNames.Find(Model.Logistics.Country, language) ?? Model.Logistics.Country)</span>
                 }
             </p>
 

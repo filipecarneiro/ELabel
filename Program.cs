@@ -47,6 +47,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddLocalization();
 // Loaded at startup so a malformed glossary stops the app before it serves a label.
 builder.Services.AddSingleton<IGlossary>(Glossary.LoadEmbedded());
+builder.Services.AddSingleton<ICountryNames>(CountryNames.LoadEmbedded());
 builder.Services.AddControllersWithViews(IdentitySetup.RequireSignedInUser).AddViewLocalization();
 builder.Services.AddSingleton<IStringLocalizerFactory, ResourceManagerStringLocalizerFactory>();
 builder.Services.AddHttpContextAccessor();

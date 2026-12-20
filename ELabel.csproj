@@ -30,6 +30,8 @@
   <ItemGroup>
     <Content Remove="Resources/Glossary/glossary.json" />
     <EmbeddedResource Include="Resources/Glossary/glossary.json" LogicalName="ELabel.Glossary.json" />
+    <Content Remove="Resources/Countries/country-names.json" />
+    <EmbeddedResource Include="Resources/Countries/country-names.json" LogicalName="ELabel.CountryNames.json" />
   </ItemGroup>
 
   <ItemGroup>

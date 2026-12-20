@@ -175,6 +175,7 @@ The tests check, in every language, each group of terms against the official tex
 | Raw materials | Article 48a of Delegated Regulation 2019/33 | [official-raw-materials.json](tests/ELabel.Tests/Data/official-raw-materials.json) |
 | Packaging gases particulars | Article 48a(6) of Delegated Regulation 2019/33 | [official-packaging-gases.json](tests/ELabel.Tests/Data/official-packaging-gases.json) |
 | Organic certification | Annex IV of Regulation 2018/848 | [official-organic-terms.json](tests/ELabel.Tests/Data/official-organic-terms.json) |
+| Country of origin, introduced by the title of Article 45 | Article 45 of Delegated Regulation 2019/33; country names from the [Country authority table](https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/country) of the Publications Office | [official-provenance.json](tests/ELabel.Tests/Data/official-provenance.json), [country-names.json](Resources/Countries/country-names.json) |
 | Oenological substances | Annex I Part A Table 2 of Delegated Regulation 2019/934 | [official-oenological-substances.json](tests/ELabel.Tests/Data/official-oenological-substances.json) |
 | Sucrose, also shown for an ingredient named sugar | Annex II Section A of Delegated Regulation 2019/934 | [official-sucrose.json](tests/ELabel.Tests/Data/official-sucrose.json) |
 | Sparkling and liqueur wine | Annex VII Part II of Regulation 1308/2013 | [official-wine-categories.json](tests/ELabel.Tests/Data/official-wine-categories.json) |
