@@ -61,6 +61,7 @@ namespace ELabel.Controllers
                             .Include(p => p.Images.OrderBy(i => i.Width))
                             .Include(p => p.ProductIngredients.OrderBy(pi => pi.Order))
                             .ThenInclude(pi => pi.Ingredient)
+                            .AsSplitQuery()
                             .AsNoTracking()
                             .FirstOrDefaultAsync(m => m.Id == id);
 

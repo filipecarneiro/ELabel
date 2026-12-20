@@ -146,6 +146,7 @@ namespace ELabel.Areas.Admin.Controllers
                                         .Include(p => p.Images.OrderBy(i => i.Width))
                                         .Include(p => p.ProductIngredients.OrderBy(pi => pi.Order))
                                         .ThenInclude(pi => pi.Ingredient)
+                                        .AsSplitQuery()
                                         .AsNoTracking()
                                         .FirstOrDefaultAsync(m => m.Id == id);
 
@@ -236,6 +237,7 @@ namespace ELabel.Areas.Admin.Controllers
                                         .Include(p => p.Images)
                                         .Include(p => p.ProductIngredients.OrderBy(pi => pi.Order))
                                         //.ThenInclude(pi => pi.Ingredient)
+                                        .AsSplitQuery()
                                         .FirstOrDefaultAsync(m => m.Id == id);
             if (product == null)
             {
@@ -331,6 +333,7 @@ namespace ELabel.Areas.Admin.Controllers
                                         .Include(p => p.Images)
                                         .Include(p => p.ProductIngredients.OrderBy(pi => pi.Order))
                                         //.ThenInclude(pi => pi.Ingredient)
+                                        .AsSplitQuery()
                                         .FirstOrDefaultAsync(m => m.Id == id);
             if (product == null)
             {
@@ -489,6 +492,7 @@ namespace ELabel.Areas.Admin.Controllers
                                       .Include(p => p.Images.Where(i => i.PixelDensity == Image.ExportPixelDensity))
                                       .Include(p => p.ProductIngredients.OrderBy(pi => pi.Order))
                                         //.ThenInclude(pi => pi.Ingredient)
+                                      .AsSplitQuery()
                                       .AsNoTracking()
                                       .OrderBy(p => p.Name)
                                       .ToListAsync();
