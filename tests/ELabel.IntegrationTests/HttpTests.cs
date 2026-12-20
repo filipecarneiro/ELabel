@@ -204,6 +204,20 @@ namespace ELabel.IntegrationTests
             Assert.Contains($"<span class='ingredient'>{grapes}</span>", page);
         }
 
+        [Theory]
+        [InlineData("pt", "Ingredientes e declaração nutricional.")]
+        [InlineData("de", "Zutaten und Nährwertdeklaration.")]
+        public async Task The_share_description_names_the_sections_as_the_law_does(string language, string description)
+        {
+            await AddProductAsync("HTTP-SHARE-28");
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-SHARE-28");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Equal(description, System.Text.RegularExpressions.Regex.Match(page, "og:description\" content=\"([^\"]*)\"").Groups[1].Value);
+        }
+
         [Fact]
         public async Task The_ean_is_separated_from_its_label_by_a_non_breaking_space()
         {
@@ -265,9 +279,9 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
-        [InlineData("pt", "Declaração nutricional", "por 100 ml")]
-        [InlineData("fr", "Déclaration nutritionnelle", "pour 100 ml")]
-        [InlineData("en", "Nutrition declaration", "per 100 ml")]
+        [InlineData("pt", "declaração nutricional", "por 100 ml")]
+        [InlineData("de", "Nährwertdeklaration", "je 100 ml")]
+        [InlineData("en", "nutrition declaration", "per 100 ml")]
         public async Task The_nutrition_table_is_headed_and_captioned_as_1169_2011_words_it(string language, string heading, string caption)
         {
             await AddProductAsync("HTTP-NUTRITION-25");
@@ -276,7 +290,7 @@ namespace ELabel.IntegrationTests
 
             string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
-            Assert.Contains($"<h3>{heading}</h3>", page);
+            Assert.Contains($"<h3 class=\"first-letter-upper\">{heading}</h3>", page);
             Assert.Contains($">{caption}</caption>", page);
         }
 

@@ -12,13 +12,18 @@ namespace ELabel.Tests
         }
 
         [Fact]
-        public void Every_language_heads_the_table_with_the_title_of_section_3()
+        public void Every_language_keeps_the_title_of_section_3_as_running_text_writes_it()
         {
             Dictionary<string, string> headings = Fixture().GetProperty("heading").Deserialize<Dictionary<string, string>>()!;
             GlossaryTerm entry = Glossary.LoadEmbedded().Terms["nutrition declaration"];
 
             Assert.Equal(24, entry.Languages.Count);
-            Assert.All(entry.Languages, language => Assert.Equal(headings[language.Key], language.Value.OfficialText));
+            Assert.All(entry.Languages, language =>
+            {
+                string heading = headings[language.Key];
+                string runningText = language.Key == "de" ? heading : string.Concat(heading[..1].ToLowerInvariant(), heading.AsSpan(1));
+                Assert.Equal(runningText, language.Value.OfficialText);
+            });
         }
 
         [Fact]

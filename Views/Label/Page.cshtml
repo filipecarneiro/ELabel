@@ -93,7 +93,7 @@
 @if (Model.NutritionInformation is not null && Model.NutritionInformation.Energy is not null)
 {
     <div class="pb-3">
-        <h3>@Glossary.GetOfficial("nutrition declaration", CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h3>
+        <h3 class="first-letter-upper">@Glossary.GetOfficial("nutrition declaration", CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h3>
         <div>
 
         @Html.DisplayFor(model => model.NutritionInformation)
@@ -195,5 +195,9 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="@Model.LabelUrl">
     <meta property="og:image" content="@Model.ShareImageUrl">
-    <meta property="og:description" content="@Localizer["Ingredients and nutrition information"].">
+    @{
+        string language = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
+        string description = string.Format(CultureInfo.CurrentCulture, Localizer["{0} and {1}"].Value, Glossary.GetOfficial("ingredients", language), Glossary.GetOfficial("nutrition declaration", language));
+    }
+    <meta property="og:description" content="@TextCase.UpperFirst(description, CultureInfo.CurrentCulture).">
 }

@@ -106,10 +106,6 @@
 		<value>Hemsida</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Ingredients and nutrition information" xml:space="preserve">
-		<value>Ingredienser och näringsinformation</value>
-		<comment>Open graph meta description.</comment>
-	</data>
 	<data name="Nutritions per" xml:space="preserve">
 		<value>Näring per</value>
 		<comment>Nutrition Information&#13; &#13; Energy values and nutrition values must be indicated per 100 g or per 100 ml (Article 32(2) of the FIC Regulation).&#13; &#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011R1169-20180101&amp;qid=1701362311604</comment>
