@@ -60,11 +60,11 @@
 	</resheader>
 	<data name="Acidity regulator" xml:space="preserve">
 		<value>Correttori di acidità</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Activators for alcoholic and malolactic fermentation" xml:space="preserve">
 		<value>Attivatori della fermentazione alcolica e malolattica</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Admin Dashboard" xml:space="preserve">
 		<value>Pannello di amministrazione </value>
@@ -76,7 +76,7 @@
 	</data>
 	<data name="Antioxidant" xml:space="preserve">
 		<value>Antiossidanti</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Ascorbic acid" xml:space="preserve">
 		<value>Acido ascorbico</value>
@@ -148,7 +148,7 @@
 	</data>
 	<data name="Clarifying agents" xml:space="preserve">
 		<value>Agenti chiarificanti</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Concentrated grape must" xml:space="preserve">
 		<value>Mosto d'uva concentrato</value>
@@ -160,7 +160,7 @@
 	</data>
 	<data name="Correction of defects" xml:space="preserve">
 		<value>Correzione di difetti</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Dimethyldicarbonate" xml:space="preserve">
 		<value>Dimetildicarbonato</value>
@@ -201,7 +201,7 @@
 	</data>
 	<data name="Enzymes" xml:space="preserve">
 		<value>Enzimi</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Expedition liqueur" xml:space="preserve">
 		<value>Liquore di spedizione</value>
@@ -221,7 +221,7 @@
 	</data>
 	<data name="Fermentation agents" xml:space="preserve">
 		<value>Agenti di fermentazione</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
 		<value>Vini alcolizzati</value>
@@ -233,15 +233,15 @@
 	</data>
 	<data name="Gases and packaging gases" xml:space="preserve">
 		<value>Gas e gas di imballaggio</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Other practices" xml:space="preserve">
 		<value>Altre pratiche</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Adsorbents" xml:space="preserve">
 		<value>Adsorbenti</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Grapes" xml:space="preserve">
 		<value>Uva</value>
@@ -357,7 +357,7 @@
 	</data>
 	<data name="Preservative" xml:space="preserve">
 		<value>Conservanti</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Produced and Bottled by" xml:space="preserve">
 		<value>Prodotto e imbottigliato da</value>
@@ -401,7 +401,7 @@
 	</data>
 	<data name="Sequestrant" xml:space="preserve">
 		<value>Sequestranti</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Sold by" xml:space="preserve">
 		<value>Venduto da</value>
@@ -413,7 +413,7 @@
 	</data>
 	<data name="Stabiliser" xml:space="preserve">
 		<value>Stabilizzanti</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Sucrose" xml:space="preserve">
 		<value>Saccarosio</value>
@@ -434,7 +434,7 @@
 	</data>
 	<data name="Sweetener" xml:space="preserve">
 		<value>Edulcoranti</value>
-		<comment>IngredientCategory</comment>
+		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Tartaric acid" xml:space="preserve">
 		<value>Acido tartarico</value>

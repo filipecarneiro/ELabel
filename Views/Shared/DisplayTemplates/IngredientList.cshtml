@@ -49,6 +49,7 @@
 
         if(category!= null && category != IngredientCategory.RawMaterial && category != IngredientCategory.Other)
         {
+            // The display name keys the official category name of the visitor's language in SharedResource.<language>.resx.
             string categoryName = EnumHelper.GetDisplayName(category) ?? "";
             string localizedCategoryName = Localizer[categoryName].Value;
 

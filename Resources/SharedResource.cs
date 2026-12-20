@@ -1,8 +1,9 @@
 namespace ELabel.Resources
 {
-    //This is a dummy class only, but currently it is required
-    //It also must be named like your .resx files
-    //in this case, they would be at ELabel/Resources/SharedResource.xx-YY.resx
+    /// <summary>
+    /// Marker type for IStringLocalizer&lt;SharedResource&gt;: its name ties it to SharedResource.resx (English) and SharedResource.&lt;language&gt;.resx.
+    /// A term defined by EU law takes the wording of that language's official text on EUR-Lex; each entry's comment names the act.
+    /// </summary>
     public class SharedResource
     {
     }

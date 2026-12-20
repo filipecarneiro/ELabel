@@ -7,7 +7,6 @@
 [![GitHub License](https://img.shields.io/github/license/filipecarneiro/ELabel)](https://github.com/filipecarneiro/ELabel/blob/main/LICENSE.txt)
 [![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-10.0-blue)](https://learn.microsoft.com/en-us/aspnet/core/?view=aspnetcore-10.0)
 [![Docker Image](https://img.shields.io/badge/Docker-Image-blue?link=https%3A%2F%2Fhub.docker.com%2Fr%2Ffcarneiro%2Felabel)](https://hub.docker.com/repository/docker/fcarneiro/elabel/general)
-[![Lokalise progress](https://img.shields.io/badge/Lokalise-100%25-FF6336)](https://app.lokalise.com/public/811531676572f985a58773.20133510/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://makeapullrequest.com)
 
 # Open E-Label
@@ -20,30 +19,30 @@ Electronic labels provide ***allergy***, ***energy***, ***ingredient*** and ***n
 
 We believe that technology to provide non-commercial nutrition information to benefit consumers should be made available for free.
 
-[<img title="Bulgarian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/bg.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=781)
-[<img title="Croatian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/hr.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=793)
-[<img title="Czech" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/cz.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=765)
-[<img title="Danish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/dk.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=767)
-[<img title="Dutch" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/nl.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=737)
-[<img title="English" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/gb.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=640)
-[<img title="Estonian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/ee.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=10154)
-[<img title="Finnish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/fi.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=768)
-[<img title="French" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/fr.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=673)
-[<img title="German" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/de.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=666)
-[<img title="Greek" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/gr.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=761)
-[<img title="Hungarian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/hu.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=773)
-[<img title="Irish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/ie.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=949)
-[<img title="Italian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/it.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=734)
-[<img title="Latvian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/lv.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=10153)
-[<img title="Lithuanian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/lt.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=10152)
-[<img title="Maltese" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/mt.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=882)
-[<img title="Polish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/pl.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=748)
-[<img title="Portuguese" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/pt.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=1057)
-[<img title="Romanian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/ro.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=770)
-[<img title="Slovak" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/sk.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=799)
-[<img title="Slovene" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/si.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=10159)
-[<img title="Spanish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/es.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=1056)
-[<img title="Swedish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/wwwroot/lib/flag-icons/flags/4x3/se.svg" target="_blank" />](https://app.lokalise.com/project/811531676572f985a58773.20133510/?view=single&reference_lang_id=640&single_lang_id=754)
+<img title="Bulgarian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/bg.svg" alt="Bulgarian" />
+<img title="Croatian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/hr.svg" alt="Croatian" />
+<img title="Czech" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/cz.svg" alt="Czech" />
+<img title="Danish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/dk.svg" alt="Danish" />
+<img title="Dutch" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/nl.svg" alt="Dutch" />
+<img title="English" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/gb.svg" alt="English" />
+<img title="Estonian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/ee.svg" alt="Estonian" />
+<img title="Finnish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/fi.svg" alt="Finnish" />
+<img title="French" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/fr.svg" alt="French" />
+<img title="German" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/de.svg" alt="German" />
+<img title="Greek" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/gr.svg" alt="Greek" />
+<img title="Hungarian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/hu.svg" alt="Hungarian" />
+<img title="Irish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/ie.svg" alt="Irish" />
+<img title="Italian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/it.svg" alt="Italian" />
+<img title="Latvian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/lv.svg" alt="Latvian" />
+<img title="Lithuanian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/lt.svg" alt="Lithuanian" />
+<img title="Maltese" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/mt.svg" alt="Maltese" />
+<img title="Polish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/pl.svg" alt="Polish" />
+<img title="Portuguese" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/pt.svg" alt="Portuguese" />
+<img title="Romanian" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/ro.svg" alt="Romanian" />
+<img title="Slovak" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/sk.svg" alt="Slovak" />
+<img title="Slovene" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/si.svg" alt="Slovene" />
+<img title="Spanish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/es.svg" alt="Spanish" />
+<img title="Swedish" width="32" height="18" src="https://raw.githubusercontent.com/filipecarneiro/ELabel/main/docs/static/img/flags/se.svg" alt="Swedish" />
 
 ## 🧾 Features
 
@@ -143,16 +142,16 @@ Contributions are welcome! Please read our [contributing guidelines](https://git
 
 ### Translation
 
-Translations for Open E-Label are managed through [Lokalise](https://lokalise.com/), an online translation management tool.
+The label is shown in the 24 official languages of the European Union. Translations live in the code, one resource file per language: [Resources/SharedResource.resx](Resources/SharedResource.resx) for English and `Resources/SharedResource.<language>.resx` for the others.
 
-Click the link below to join the project! Even if your language is completely translated, extra proofreading is a big help! Please feel free to review the existing translations, and vote for alternatives that might be more appropriate.
+Wherever EU law defines a term, its translation must be the wording of the official text in that language, taken from [EUR-Lex](https://eur-lex.europa.eu/), where every language version is equally authentic. This applies, for example, to:
 
-- [Join the E-Label translation team](https://app.lokalise.com/public/811531676572f985a58773.20133510/)
+- the ingredient categories, from Annex VII Part C of [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02011R1169-20250401) and, for wine, Annex I Part A Table 2 of [Delegated Regulation (EU) 2019/934](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0934-20241229);
+- the wine particulars of [Delegated Regulation (EU) 2019/33](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20250118), such as "Bottled in a protective atmosphere".
 
-For more information about the translation editor and tools, please see the [Lokalise translate and collaborate documents](https://docs.lokalise.com/en/collections/2909016-translate-and-collaborate).
+Today the tests check every ingredient category, in every language, against the official names kept in [official-ingredient-categories.json](tests/ELabel.Tests/Data/official-ingredient-categories.json), so a translation that drifts from the law fails the build.
 
-Translations are downloaded from Lokalise on every release.
-Check the current [localization statistics](https://app.lokalise.com/statistics/811531676572f985a58773.20133510/).
+To correct or add a translation, open a pull request that edits the resource file and cites the EUR-Lex text (CELEX number and article or annex) it comes from. Proofreading by native speakers is a big help for the terms the law does not define.
 
 ## ⚖️ License
 
