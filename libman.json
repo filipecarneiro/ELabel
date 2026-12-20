@@ -3,7 +3,7 @@
   "defaultProvider": "cdnjs",
   "libraries": [
     {
-      "library": "bootstrap@5.3.3",
+      "library": "bootstrap@5.3.9",
       "destination": "wwwroot/lib/bootstrap/"
     },
     {
@@ -11,7 +11,7 @@
       "destination": "wwwroot/lib/jquery/"
     },
     {
-      "library": "jquery-validate@1.21.0",
+      "library": "jquery-validate@1.22.1",
       "destination": "wwwroot/lib/jquery-validate/"
     },
     {
@@ -19,7 +19,7 @@
       "destination": "wwwroot/lib/jquery-validation-unobtrusive/"
     },
     {
-      "library": "bootstrap-icons@1.11.3",
+      "library": "bootstrap-icons@1.13.2",
       "destination": "wwwroot/lib/bootstrap-icons/",
       "files": [
         "bootstrap-icons.svg",
