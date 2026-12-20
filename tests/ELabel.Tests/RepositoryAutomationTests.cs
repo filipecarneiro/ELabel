@@ -27,6 +27,14 @@ namespace ELabel.Tests
         }
 
         [Fact]
+        public void The_runtime_image_is_chiseled_and_carries_icu_for_the_label_cultures()
+        {
+            string dockerfile = File.ReadAllText(Path.Combine(PipelineTests.RepositoryRoot(), "Dockerfile"));
+
+            Assert.Contains("FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble-chiseled-extra AS base", dockerfile);
+        }
+
+        [Fact]
         public void The_tests_workflow_fails_on_unformatted_code_before_testing()
         {
             string workflow = File.ReadAllText(Path.Combine(PipelineTests.RepositoryRoot(), ".github", "workflows", "tests.yml"));
