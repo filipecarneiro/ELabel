@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ELabel.Areas.Admin.Controllers
 {
@@ -428,6 +429,17 @@ namespace ELabel.Areas.Admin.Controllers
             }
         }
 
+        /// <summary>
+        /// The export carries only the 1x image, so regenerating from an unchanged one would drop the larger sizes.
+        /// </summary>
+        internal static bool ShouldReplaceImages([NotNullWhen(true)] byte[]? importedImage, byte[]? exportedImage)
+        {
+            if (importedImage == null)
+                return false;
+
+            return exportedImage == null || !importedImage.AsSpan().SequenceEqual(exportedImage);
+        }
+
         internal static List<Guid> FindRepeatedIngredientIds(IEnumerable<ProductIngredientDto> productIngredients)
         {
             return productIngredients.Where(pi => !pi.ToDelete)
@@ -615,7 +627,12 @@ namespace ELabel.Areas.Admin.Controllers
                     {
                         byte[]? imageByteBuffer = ImageHelper.ConvertFromDataUrl(importedProduct.ImageDataUrl);
 
-                        if (imageByteBuffer == null)
+                        byte[]? exportedImage = await _context.Image
+                                                              .Where(i => i.ProductId == product.Id && i.PixelDensity == Image.ExportPixelDensity)
+                                                              .Select(i => i.Content)
+                                                              .FirstOrDefaultAsync();
+
+                        if (!ShouldReplaceImages(imageByteBuffer, exportedImage))
                             continue;
 
                         int? biggerSideLenght = ImageHelper.GetBiggerSideLenght(imageByteBuffer);
