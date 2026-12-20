@@ -797,9 +797,19 @@ namespace ELabel.Areas.Admin.Controllers
                     return View(imageFileUpload);
                 }
 
-                // Resize image
-
-                OptimizedImage?[] optimizedImages = ImageHelper.OptimizedSet(byteArray, Image.DefaultSizes, Image.DefaultQuality);
+                OptimizedImage?[] optimizedImages;
+                try
+                {
+                    optimizedImages = ImageHelper.OptimizedSet(byteArray, Image.DefaultSizes, Image.DefaultQuality);
+                }
+                catch (Exception e)
+                {
+                    // A file whose header looks like an image but cannot be decoded is bad input, not a fault of the app.
+                    _logger.LogWarning(e, "Image {FileName} for product {ProductId} could not be decoded", imageFileUpload.File.FileName, id);
+                    ModelState.AddModelError("CustomError", "The image could not be processed. Try another JPEG, PNG or WebP file.");
+                    ViewData["ProductTitle"] = ProductTitle;
+                    return View(imageFileUpload);
+                }
 
                 // Delete existing images
 
