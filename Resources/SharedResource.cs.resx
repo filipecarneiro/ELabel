@@ -62,14 +62,6 @@
 		<value>Administrační panel</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Aleppo pine resin" xml:space="preserve">
-		<value>Pryskyřice borovice Aleppo</value>
-		<comment>Other</comment>
-	</data>
-	<data name="Ascorbic acid" xml:space="preserve">
-		<value>Kyselina askorbová</value>
-		<comment>Antioxidant</comment>
-	</data>
 	<data name="Bottled and produced by" xml:space="preserve">
 		<value>Lahvováno a vyráběno</value>
 		<comment>Deprecated. Use "Produced and Bottled by"</comment>
@@ -85,22 +77,6 @@
 	<data name="Bottling may happen in a protective atmosphere" xml:space="preserve">
 		<value>Plnění do lahví může probíhat v ochranné atmosféře</value>
 		<comment>Packaging gases&#13; Article 48a(6) of Delegated Regulation (EU) 2019/33 clearly states, ‘the indication of additives falling under the&#13; category “packaging gases” in the list of ingredients may be replaced by the specific particular “Bottled in a&#13; protective atmosphere” or “Bottling may happen in a protective atmosphere”’. &#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208</comment>
-	</data>
-	<data name="Calcium sulphate" xml:space="preserve">
-		<value>Síran vápenatý</value>
-		<comment>AcidityRegulator</comment>
-	</data>
-	<data name="Caramel" xml:space="preserve">
-		<value>Karamel</value>
-		<comment>Other</comment>
-	</data>
-	<data name="Carbon dioxide" xml:space="preserve">
-		<value>Oxid uhličitý</value>
-		<comment>RawMaterial</comment>
-	</data>
-	<data name="Carboxymethylcellulose" xml:space="preserve">
-		<value>Karboxymethylcelulóza</value>
-		<comment>Stabiliser</comment>
 	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Certifikace</value>
@@ -118,10 +94,6 @@
 		<value>Certifikováno jako ekologické podle směrnic EU</value>
 		<comment>Certifications</comment>
 	</data>
-	<data name="Citric acid" xml:space="preserve">
-		<value>Kyselina citrónová</value>
-		<comment>Stabiliser</comment>
-	</data>
 	<data name="Concentrated grape must" xml:space="preserve">
 		<value>Koncentrovaný hroznový mošt</value>
 		<comment>EnrichmentSubstance</comment>
@@ -129,10 +101,6 @@
 	<data name="Contains negligible amounts of" xml:space="preserve">
 		<value>Obsahuje zanedbatelné množství</value>
 		<comment>REGULATION (EU) No 1169/2011 Article 34 Section 5:&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId242</comment>
-	</data>
-	<data name="Dimethyldicarbonate" xml:space="preserve">
-		<value>Dimethyldikarbonát</value>
-		<comment>Preservative</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
 		<value>Během těhotenství a kojení nepijte</value>
@@ -158,19 +126,11 @@
 		<value>Expediční likér</value>
 		<comment>RawMaterial</comment>
 	</data>
-	<data name="Fumaric acid" xml:space="preserve">
-		<value>Kyselina fumarová</value>
-		<comment>Stabiliser</comment>
-	</data>
 	<data name="Grapes" xml:space="preserve">
 		<value>Hrozny</value>
 		<comment>RawMaterial&#13; &#13; Ingredients shall be designated by their specific name, with the exceptions provided for in the FIC Regulation and in Delegated Regulation (EU) 2019/33 (e.g. ‘grapes’ referring to the raw material).&#13; &#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208</comment>
 		<comment>Ingredients shall be designated by their specific name, with the exceptions provided for in the FIC Regulation and in Delegated Regulation (EU) 2019/33 (e.g. ‘grapes’ referring to the raw material).</comment>
 		<comment>https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208</comment>
-	</data>
-	<data name="Gum arabic" xml:space="preserve">
-		<value>Arabská guma</value>
-		<comment>Stabiliser</comment>
 	</data>
 	<data name="Home Page" xml:space="preserve">
 		<value>Domovská stránka</value>
@@ -188,18 +148,6 @@
 	<data name="Ingredients and nutrition information" xml:space="preserve">
 		<value>Informace o složení a výživových hodnotách</value>
 		<comment>Open graph meta description.</comment>
-	</data>
-	<data name="Lactic acid" xml:space="preserve">
-		<value>Kyselina mléčná</value>
-		<comment>AcidityRegulator</comment>
-	</data>
-	<data name="Malic acid" xml:space="preserve">
-		<value>Kyselina jablečná</value>
-		<comment>AcidityRegulator</comment>
-	</data>
-	<data name="Metatartaric acid" xml:space="preserve">
-		<value>Kyselina metavinná</value>
-		<comment>Stabiliser</comment>
 	</data>
 	<data name="Nutrition Information" xml:space="preserve">
 		<value>Výživové údaje</value>
@@ -237,14 +185,6 @@
 	<data name="Page not found" xml:space="preserve">
 		<value>Stránka nenalezena</value>
 		<comment>404 page title</comment>
-	</data>
-	<data name="Potassium polyaspartate" xml:space="preserve">
-		<value>Polyaspartát draselný</value>
-		<comment>Stabiliser</comment>
-	</data>
-	<data name="Potassium sorbate" xml:space="preserve">
-		<value>Sorban draselný</value>
-		<comment>Preservative</comment>
 	</data>
 	<data name="Produced and Bottled by" xml:space="preserve">
 		<value>Vyrábí a stáčí do lahví</value>
@@ -290,10 +230,6 @@
 		<value>Cukr</value>
 		<comment>EnrichmentSubstance</comment>
 	</data>
-	<data name="Tartaric acid" xml:space="preserve">
-		<value>Kyselina vinná</value>
-		<comment>AcidityRegulator</comment>
-	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Tento popisek není k dispozici. Omlouvám se za to.</value>
 		<comment>404 page content</comment>
@@ -313,9 +249,5 @@
 	<data name="White wine" xml:space="preserve">
 		<value>Bílé víno</value>
 		<comment>WineType</comment>
-	</data>
-	<data name="Yeast mannoproteins" xml:space="preserve">
-		<value>Kvasinkové mannoproteiny</value>
-		<comment>Stabiliser</comment>
 	</data>
 </root>

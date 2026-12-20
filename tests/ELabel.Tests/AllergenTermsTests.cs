@@ -59,7 +59,7 @@ namespace ELabel.Tests
         [Theory]
         [InlineData("Dry")]
         [InlineData("Salt")]
-        [InlineData("Gum arabic")]
+        [InlineData("Honey")]
         public void An_ingredient_the_annexes_of_ingredients_do_not_name_keeps_its_own_translation(string ingredientName)
         {
             Assert.Null(Embedded.FindIngredientName(ingredientName, "pt"));

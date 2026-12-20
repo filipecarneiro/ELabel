@@ -173,6 +173,22 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("pt", "Ácido L-(+)-tartárico")]
+        [InlineData("es", "Ácido tartárico")]
+        [InlineData("en", "Tartaric acid")]
+        public async Task An_oenological_substance_takes_the_name_table_2_gives_it(string language, string tartaric)
+        {
+            Product product = await AddProductAsync("HTTP-SUBSTANCE-24");
+            await AddIngredientAsync(product, "Tartaric acid", IngredientCategory.AcidityRegulator, translations: new LocalizableStrings { Portuguese = "Ácido tartárico" });
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-SUBSTANCE-24");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<span class='ingredient'>{tartaric}</span>", page);
+        }
+
+        [Theory]
         [InlineData("de", WineType.Sparkling, "mild")]
         [InlineData("de", WineType.White, "süß")]
         [InlineData("pt", WineType.Sparkling, "doce")]
