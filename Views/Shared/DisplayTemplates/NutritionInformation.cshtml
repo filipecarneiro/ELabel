@@ -1,70 +1,98 @@
 @model NutritionInformation
-@inject IHtmlLocalizer<SharedResource> Localizer
 @inject ELabel.Localization.IGlossary Glossary
 @{
     // Row names are the Annex XV wording of Regulation (EU) No 1169/2011, kept in lower case as the law writes them.
     string language = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
     string Nutrient(string term) => ELabel.Localization.GlossaryExtensions.GetOfficial(Glossary, term, language);
+
+    // Article 32(2) requires the declaration per 100 ml; Article 33 allows a portion only in addition, quantified.
+    bool hasPortion = Model.PortionVolume != 100f;
+    NutritionInformation[] columns = hasPortion ? [Model.ScaledTo(100f), Model] : [Model];
 }
 
-<table class="table table-responsive caption-top w-100 mb-3">
-    @* Article 32(2) of 1169/2011 words the caption for 100 ml; another portion has no legal wording. *@
-    @if (Model.PortionVolume == 100f)
-    {
-        <caption class="text-end border-bottom pe-2">@Nutrient("per 100 ml")</caption>
-    }
-    else
-    {
-        <caption class="text-end border-bottom pe-2">@Localizer["Nutritions per"]&nbsp;@Html.DisplayFor(model => model.PortionVolume)</caption>
-    }
+<table class="table table-responsive w-100 mb-3">
+    <thead>
+        <tr>
+            <td></td>
+            <th scope="col" class="text-end fw-normal">@Nutrient("per 100 ml")</th>
+            @if (hasPortion)
+            {
+                <th scope="col" class="text-end fw-normal">@Nutrient("per portion") (@Html.DisplayFor(model => model.PortionVolume))</th>
+            }
+        </tr>
+    </thead>
 
     <tbody>
         <tr>
             <th scope="row" rowspan="2" class="first-letter-upper">@Nutrient("energy")</th>
-            <td class="text-end">
-                <energy value="@Model.Energy.KilojouleValue" unit="kJ"></energy>
-            </td>
+            @foreach (NutritionInformation column in columns)
+            {
+                <td class="text-end">
+                    <energy value="@column.Energy.KilojouleValue" unit="kJ"></energy>
+                </td>
+            }
         </tr>
         <tr>
-            <td class="text-end">
-                <energy value="@Model.Energy.Kilocalorie" unit="kcal"></energy>
-            </td>
+            @foreach (NutritionInformation column in columns)
+            {
+                <td class="text-end">
+                    <energy value="@column.Energy.Kilocalorie" unit="kcal"></energy>
+                </td>
+            }
         </tr>
         <tr>
             <th scope="row" class="border-0 first-letter-upper">@Nutrient("fat")</th>
-            <td class="text-end">
-                <nutrient value="@Model.FatTotal" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
-            </td>
+            @foreach (NutritionInformation column in columns)
+            {
+                <td class="text-end">
+                    <nutrient value="@column.FatTotal" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
+                </td>
+            }
         </tr>
         <tr>
             <th scope="row" class="fst-italic ps-5">@Nutrient("of which saturates")</th>
-            <td class="text-end">
-                <nutrient value="@Model.FatSaturates" tolerance="0.1f" max-decimals="1" unit="g"></nutrient>
-            </td>
+            @foreach (NutritionInformation column in columns)
+            {
+                <td class="text-end">
+                    <nutrient value="@column.FatSaturates" tolerance="0.1f" max-decimals="1" unit="g"></nutrient>
+                </td>
+            }
         </tr>
         <tr>
             <th scope="row" class="border-0 first-letter-upper">@Nutrient("carbohydrate")</th>
-            <td class="text-end">
-                <nutrient value="@Model.CarbohydrateTotal" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
-            </td>
+            @foreach (NutritionInformation column in columns)
+            {
+                <td class="text-end">
+                    <nutrient value="@column.CarbohydrateTotal" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
+                </td>
+            }
         </tr>
         <tr>
             <th scope="row" class="fst-italic ps-5">@Nutrient("of which sugars")</th>
-            <td class="text-end">
-                <nutrient value="@Model.CarbohydrateSugar" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
-            </td>
+            @foreach (NutritionInformation column in columns)
+            {
+                <td class="text-end">
+                    <nutrient value="@column.CarbohydrateSugar" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
+                </td>
+            }
         </tr>
         <tr>
             <th scope="row" class="first-letter-upper">@Nutrient("protein")</th>
-            <td class="text-end">
-                <nutrient value="@Model.Protein" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
-            </td>
+            @foreach (NutritionInformation column in columns)
+            {
+                <td class="text-end">
+                    <nutrient value="@column.Protein" tolerance="0.5f" max-decimals="1" unit="g"></nutrient>
+                </td>
+            }
         </tr>
         <tr>
             <th scope="row" class="first-letter-upper">@Nutrient("salt")</th>
-            <td class="text-end text-break">
-                <nutrient value="@Model.Salt" tolerance="0.0125f" max-decimals="2" unit="g"></nutrient>
-            </td>
+            @foreach (NutritionInformation column in columns)
+            {
+                <td class="text-end text-break">
+                    <nutrient value="@column.Salt" tolerance="0.0125f" max-decimals="2" unit="g"></nutrient>
+                </td>
+            }
         </tr>
     </tbody>
 </table>

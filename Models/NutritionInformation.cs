@@ -110,6 +110,26 @@ namespace ELabel.Models
         [DisplayFormat(DataFormatString = "{0:G} g")]
         public float Salt { get; set; } = 0;
 
+        /// <summary>
+        /// The same declaration for another volume, as Article 32(2) of 1169/2011 requires it per 100 ml.
+        /// </summary>
+        public NutritionInformation ScaledTo(float millilitres)
+        {
+            float factor = millilitres / PortionVolume;
+
+            return new NutritionInformation
+            {
+                PortionVolume = millilitres,
+                Energy = new Energy(Energy.Kilocalorie * factor, Energy.Kilojoule * factor),
+                FatTotal = FatTotal * factor,
+                FatSaturates = FatSaturates * factor,
+                CarbohydrateTotal = CarbohydrateTotal * factor,
+                CarbohydrateSugar = CarbohydrateSugar * factor,
+                Protein = Protein * factor,
+                Salt = Salt * factor
+            };
+        }
+
         public NutritionInformation DeepCopy()
         {
             NutritionInformation other = (NutritionInformation)this.MemberwiseClone();

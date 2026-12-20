@@ -291,20 +291,22 @@ namespace ELabel.IntegrationTests
             string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
             Assert.Contains($"<h3 class=\"first-letter-upper\">{heading}</h3>", page);
-            Assert.Contains($">{caption}</caption>", page);
+            Assert.Contains($"<th scope=\"col\" class=\"text-end fw-normal\">{caption}</th>", page);
+            Assert.DoesNotContain("(100 ml)", page);
         }
 
         [Fact]
-        public async Task A_portion_other_than_100_ml_keeps_the_translated_caption()
+        public async Task A_portion_other_than_100_ml_is_declared_in_addition_to_100_ml()
         {
-            await AddProductAsync("HTTP-PORTION-26", portionVolume: 150f);
+            await AddProductAsync("HTTP-PORTION-26", nutrition: new NutritionInformation { PortionVolume = 150f, Energy = new Energy(120f, 501f), CarbohydrateSugar = 3f });
             HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-PORTION-26");
-            request.Headers.AcceptLanguage.ParseAdd("en");
+            request.Headers.AcceptLanguage.ParseAdd("pt");
 
             string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
-            Assert.DoesNotContain(">per 100 ml</caption>", page);
-            Assert.Matches(@"<caption[^>]*>[^<]*150[^<]*</caption>", page);
+            Assert.Contains("<th scope=\"col\" class=\"text-end fw-normal\">por 100 ml</th>", page);
+            Assert.Contains("<th scope=\"col\" class=\"text-end fw-normal\">por porção (150 ml)</th>", page);
+            Assert.Matches(@"data-value='80'>80</span>\s*<span class='unit'>kcal</span>[\s\S]*data-value='120'>120</span>\s*<span class='unit'>kcal</span>", page);
         }
 
         [Theory]
@@ -423,7 +425,7 @@ namespace ELabel.IntegrationTests
             await context.SaveChangesAsync(Token);
         }
 
-        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, float portionVolume = 100f, ulong? ean = null)
+        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, NutritionInformation? nutrition = null, ulong? ean = null)
         {
             using IServiceScope scope = _factory.Services.CreateScope();
             ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -439,7 +441,7 @@ namespace ELabel.IntegrationTests
                 Volume = 0.75f,
                 WineInformation = wine ?? new WineInformation(),
                 PackagingGases = gases,
-                NutritionInformation = new NutritionInformation { PortionVolume = portionVolume },
+                NutritionInformation = nutrition ?? new NutritionInformation(),
                 ResponsibleConsumption = new ResponsibleConsumption(),
                 Certifications = new Certifications(),
                 FoodBusinessOperator = new FoodBusinessOperator { Type = operatorType, Name = "Quinta de Teste" },

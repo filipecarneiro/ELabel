@@ -165,6 +165,7 @@ The tests check, in every language, each group of terms against the official tex
 | Heading of the list of ingredients | Article 18(1) of Regulation 1169/2011 | [official-ingredients-heading.json](tests/ELabel.Tests/Data/official-ingredients-heading.json) |
 | Ingredient categories | Annex VII Part C of Regulation 1169/2011 | [official-ingredient-categories.json](tests/ELabel.Tests/Data/official-ingredient-categories.json) |
 | Heading and 'per 100 ml' caption of the nutrition table | Chapter IV Section 3 and Article 32 of Regulation 1169/2011 | [official-nutrition-heading.json](tests/ELabel.Tests/Data/official-nutrition-heading.json) |
+| 'Per portion' column of the nutrition table, beside 'per 100 ml' when the portion is not 100 ml | Article 33 of Regulation 1169/2011 | [official-nutrition-portion.json](tests/ELabel.Tests/Data/official-nutrition-portion.json) |
 | Rows of the nutrition table | Annex XV of Regulation 1169/2011 | [official-nutrition-declaration.json](tests/ELabel.Tests/Data/official-nutrition-declaration.json) |
 | Sugar content | Annex III of Delegated Regulation 2019/33 | [official-sugar-content.json](tests/ELabel.Tests/Data/official-sugar-content.json) |
 | Allergens | Annex I Part A of Delegated Regulation 2019/33 | [official-allergen-terms.json](tests/ELabel.Tests/Data/official-allergen-terms.json) |
