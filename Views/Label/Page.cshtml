@@ -177,8 +177,7 @@
             <p>
                 @if (Model.Logistics?.Ean is not null)
                 {
-                    <span>EAN</span>
-                    Html.Raw("&nbsp;");
+                    <span>EAN</span><text>&nbsp;</text>
                     <span class="font-monospace">@Model.Logistics?.Ean</span>
                 }
                 @if (Model.Logistics?.Country is not null)

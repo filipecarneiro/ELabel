@@ -204,6 +204,16 @@ namespace ELabel.IntegrationTests
             Assert.Contains($"<span class='ingredient'>{grapes}</span>", page);
         }
 
+        [Fact]
+        public async Task The_ean_is_separated_from_its_label_by_a_non_breaking_space()
+        {
+            await AddProductAsync("HTTP-EAN-27", ean: 5601234567890);
+
+            string page = await (await NewClient().GetAsync("/l/HTTP-EAN-27", Token)).Content.ReadAsStringAsync(Token);
+
+            Assert.Matches(@"<span>EAN</span>&nbsp;\s*<span class=""font-monospace"">5601234567890</span>", page);
+        }
+
         [Theory]
         [InlineData("pt", "sacarose")]
         [InlineData("pl", "sacharoza")]
@@ -399,7 +409,7 @@ namespace ELabel.IntegrationTests
             await context.SaveChangesAsync(Token);
         }
 
-        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, float portionVolume = 100f)
+        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, float portionVolume = 100f, ulong? ean = null)
         {
             using IServiceScope scope = _factory.Services.CreateScope();
             ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -419,7 +429,7 @@ namespace ELabel.IntegrationTests
                 ResponsibleConsumption = new ResponsibleConsumption(),
                 Certifications = new Certifications(),
                 FoodBusinessOperator = new FoodBusinessOperator { Type = operatorType, Name = "Quinta de Teste" },
-                Logistics = new Logistics { Sku = sku },
+                Logistics = new Logistics { Sku = sku, Ean = ean },
                 Portability = new Portability(),
                 CreatedOn = DateTime.UtcNow,
                 CreatedBy = "integration-test",

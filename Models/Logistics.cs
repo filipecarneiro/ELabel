@@ -9,7 +9,7 @@ namespace ELabel.Models
     public class Logistics
     {
         [Column("Country")]
-        [Display(Name = "Country of origin", Description = "Enter the ISO 3166-1 two-letter contry code.")]
+        [Display(Name = "Country of origin", Description = "Enter the ISO 3166-1 two-letter country code.")]
         [RegularExpression("^[A-Z]{2}$", ErrorMessage = "Please use, exactly, 2 capital letters (A-Z)")]
         [StringLength(2)]
         [DataType(DataType.Text)]
