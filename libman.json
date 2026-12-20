@@ -31,21 +31,6 @@
       ]
     },
     {
-      "provider": "jsdelivr",
-      "library": "jquery-validation-globalize@0.1.1",
-      "destination": "wwwroot/lib/jquery-validation-globalize/",
-      "files": [
-        "README.md",
-        "jquery.validate.globalize.min.js.map",
-        "jquery.validate.globalize.min.js",
-        "jquery.validate.globalize.js"
-      ]
-    },
-    {
-      "library": "globalize@1.7.0",
-      "destination": "wwwroot/lib/globalize/"
-    },
-    {
       "provider": "cdnjs",
       "library": "flag-icons@7.5.0",
       "destination": "wwwroot/lib/flag-icons/"
