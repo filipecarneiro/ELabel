@@ -66,10 +66,6 @@
 		<value>Εμφιαλώνεται και παράγεται από</value>
 		<comment>Deprecated. Use "Produced and Bottled by"</comment>
 	</data>
-	<data name="Bottled by" xml:space="preserve">
-		<value>Εμφιαλωμένο από</value>
-		<comment>Indication of the bottler.&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
-	</data>
 	<data name="Bottled in a protective atmosphere" xml:space="preserve">
 		<value>Εμφιαλώνεται σε προστατευτική ατμόσφαιρα</value>
 		<comment>Packaging gases&#13; Article 48a(6) of Delegated Regulation (EU) 2019/33 clearly states, ‘the indication of additives falling under the&#13; category “packaging gases” in the list of ingredients may be replaced by the specific particular “Bottled in a&#13; protective atmosphere” or “Bottling may happen in a protective atmosphere”’. &#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208</comment>
@@ -122,10 +118,6 @@
 		<value>Αρχική σελίδα</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Imported by" xml:space="preserve">
-		<value>Εισαγωγή από</value>
-		<comment>Indication of the importer.&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
-	</data>
 	<data name="Ingredients" xml:space="preserve">
 		<value>Συστατικά</value>
 		<comment>Ingredients&#13; &#13; Table 2 of Part A of Annex I of Delegated Regulation (EU) 2019/934 identifies the full list of additives and processing aids that can be used in wine production.&#13; &#13; https://eur-lex.europa.eu/search.html?scope=EURLEX&amp;text=2019%2F934&amp;lang=en&amp;type=quick&amp;qid=1701362513497</comment>
@@ -164,21 +156,9 @@
 		<value>Άλλο συστατικό</value>
 		<comment>IngredientCategory</comment>
 	</data>
-	<data name="Packaged by" xml:space="preserve">
-		<value>Συσκευασμένο από</value>
-		<comment>In case of containers other than bottles, the words ‘packager’ and ‘packaged by (…)’ shall replace the words ‘bottler’ and ‘bottled by (…)’ respectively&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Η σελίδα δεν βρέθηκε</value>
 		<comment>404 page title</comment>
-	</data>
-	<data name="Produced and Bottled by" xml:space="preserve">
-		<value>Παράγεται και εμφιαλώνεται από</value>
-		<comment>Indication of the producer and bottler (if they concern the same natural or legal person).&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
-	</data>
-	<data name="Produced by" xml:space="preserve">
-		<value>Παράγεται από</value>
-		<comment>Indication of the producer.&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
 	</data>
 	<data name="Raw material" xml:space="preserve">
 		<value>Πρώτη ύλη</value>
@@ -204,10 +184,6 @@
 		<value>Επέλεξε θέμα</value>
 		<comment>Header message</comment>
 	</data>
-	<data name="Sold by" xml:space="preserve">
-		<value>Πουλήθηκε από</value>
-		<comment>Indication of the vendor (if not the producer).&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
-	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Αυτή η ετικέτα δεν είναι διαθέσιμη. Συγνώμη για αυτό.</value>
 		<comment>404 page content</comment>
@@ -223,5 +199,9 @@
 	<data name="White wine" xml:space="preserve">
 		<value>Λευκό κρασί</value>
 		<comment>WineType</comment>
+	</data>
+	<data name="{0} and {1}" xml:space="preserve">
+		<value>{0} και {1}</value>
+		<comment>Joins two indications of Article 46 of Delegated Regulation (EU) 2019/33 for one operator, as its paragraph 5 allows.</comment>
 	</data>
 </root>

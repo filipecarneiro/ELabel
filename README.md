@@ -166,6 +166,7 @@ The tests check, in every language, each group of terms against the official tex
 | Rows of the nutrition table | Annex XV of Regulation 1169/2011 | [official-nutrition-declaration.json](tests/ELabel.Tests/Data/official-nutrition-declaration.json) |
 | Sugar content | Annex III of Delegated Regulation 2019/33 | [official-sugar-content.json](tests/ELabel.Tests/Data/official-sugar-content.json) |
 | Allergens | Annex I Part A of Delegated Regulation 2019/33 | [official-allergen-terms.json](tests/ELabel.Tests/Data/official-allergen-terms.json) |
+| Bottler, packager, producer, vendor and importer indications | Article 46 of Delegated Regulation 2019/33 | [official-operators.json](tests/ELabel.Tests/Data/official-operators.json) |
 | Raw materials | Article 48a of Delegated Regulation 2019/33 | [official-raw-materials.json](tests/ELabel.Tests/Data/official-raw-materials.json) |
 | Oenological substances | Annex I Part A Table 2 of Delegated Regulation 2019/934 | [official-oenological-substances.json](tests/ELabel.Tests/Data/official-oenological-substances.json) |
 | Sucrose, also shown for an ingredient named sugar | Annex II Section A of Delegated Regulation 2019/934 | [official-sucrose.json](tests/ELabel.Tests/Data/official-sucrose.json) |

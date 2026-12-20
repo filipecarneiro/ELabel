@@ -221,6 +221,23 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("pt", FoodBusinessOperatorType.Bottler, "engarrafado por")]
+        [InlineData("pt", FoodBusinessOperatorType.ProducerAndBottler, "produzido por e engarrafado por")]
+        [InlineData("de", FoodBusinessOperatorType.ProducerAndBottler, "hergestellt von und abgefüllt von")]
+        [InlineData("en", FoodBusinessOperatorType.Importer, "imported by")]
+        public async Task The_operator_is_introduced_as_article_46_words_it(string language, FoodBusinessOperatorType type, string indication)
+        {
+            string sku = $"HTTP-OPERATOR-{(int)type}-24";
+            await AddProductAsync(sku, operatorType: type);
+            HttpRequestMessage request = new(HttpMethod.Get, $"/l/{sku}");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<h3 class=\"fs-4 first-letter-upper\">{indication}</h3>", page);
+        }
+
+        [Theory]
         [InlineData("de", WineType.Sparkling, "mild")]
         [InlineData("de", WineType.White, "süß")]
         [InlineData("pt", WineType.Sparkling, "doce")]
@@ -320,7 +337,7 @@ namespace ELabel.IntegrationTests
             await context.SaveChangesAsync(Token);
         }
 
-        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null)
+        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None)
         {
             using IServiceScope scope = _factory.Services.CreateScope();
             ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -335,11 +352,11 @@ namespace ELabel.IntegrationTests
                 Kind = ProductKind.Wine,
                 Volume = 0.75f,
                 WineInformation = wine ?? new WineInformation(),
-                PackagingGases = PackagingGases.None,
+                PackagingGases = gases,
                 NutritionInformation = new NutritionInformation(),
                 ResponsibleConsumption = new ResponsibleConsumption(),
                 Certifications = new Certifications(),
-                FoodBusinessOperator = new FoodBusinessOperator(),
+                FoodBusinessOperator = new FoodBusinessOperator { Type = operatorType, Name = "Quinta de Teste" },
                 Logistics = new Logistics { Sku = sku },
                 Portability = new Portability(),
                 CreatedOn = DateTime.UtcNow,

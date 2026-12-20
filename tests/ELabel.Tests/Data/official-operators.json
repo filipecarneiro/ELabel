@@ -1,0 +1,30 @@
+{
+  "source": "Delegated Regulation (EU) 2019/33, Article 46(2) to (4), consolidated version CELEX 02019R0033-20250118",
+  "read": "2026-12-20 on eur-lex.europa.eu: the 'bottled by' form of each indication, not the noun ('bottler'), as the paragraph prints it; the label leaves out the placeholder for the name ('(…)', '[…]', '(..)') and a trailing colon. Paragraph 2(a) gives the bottler, its last subparagraph the packager, paragraph 3 the producer and vendor, paragraph 4 the importer. The Swedish text puts no quotes around the words; the German gives two forms for the importer and the first ('eingeführt von') is used; the Czech words name a place ('plněno v', bottled in); the Estonian paragraph 2(a) says 'villitud' where its last subparagraph says 'villinud'; the Slovene packager has no space before its placeholder. There is no Irish version",
+  "terms": ["bottled by", "packaged by", "produced by", "sold by", "imported by"],
+  "versions": {
+    "bg": ["бутилирано от (…)", "опаковано от (…)", "произведено от", "продавано от", "внесено от (…)"],
+    "es": ["embotellado por […]", "envasado por […]", "producido por", "vendido por", "importado por […]"],
+    "cs": ["plněno v (…)", "baleno v (…)", "vyrobeno v", "prodáváno", "dovezeno (…)"],
+    "da": ["aftappet af (…)", "emballeret af", "produceret af", "solgt af", "importeret af (…)"],
+    "de": ["abgefüllt von (…)", "verpackt von (…)", "hergestellt von", "verkauft von", "eingeführt von (…)"],
+    "et": ["villitud […]", "pakendanud […]", "tootnud", "müünud", "importinud […]"],
+    "el": ["εμφιάλωση από", "συσκευάστηκε από […]", "παράγεται από", "πωλείται από", "εισάγεται από […]"],
+    "en": ["bottled by (…)", "packaged by (…)", "produced by", "sold by", "imported by (…)"],
+    "fr": ["mis en bouteille par […]", "conditionné par […]", "produit par", "vendu par", "importé par […]"],
+    "hr": ["puni […]", "pakira […]", "proizveo", "prodaje", "uvozi […]"],
+    "it": ["imbottigliato da […]", "confezionato da […]", "prodotto da", "venduto da", "importato da […]"],
+    "lv": ["pudelēs iepildījis (..)", "iepakojis (..)", "ražojis", "tirgo", "importējis (..)"],
+    "lt": ["išpilstė (…)", "supakavo (…)", "pagamino", "pardavė", "importavo (…)"],
+    "hu": ["palackozta (…)", "csomagolta: (…)", "termelte:", "forgalmazza:", "importálja: (…)"],
+    "mt": ["ibbottiljat minn (…)", "imballat minn (…)", "prodott minn", "mibjugħ minn", "importat minn (…)"],
+    "nl": ["gebotteld door […]", "verpakt door […]", "geproduceerd door", "verkocht door", "ingevoerd door […]"],
+    "pl": ["butelkowane przez […]", "pakowane przez […]", "wyprodukowane przez", "sprzedawane przez", "importowane przez […]"],
+    "pt": ["engarrafado por […]", "embalado por […]", "produzido por", "vendido por", "importado por […]"],
+    "ro": ["îmbuteliat de (…)", "ambalat de (…)", "produs de", "vândut de", "importat de (…)"],
+    "sk": ["do fliaš plní […]", "balí […]", "vyrába", "predáva", "dováža […]"],
+    "sl": ["polni […]", "embalira[…]", "proizvaja", "prodaja", "uvaža […]"],
+    "fi": ["pullottanut (…)", "pakannut", "tuottanut (…)", "myy (…)", "maahantuonut"],
+    "sv": ["tappat av (…)", "fyllt av (…)", "producerat av", "sålt av", "importerat av (…)"]
+  }
+}
