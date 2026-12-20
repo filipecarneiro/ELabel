@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Authorization;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
 
@@ -33,15 +36,21 @@ namespace ELabel.Data
                 .AddDefaultTokenProviders();
         }
 
-        /// <summary>
-        /// Every endpoint needs a signed-in user unless it says [AllowAnonymous], so a new one is private when its author forgets.
-        /// </summary>
-        public static IServiceCollection AddPrivateByDefault(this IServiceCollection services)
-        {
-            services.AddAuthorizationBuilder()
-                    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+        public static readonly AuthorizationPolicy SignedInUser = new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build();
 
-            return services;
+        /// <summary>
+        /// Every controller needs a signed-in user unless it says [AllowAnonymous], so a new one is private when its author forgets.
+        /// A filter rather than a fallback policy: a URL that matches no endpoint stays a 404 instead of a redirect to the login.
+        /// </summary>
+        public static void RequireSignedInUser(MvcOptions options)
+        {
+            options.Filters.Add(new AuthorizeFilter(SignedInUser));
+        }
+
+        public static void RequireSignedInUser(RazorPagesOptions options)
+        {
+            options.Conventions.AuthorizeFolder("/");
+            options.Conventions.AuthorizeAreaFolder("Identity", "/");
         }
 
         public static IServiceCollection AddLoginRateLimiter(this IServiceCollection services)

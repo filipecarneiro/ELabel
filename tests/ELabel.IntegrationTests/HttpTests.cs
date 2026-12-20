@@ -39,9 +39,15 @@ namespace ELabel.IntegrationTests
         {
             HttpResponseMessage response = await NewClient().GetAsync(path, Token);
 
-            Assert.True(response.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.Redirect, $"{path} answered {response.StatusCode}");
-            if (response.StatusCode == HttpStatusCode.Redirect)
-                Assert.StartsWith(LoginPath, response.Headers.Location!.PathAndQuery);
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task A_mistyped_address_is_a_404_for_visitors()
+        {
+            HttpResponseMessage response = await NewClient().GetAsync("/lable/QT-RES-22", Token);
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         }
 
         [Theory]

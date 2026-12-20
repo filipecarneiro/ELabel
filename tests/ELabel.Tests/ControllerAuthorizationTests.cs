@@ -2,8 +2,8 @@ using ELabel.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authorization.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 
 namespace ELabel.Tests
@@ -42,17 +42,24 @@ namespace ELabel.Tests
         }
 
         [Fact]
-        public async Task Endpoints_without_an_attribute_need_a_signed_in_user()
+        public void Controllers_without_an_attribute_need_a_signed_in_user()
         {
-            ServiceCollection services = new();
-            services.AddLogging();
-            services.AddPrivateByDefault();
-            using ServiceProvider provider = services.BuildServiceProvider();
+            MvcOptions options = new();
 
-            AuthorizationPolicy? fallback = await provider.GetRequiredService<IAuthorizationPolicyProvider>().GetFallbackPolicyAsync();
+            IdentitySetup.RequireSignedInUser(options);
 
-            Assert.NotNull(fallback);
-            Assert.Contains(fallback.Requirements, requirement => requirement is DenyAnonymousAuthorizationRequirement);
+            AuthorizeFilter filter = Assert.Single(options.Filters.OfType<AuthorizeFilter>());
+            Assert.Contains(filter.Policy!.Requirements, requirement => requirement is DenyAnonymousAuthorizationRequirement);
+        }
+
+        [Fact]
+        public void Razor_pages_without_an_attribute_need_a_signed_in_user()
+        {
+            RazorPagesOptions options = new();
+
+            IdentitySetup.RequireSignedInUser(options);
+
+            Assert.Equal(2, options.Conventions.Count);
         }
 
         private static IEnumerable<Type> Controllers() =>

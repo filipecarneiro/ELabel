@@ -31,7 +31,6 @@ builder.Configuration.AddEnvironmentVariables(prefix: "ELABEL_");
 
 builder.Services.AddELabelIdentity();
 builder.Services.AddLoginRateLimiter();
-builder.Services.AddPrivateByDefault();
 builder.Services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database");
 
 // Only the scaffolded Login and Logout pages exist: the default Identity UI would expose Register to anyone.
@@ -44,10 +43,10 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 // Adding the view/localization services
 builder.Services.AddLocalization();
-builder.Services.AddControllersWithViews().AddViewLocalization();
+builder.Services.AddControllersWithViews(IdentitySetup.RequireSignedInUser).AddViewLocalization();
 builder.Services.AddSingleton<IStringLocalizerFactory, ResourceManagerStringLocalizerFactory>();
 
-builder.Services.AddRazorPages();
+builder.Services.AddRazorPages(IdentitySetup.RequireSignedInUser);
 
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
