@@ -63,7 +63,7 @@
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Activators for alcoholic and malolactic fermentation" xml:space="preserve">
-		<value>Aktivatori alkoholiskai un malolaktiskai fermentācijai</value>
+		<value>Spirta rūgšanas un malolaktiskās fermentācijas aktivatori</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Admin Dashboard" xml:space="preserve">
@@ -75,7 +75,7 @@
 		<comment>Other</comment>
 	</data>
 	<data name="Antioxidant" xml:space="preserve">
-		<value>Antioksidantu</value>
+		<value>Antioksidants</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Ascorbic acid" xml:space="preserve">
@@ -146,8 +146,8 @@
 		<value>Citronskābe</value>
 		<comment>Stabiliser</comment>
 	</data>
-	<data name="Clarifying agent" xml:space="preserve">
-		<value>Dzidrinātājs</value>
+	<data name="Clarifying agents" xml:space="preserve">
+		<value>Dzidrinātāji</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Concentrated grape must" xml:space="preserve">
@@ -158,8 +158,8 @@
 		<value>Satur niecīgu daudzumu</value>
 		<comment>REGULATION (EU) No 1169/2011 Article 34 Section 5:&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId242</comment>
 	</data>
-	<data name="Correction of defect" xml:space="preserve">
-		<value>Defekta labošana</value>
+	<data name="Correction of defects" xml:space="preserve">
+		<value>Defektu koriģēšana</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Dimethyldicarbonate" xml:space="preserve">
@@ -199,8 +199,8 @@
 		<value>Bagātināšanas viela</value>
 		<comment>IngredientCategory</comment>
 	</data>
-	<data name="Enzyme" xml:space="preserve">
-		<value>Enzīms</value>
+	<data name="Enzymes" xml:space="preserve">
+		<value>Fermenti</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Expedition liqueur" xml:space="preserve">
@@ -219,8 +219,8 @@
 		<value>Tauki</value>
 		<comment>Nutrition Information</comment>
 	</data>
-	<data name="Fermentation agent" xml:space="preserve">
-		<value>Fermentācijas aģents</value>
+	<data name="Fermentation agents" xml:space="preserve">
+		<value>Fermentēšanas līdzekļi</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
@@ -231,8 +231,16 @@
 		<value>Fumārskābe</value>
 		<comment>Stabiliser</comment>
 	</data>
-	<data name="Gases and packaging gas" xml:space="preserve">
-		<value>Gāzes un iepakojuma gāze</value>
+	<data name="Gases and packaging gases" xml:space="preserve">
+		<value>Gāzes un iepakojuma gāzes</value>
+		<comment>IngredientCategory</comment>
+	</data>
+	<data name="Other practices" xml:space="preserve">
+		<value>Citas metodes</value>
+		<comment>IngredientCategory</comment>
+	</data>
+	<data name="Adsorbents" xml:space="preserve">
+		<value>Adsorbenti</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Grapes" xml:space="preserve">
@@ -348,7 +356,7 @@
 		<comment>Preservative</comment>
 	</data>
 	<data name="Preservative" xml:space="preserve">
-		<value>Konservantu</value>
+		<value>Konservants</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Produced and Bottled by" xml:space="preserve">
@@ -404,7 +412,7 @@
 		<comment>WineType</comment>
 	</data>
 	<data name="Stabiliser" xml:space="preserve">
-		<value>Stabilizators</value>
+		<value>Stabilizētājs</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Sucrose" xml:space="preserve">

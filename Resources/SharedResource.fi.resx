@@ -63,7 +63,7 @@
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Activators for alcoholic and malolactic fermentation" xml:space="preserve">
-		<value>Aktivaattorit alkoholi- ja malolaktiseen käymiseen</value>
+		<value>Alkoholikäymisen ja malolaktisen käymisen aktivaattorit</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Admin Dashboard" xml:space="preserve">
@@ -75,7 +75,7 @@
 		<comment>Other</comment>
 	</data>
 	<data name="Antioxidant" xml:space="preserve">
-		<value>Antioksidantti</value>
+		<value>Hapettumisenestoaine</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Ascorbic acid" xml:space="preserve">
@@ -146,8 +146,8 @@
 		<value>Sitruunahappo</value>
 		<comment>Stabiliser</comment>
 	</data>
-	<data name="Clarifying agent" xml:space="preserve">
-		<value>Selvennysaine</value>
+	<data name="Clarifying agents" xml:space="preserve">
+		<value>Kirkastusaineet</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Concentrated grape must" xml:space="preserve">
@@ -158,8 +158,8 @@
 		<value>Sisältää vähäisiä määriä</value>
 		<comment>REGULATION (EU) No 1169/2011 Article 34 Section 5:&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId242</comment>
 	</data>
-	<data name="Correction of defect" xml:space="preserve">
-		<value>Vian korjaus</value>
+	<data name="Correction of defects" xml:space="preserve">
+		<value>Vikojen korjaaminen</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Dimethyldicarbonate" xml:space="preserve">
@@ -199,8 +199,8 @@
 		<value>Rikastusaine</value>
 		<comment>IngredientCategory</comment>
 	</data>
-	<data name="Enzyme" xml:space="preserve">
-		<value>Entsyymi</value>
+	<data name="Enzymes" xml:space="preserve">
+		<value>Entsyymit</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Expedition liqueur" xml:space="preserve">
@@ -219,8 +219,8 @@
 		<value>Lihava</value>
 		<comment>Nutrition Information</comment>
 	</data>
-	<data name="Fermentation agent" xml:space="preserve">
-		<value>Fermentointiaine</value>
+	<data name="Fermentation agents" xml:space="preserve">
+		<value>Käyteaineet</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
@@ -231,8 +231,16 @@
 		<value>Fumaarihappo</value>
 		<comment>Stabiliser</comment>
 	</data>
-	<data name="Gases and packaging gas" xml:space="preserve">
+	<data name="Gases and packaging gases" xml:space="preserve">
 		<value>Kaasut ja pakkauskaasut</value>
+		<comment>IngredientCategory</comment>
+	</data>
+	<data name="Other practices" xml:space="preserve">
+		<value>Muut menetelmät</value>
+		<comment>IngredientCategory</comment>
+	</data>
+	<data name="Adsorbents" xml:space="preserve">
+		<value>Adsorbentit</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Grapes" xml:space="preserve">
@@ -392,7 +400,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="Sequestrant" xml:space="preserve">
-		<value>Sekvestantti</value>
+		<value>Kompleksinmuodostaja</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Sold by" xml:space="preserve">
@@ -404,7 +412,7 @@
 		<comment>WineType</comment>
 	</data>
 	<data name="Stabiliser" xml:space="preserve">
-		<value>Stabilisaattori</value>
+		<value>Stabilointiaine</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Sucrose" xml:space="preserve">

@@ -59,11 +59,11 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
 	<data name="Acidity regulator" xml:space="preserve">
-		<value>Rialtóir aigéadachta</value>
+		<value>Rialtán aigéadachta</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Activators for alcoholic and malolactic fermentation" xml:space="preserve">
-		<value>Activators le haghaidh coipeadh alcólach agus malolactic</value>
+		<value>Gníomhachtóirí le haghaidh coipeadh alcólach agus coipeadh malalachtach</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Admin Dashboard" xml:space="preserve">
@@ -146,8 +146,8 @@
 		<value>Aigéad citreach</value>
 		<comment>Stabiliser</comment>
 	</data>
-	<data name="Clarifying agent" xml:space="preserve">
-		<value>Gníomhaire a shoiléiriú</value>
+	<data name="Clarifying agents" xml:space="preserve">
+		<value>Oibreáin ghléghlanta</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Concentrated grape must" xml:space="preserve">
@@ -158,8 +158,8 @@
 		<value>Tá méideanna diomaibhseacha de</value>
 		<comment>REGULATION (EU) No 1169/2011 Article 34 Section 5:&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId242</comment>
 	</data>
-	<data name="Correction of defect" xml:space="preserve">
-		<value>Fabht a cheartú</value>
+	<data name="Correction of defects" xml:space="preserve">
+		<value>Lochtanna a cheartú</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Dimethyldicarbonate" xml:space="preserve">
@@ -199,8 +199,8 @@
 		<value>Substaint saibhrithe</value>
 		<comment>IngredientCategory</comment>
 	</data>
-	<data name="Enzyme" xml:space="preserve">
-		<value>Einsím</value>
+	<data name="Enzymes" xml:space="preserve">
+		<value>Einsímí</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Expedition liqueur" xml:space="preserve">
@@ -219,8 +219,8 @@
 		<value>Saill</value>
 		<comment>Nutrition Information</comment>
 	</data>
-	<data name="Fermentation agent" xml:space="preserve">
-		<value>Gníomhaire coipeadh</value>
+	<data name="Fermentation agents" xml:space="preserve">
+		<value>Oibreáin choipthe</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
@@ -231,8 +231,16 @@
 		<value>Aigéad fumaric</value>
 		<comment>Stabiliser</comment>
 	</data>
-	<data name="Gases and packaging gas" xml:space="preserve">
-		<value>Gáis agus gás pacáistithe</value>
+	<data name="Gases and packaging gases" xml:space="preserve">
+		<value>Gáis agus gáis phacáistithe</value>
+		<comment>IngredientCategory</comment>
+	</data>
+	<data name="Other practices" xml:space="preserve">
+		<value>Cleachtais eile</value>
+		<comment>IngredientCategory</comment>
+	</data>
+	<data name="Adsorbents" xml:space="preserve">
+		<value>Asúiteoirí</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Grapes" xml:space="preserve">
@@ -392,7 +400,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="Sequestrant" xml:space="preserve">
-		<value>Sequestrant</value>
+		<value>Leithliseoir</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Sold by" xml:space="preserve">

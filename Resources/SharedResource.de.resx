@@ -63,7 +63,7 @@
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Activators for alcoholic and malolactic fermentation" xml:space="preserve">
-		<value>Aktivatoren für die alkoholische und malolaktische Gärung</value>
+		<value>Aktivatoren für die alkoholische und die malolaktische Gärung</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Admin Dashboard" xml:space="preserve">
@@ -75,7 +75,7 @@
 		<comment>Other</comment>
 	</data>
 	<data name="Antioxidant" xml:space="preserve">
-		<value>Antioxidans</value>
+		<value>Antioxidationsmittel</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Ascorbic acid" xml:space="preserve">
@@ -146,8 +146,8 @@
 		<value>Zitronensäure</value>
 		<comment>Stabiliser</comment>
 	</data>
-	<data name="Clarifying agent" xml:space="preserve">
-		<value>Klärmittel</value>
+	<data name="Clarifying agents" xml:space="preserve">
+		<value>Klärhilfsstoffe</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Concentrated grape must" xml:space="preserve">
@@ -158,8 +158,8 @@
 		<value>Enthält vernachlässigbare Mengen an</value>
 		<comment>REGULATION (EU) No 1169/2011 Article 34 Section 5:&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId242</comment>
 	</data>
-	<data name="Correction of defect" xml:space="preserve">
-		<value>Mängelbeseitigung</value>
+	<data name="Correction of defects" xml:space="preserve">
+		<value>Korrektur von Mängeln</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Dimethyldicarbonate" xml:space="preserve">
@@ -199,8 +199,8 @@
 		<value>Anreicherungsstoff</value>
 		<comment>IngredientCategory</comment>
 	</data>
-	<data name="Enzyme" xml:space="preserve">
-		<value>Enzym</value>
+	<data name="Enzymes" xml:space="preserve">
+		<value>Enzyme</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Expedition liqueur" xml:space="preserve">
@@ -219,8 +219,8 @@
 		<value>Fette</value>
 		<comment>Nutrition Information</comment>
 	</data>
-	<data name="Fermentation agent" xml:space="preserve">
-		<value>Gärmittel</value>
+	<data name="Fermentation agents" xml:space="preserve">
+		<value>Gärungsmittel</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
@@ -231,8 +231,16 @@
 		<value>Fumarsäure</value>
 		<comment>Stabiliser</comment>
 	</data>
-	<data name="Gases and packaging gas" xml:space="preserve">
-		<value>Gase und Verpackungsgase</value>
+	<data name="Gases and packaging gases" xml:space="preserve">
+		<value>Gase und Packgase</value>
+		<comment>IngredientCategory</comment>
+	</data>
+	<data name="Other practices" xml:space="preserve">
+		<value>Sonstige Verfahren</value>
+		<comment>IngredientCategory</comment>
+	</data>
+	<data name="Adsorbents" xml:space="preserve">
+		<value>Adsorptionsmittel</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Grapes" xml:space="preserve">
@@ -348,7 +356,7 @@
 		<comment>Preservative</comment>
 	</data>
 	<data name="Preservative" xml:space="preserve">
-		<value>Konservierungsstoffe</value>
+		<value>Konservierungsstoff</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Produced and Bottled by" xml:space="preserve">
@@ -392,7 +400,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="Sequestrant" xml:space="preserve">
-		<value>Sequestriermittel</value>
+		<value>Komplexbildner</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Sold by" xml:space="preserve">
@@ -425,7 +433,7 @@
 		<comment>Check glossary with tag "Wine sugar content"</comment>
 	</data>
 	<data name="Sweetener" xml:space="preserve">
-		<value>Süßstoff</value>
+		<value>Süßungsmittel</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Tartaric acid" xml:space="preserve">

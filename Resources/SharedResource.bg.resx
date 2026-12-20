@@ -59,11 +59,11 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
 	<data name="Acidity regulator" xml:space="preserve">
-		<value>Регулатор на киселинността</value>
+		<value>Регулатор на киселинност</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Activators for alcoholic and malolactic fermentation" xml:space="preserve">
-		<value>Активатори за алкохолна и ябълчно-млечна ферментация</value>
+		<value>Активатори на алкохолна и малолактична ферментация</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Admin Dashboard" xml:space="preserve">
@@ -146,8 +146,8 @@
 		<value>Ябълчена киселина</value>
 		<comment>Stabiliser</comment>
 	</data>
-	<data name="Clarifying agent" xml:space="preserve">
-		<value>Изясняващ агент</value>
+	<data name="Clarifying agents" xml:space="preserve">
+		<value>Избистрящи агенти</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Concentrated grape must" xml:space="preserve">
@@ -158,8 +158,8 @@
 		<value>Съдържа незначителни количества</value>
 		<comment>REGULATION (EU) No 1169/2011 Article 34 Section 5:&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId242</comment>
 	</data>
-	<data name="Correction of defect" xml:space="preserve">
-		<value>Корекция на дефект</value>
+	<data name="Correction of defects" xml:space="preserve">
+		<value>Корекция на недостатъците</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Dimethyldicarbonate" xml:space="preserve">
@@ -199,8 +199,8 @@
 		<value>Обогатяващо вещество</value>
 		<comment>IngredientCategory</comment>
 	</data>
-	<data name="Enzyme" xml:space="preserve">
-		<value>Ензим</value>
+	<data name="Enzymes" xml:space="preserve">
+		<value>Ензими</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Expedition liqueur" xml:space="preserve">
@@ -219,8 +219,8 @@
 		<value>Дебел</value>
 		<comment>Nutrition Information</comment>
 	</data>
-	<data name="Fermentation agent" xml:space="preserve">
-		<value>Агент за ферментация</value>
+	<data name="Fermentation agents" xml:space="preserve">
+		<value>Агенти, предизвикващи ферментация</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Fortified wine" xml:space="preserve">
@@ -231,8 +231,16 @@
 		<value>Винена киселина</value>
 		<comment>Stabiliser</comment>
 	</data>
-	<data name="Gases and packaging gas" xml:space="preserve">
-		<value>Газове и опаковъчен газ</value>
+	<data name="Gases and packaging gases" xml:space="preserve">
+		<value>Газове и опаковъчни газове</value>
+		<comment>IngredientCategory</comment>
+	</data>
+	<data name="Other practices" xml:space="preserve">
+		<value>Други практики</value>
+		<comment>IngredientCategory</comment>
+	</data>
+	<data name="Adsorbents" xml:space="preserve">
+		<value>Адсорбенти</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Grapes" xml:space="preserve">
@@ -392,7 +400,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="Sequestrant" xml:space="preserve">
-		<value>Секвестрант</value>
+		<value>Комплексообразуватели</value>
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Sold by" xml:space="preserve">

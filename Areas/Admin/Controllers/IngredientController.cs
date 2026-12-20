@@ -136,6 +136,7 @@ namespace ELabel.Areas.Admin.Controllers
         {
             ingredientDto.Id = Guid.NewGuid();
 
+            ValidateCategoryIsOffered(ingredientDto.Category, current: null);
             await ValidateUniqueNameAsync(ingredientDto);
 
             if (ModelState.IsValid)
@@ -181,6 +182,8 @@ namespace ELabel.Areas.Admin.Controllers
                 return NotFound();
             }
 
+            IngredientCategory? current = await _context.Ingredient.Where(i => i.Id == id).Select(i => (IngredientCategory?)i.Category).FirstOrDefaultAsync();
+            ValidateCategoryIsOffered(ingredientDto.Category, current);
             await ValidateUniqueNameAsync(ingredientDto);
 
             if (ModelState.IsValid)
@@ -271,6 +274,14 @@ namespace ELabel.Areas.Admin.Controllers
                 digits = digits[1..].TrimStart();
 
             return ushort.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out ushort eNumber) ? eNumber : null;
+        }
+
+        private void ValidateCategoryIsOffered(IngredientCategory category, IngredientCategory? current)
+        {
+            if (!IngredientCategorySelectList.IsOffered(category, current))
+            {
+                ModelState.AddModelError(nameof(IngredientDto.Category), "The law no longer lists this category. Choose another one.");
+            }
         }
 
         private async Task ValidateUniqueNameAsync(IngredientDto ingredientDto)

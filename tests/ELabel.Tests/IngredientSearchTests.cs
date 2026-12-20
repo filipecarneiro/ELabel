@@ -28,14 +28,14 @@ namespace ELabel.Tests
         [Fact]
         public void Categories_are_found_by_their_display_name()
         {
-            Assert.Equal([IngredientCategory.ClarifyingAgent], IngredientController.FindCategoriesNamed("clarifying agent"));
+            Assert.Equal([IngredientCategory.ClarifyingAgent], IngredientController.FindCategoriesNamed("clarifying agents"));
             Assert.Empty(IngredientController.FindCategoriesNamed("clarifying"));
         }
 
         [Theory]
         [InlineData("", new[] { "Bentonite", "Fish gelatine", "Grapes", "Sulphites" })]
         [InlineData("GELAT", new[] { "Fish gelatine" })]
-        [InlineData("Clarifying agent", new[] { "Bentonite", "Fish gelatine" })]
+        [InlineData("Clarifying agents", new[] { "Bentonite", "Fish gelatine" })]
         [InlineData("E220", new[] { "Sulphites" })]
         [InlineData("allergen", new[] { "Fish gelatine", "Sulphites" })]
         [InlineData("custom", new[] { "Bentonite" })]
