@@ -29,7 +29,7 @@ namespace ELabel.Areas.Identity.Pages.Account
             _logger.LogInformation("User logged out.");
             if (returnUrl != null)
             {
-                return LocalRedirect(returnUrl);
+                return LocalRedirect(ELabel.Extensions.UrlHelper.LocalOrDefault(Url, returnUrl, "~/"));
             }
             else
             {
