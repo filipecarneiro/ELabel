@@ -29,11 +29,6 @@
         "font/bootstrap-icons.json",
         "font/bootstrap-icons.min.css"
       ]
-    },
-    {
-      "provider": "cdnjs",
-      "library": "flag-icons@7.5.0",
-      "destination": "wwwroot/lib/flag-icons/"
     }
   ]
 }
