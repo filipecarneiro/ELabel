@@ -1,5 +1,10 @@
 @model Certifications
 @inject IHtmlLocalizer<SharedResource> Localizer
+@inject ELabel.Localization.IGlossary Glossary
+@{
+    // Annex IV of Regulation (EU) 2018/848 gives the term for organic production in each language.
+    string organic = ELabel.Localization.GlossaryExtensions.GetOfficial(Glossary, "organic", System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName);
+}
 
 <div class="text-center mx-5">
     <div class="row align-items-start">
@@ -11,9 +16,9 @@
                          width="74.63" height="50"
                          loading="lazy"
                          src="~/img/certification-organic.svg"
-                         alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Organic").FirstOrDefault()?.Description ?? "Certifications"]"
+                         alt="@ELabel.Localization.TextCase.UpperFirst(organic, System.Globalization.CultureInfo.CurrentCulture)"
                     >
-                    <figcaption class="figure-caption css-tooltip-text">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Organic").FirstOrDefault()?.Description ?? "Certifications"]</figcaption>
+                    <figcaption class="figure-caption css-tooltip-text first-letter-upper">@organic</figcaption>
                 </figure>
             </div>
         }

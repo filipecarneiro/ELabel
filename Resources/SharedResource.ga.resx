@@ -74,10 +74,6 @@
 		<value>Deimhnithe vegetarian ag V-Lipéad</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
-	<data name="Certified organic based on EU-Guidelines" xml:space="preserve">
-		<value>Orgánach deimhnithe bunaithe ar Threoirlínte an Aontais Eorpaigh</value>
-		<comment>Certifications</comment>
-	</data>
 	<data name="Contains negligible amounts of" xml:space="preserve">
 		<value>Tá méideanna diomaibhseacha de</value>
 		<comment>REGULATION (EU) No 1169/2011 Article 34 Section 5:&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId242</comment>

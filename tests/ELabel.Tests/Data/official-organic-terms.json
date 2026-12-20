@@ -1,0 +1,30 @@
+{
+  "source": "Regulation (EU) 2018/848, Annex IV (terms referred to in Article 30), consolidated version CELEX 02018R0848-20250325",
+  "read": "2026-12-20 on eur-lex.europa.eu: the Annex is one multilingual list, the same in every language version; each language's terms as listed, without the final full stop. Where a language has several, the label uses the first. Luxembourgish, not an official EU language, is left out",
+  "terms": {
+    "bg": ["биологичен"],
+    "es": ["ecológico", "biológico", "orgánico"],
+    "cs": ["ekologické", "biologické"],
+    "da": ["økologisk"],
+    "de": ["ökologisch", "biologisch"],
+    "et": ["mahe", "ökoloogiline"],
+    "el": ["βιολογικό"],
+    "en": ["organic"],
+    "fr": ["biologique"],
+    "ga": ["orgánach"],
+    "hr": ["ekološki"],
+    "it": ["biologico"],
+    "lv": ["bioloģisks", "ekoloģisks"],
+    "lt": ["ekologiškas"],
+    "hu": ["ökológiai"],
+    "mt": ["organiku"],
+    "nl": ["biologisch"],
+    "pl": ["ekologiczne"],
+    "pt": ["biológico"],
+    "ro": ["ecologic"],
+    "sk": ["ekologické", "biologické"],
+    "sl": ["ekološki"],
+    "fi": ["luonnonmukainen"],
+    "sv": ["ekologisk"]
+  }
+}

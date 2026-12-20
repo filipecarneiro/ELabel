@@ -218,6 +218,22 @@ namespace ELabel.IntegrationTests
             Assert.Equal(description, System.Text.RegularExpressions.Regex.Match(page, "og:description\" content=\"([^\"]*)\"").Groups[1].Value);
         }
 
+        [Theory]
+        [InlineData("pt", "biológico", "Biológico")]
+        [InlineData("de", "ökologisch", "Ökologisch")]
+        [InlineData("fi", "luonnonmukainen", "Luonnonmukainen")]
+        public async Task The_organic_certification_is_named_as_annex_iv_of_2018_848_names_it(string language, string term, string alt)
+        {
+            await AddProductAsync("HTTP-ORGANIC-30", certifications: new Certifications { Organic = true });
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-ORGANIC-30");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<figcaption class=\"figure-caption css-tooltip-text first-letter-upper\">{term}</figcaption>", page);
+            Assert.Contains($"alt=\"{alt}\"", page);
+        }
+
         [Fact]
         public async Task The_ean_is_separated_from_its_label_by_a_non_breaking_space()
         {
@@ -440,7 +456,7 @@ namespace ELabel.IntegrationTests
             await context.SaveChangesAsync(Token);
         }
 
-        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, NutritionInformation? nutrition = null, ulong? ean = null)
+        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, NutritionInformation? nutrition = null, ulong? ean = null, Certifications? certifications = null)
         {
             using IServiceScope scope = _factory.Services.CreateScope();
             ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -458,7 +474,7 @@ namespace ELabel.IntegrationTests
                 PackagingGases = gases,
                 NutritionInformation = nutrition ?? new NutritionInformation(),
                 ResponsibleConsumption = new ResponsibleConsumption(),
-                Certifications = new Certifications(),
+                Certifications = certifications ?? new Certifications(),
                 FoodBusinessOperator = new FoodBusinessOperator { Type = operatorType, Name = "Quinta de Teste" },
                 Logistics = new Logistics { Sku = sku, Ean = ean },
                 Portability = new Portability(),

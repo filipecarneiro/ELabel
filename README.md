@@ -66,6 +66,7 @@ Regulations of the European Parliament and of the Council:
 - [EU 251/2014](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02014R0251-20260318) on the definition, description, presentation, labelling and the protection of geographical indications of aromatised wine products (**aromatised wine labelling**)
 - [EU 1169/2011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02011R1169-20250401) on the provision of food information to consumers (**food labelling**)
 - [EU 2024/1143](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1143-20260318) on geographical indications for wine, spirit drinks and agricultural products, repealing [EU 1151/2012](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02012R1151-20220608) from 13 May 2024
+- [EU 2018/848](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R0848-20250325) on organic production and labelling of organic products (**organic** terms of Annex IV)
 - [EU 228/2013](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02013R0228-20250627) laying down specific measures for agriculture in the outermost regions of the Union
 
 Commission Delegated Regulations:
@@ -173,6 +174,7 @@ The tests check, in every language, each group of terms against the official tex
 | Bottler, packager, producer, vendor and importer indications | Article 46 of Delegated Regulation 2019/33 | [official-operators.json](tests/ELabel.Tests/Data/official-operators.json) |
 | Raw materials | Article 48a of Delegated Regulation 2019/33 | [official-raw-materials.json](tests/ELabel.Tests/Data/official-raw-materials.json) |
 | Packaging gases particulars | Article 48a(6) of Delegated Regulation 2019/33 | [official-packaging-gases.json](tests/ELabel.Tests/Data/official-packaging-gases.json) |
+| Organic certification | Annex IV of Regulation 2018/848 | [official-organic-terms.json](tests/ELabel.Tests/Data/official-organic-terms.json) |
 | Oenological substances | Annex I Part A Table 2 of Delegated Regulation 2019/934 | [official-oenological-substances.json](tests/ELabel.Tests/Data/official-oenological-substances.json) |
 | Sucrose, also shown for an ingredient named sugar | Annex II Section A of Delegated Regulation 2019/934 | [official-sucrose.json](tests/ELabel.Tests/Data/official-sucrose.json) |
 | Sparkling and liqueur wine | Annex VII Part II of Regulation 1308/2013 | [official-wine-categories.json](tests/ELabel.Tests/Data/official-wine-categories.json) |

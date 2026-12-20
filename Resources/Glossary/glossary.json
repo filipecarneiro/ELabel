@@ -16,7 +16,8 @@
     "reg-1169-2011-art-18-1": "Regulation (EU) No 1169/2011, Article 18(1), consolidated version CELEX 02011R1169-20250401",
     "reg-1169-2011-ch-iv-3": "Regulation (EU) No 1169/2011, title of Chapter IV Section 3 and title of Article 32, consolidated version CELEX 02011R1169-20250401",
     "reg-1169-2011-art-33": "Regulation (EU) No 1169/2011, title of Article 33, consolidated version CELEX 02011R1169-20250401",
-    "reg-1169-2011-art-34-5": "Regulation (EU) No 1169/2011, Article 34(5), consolidated version CELEX 02011R1169-20250401"
+    "reg-1169-2011-art-34-5": "Regulation (EU) No 1169/2011, Article 34(5), consolidated version CELEX 02011R1169-20250401",
+    "reg-2018-848-annex-iv": "Regulation (EU) 2018/848, Annex IV (terms referred to in Article 30), consolidated version CELEX 02018R0848-20250325"
   },
   "terms": {
     "Acidity regulator": {
@@ -2395,6 +2396,35 @@
         "sl": {"official": "invariable", "forms": {"invariable": "Vsebuje zanemarljive količine"}},
         "es": {"official": "invariable", "forms": {"invariable": "Contiene cantidades insignificantes de"}},
         "sv": {"official": "invariable", "forms": {"invariable": "Innehåller obetydlig mängd av"}}
+      }
+    },
+    "organic": {
+      "source": "reg-2018-848-annex-iv",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "биологичен"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "ekološki"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "ekologické"}},
+        "da": {"official": "invariable", "forms": {"invariable": "økologisk"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "biologisch"}},
+        "en": {"official": "invariable", "forms": {"invariable": "organic"}},
+        "et": {"official": "invariable", "forms": {"invariable": "mahe"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "luonnonmukainen"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "biologique"}},
+        "de": {"official": "invariable", "forms": {"invariable": "ökologisch"}},
+        "el": {"official": "invariable", "forms": {"invariable": "βιολογικό"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "ökológiai"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "orgánach"}},
+        "it": {"official": "invariable", "forms": {"invariable": "biologico"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "bioloģisks"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "ekologiškas"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "organiku"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "ekologiczne"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "biológico"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "ecologic"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "ekologické"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "ekološki"}},
+        "es": {"official": "invariable", "forms": {"invariable": "ecológico"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "ekologisk"}}
       }
     }
   }
