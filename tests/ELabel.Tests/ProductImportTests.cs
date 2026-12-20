@@ -26,6 +26,33 @@ namespace ELabel.Tests
             Assert.Empty(ProductController.FindRepeatedSkus(rows));
         }
 
+        [Fact]
+        public void Unknown_ingredients_are_reported_with_their_product()
+        {
+            Guid grapes = Guid.NewGuid();
+            Guid missing = Guid.NewGuid();
+            ProductExcelDto red = Row("RED-24");
+            red.Name = "Red";
+            red.IngredientIdList = [grapes, missing];
+            ProductExcelDto white = Row("WHITE-24");
+            white.Name = "White";
+            white.IngredientIdList = [grapes];
+
+            List<string> unknown = ProductController.FindUnknownIngredients([red, white, Row(null)], new HashSet<Guid> { grapes });
+
+            Assert.Equal([$"{missing} (in 'Red')"], unknown);
+        }
+
+        [Fact]
+        public void Rows_whose_ingredients_all_exist_report_nothing()
+        {
+            Guid grapes = Guid.NewGuid();
+            ProductExcelDto red = Row("RED-24");
+            red.IngredientIdList = [grapes];
+
+            Assert.Empty(ProductController.FindUnknownIngredients([red], new HashSet<Guid> { grapes }));
+        }
+
         private static ProductExcelDto Row(string? sku)
         {
             Product product = TestDatabase.NewProduct("Row", 2025, sku);

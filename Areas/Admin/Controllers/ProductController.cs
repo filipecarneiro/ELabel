@@ -461,6 +461,22 @@ namespace ELabel.Areas.Admin.Controllers
                            .ToList();
         }
 
+        internal static List<string> FindUnknownIngredients(IEnumerable<ProductExcelDto> products, IReadOnlySet<Guid> knownIngredientIds)
+        {
+            return products.SelectMany(p => (p.IngredientIdList ?? [])
+                                .Where(id => !knownIngredientIds.Contains(id))
+                                .Select(id => $"{id} (in '{p.Name}')"))
+                           .Distinct()
+                           .ToList();
+        }
+
+        private async Task<HashSet<Guid>> FindExistingIngredientIdsAsync(IEnumerable<ProductExcelDto> products)
+        {
+            List<Guid> referencedIds = products.SelectMany(p => p.IngredientIdList ?? []).Distinct().ToList();
+
+            return (await _context.Ingredient.Where(i => referencedIds.Contains(i.Id)).Select(i => i.Id).ToListAsync()).ToHashSet();
+        }
+
         private SelectList GetAvailableIngredientsList()
         {
             var ingredients = _context.Ingredient
@@ -567,6 +583,13 @@ namespace ELabel.Areas.Admin.Controllers
             if (repeatedSkus.Count > 0)
             {
                 ModelState.AddModelError("CustomError", $"The file repeats the SKU {string.Join(", ", repeatedSkus)}. Each product needs its own SKU; nothing was imported.");
+                return View(importFileUpload);
+            }
+
+            List<string> unknownIngredients = FindUnknownIngredients(importedProducts, await FindExistingIngredientIdsAsync(importedProducts));
+            if (unknownIngredients.Count > 0)
+            {
+                ModelState.AddModelError("CustomError", $"The file refers to ingredients that do not exist: {string.Join(", ", unknownIngredients)}. Import the ingredients first; nothing was imported.");
                 return View(importFileUpload);
             }
 
