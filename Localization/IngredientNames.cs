@@ -9,6 +9,7 @@ namespace ELabel.Localization
         public static readonly IReadOnlySet<string> Sources = new HashSet<string>
         {
             "reg-2019-33-annex-i-a",
+            "reg-2019-33-art-48a",
             "reg-2019-934-annex-i-a-table-2",
         };
 

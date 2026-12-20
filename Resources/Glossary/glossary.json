@@ -8,7 +8,8 @@
     "reg-2019-33-annex-iii-a": "Delegated Regulation (EU) 2019/33, Annex III Part A (Article 47(1)), consolidated version CELEX 02019R0033-20250118",
     "reg-2019-33-annex-iii-b": "Delegated Regulation (EU) 2019/33, Annex III Part B (Article 52(1)), consolidated version CELEX 02019R0033-20250118",
     "reg-2019-33-annex-i-a": "Delegated Regulation (EU) 2019/33, Annex I Part A (Article 41(1)), consolidated version CELEX 02019R0033-20250118",
-    "reg-1308-2013-annex-vii-ii": "Regulation (EU) No 1308/2013, Annex VII Part II, categories (3) and (4), consolidated version CELEX 02013R1308-20260818"
+    "reg-1308-2013-annex-vii-ii": "Regulation (EU) No 1308/2013, Annex VII Part II, categories (3) and (4), consolidated version CELEX 02013R1308-20260818",
+    "reg-2019-33-art-48a": "Delegated Regulation (EU) 2019/33, Article 48a(1), (2) and (7), consolidated version CELEX 02019R0033-20231208"
   },
   "terms": {
     "Acidity regulator": {
@@ -1807,6 +1808,122 @@
         "sl": {"official": "invariable", "forms": {"invariable": "Karamel"}},
         "es": {"official": "invariable", "forms": {"invariable": "Caramelo natural"}},
         "sv": {"official": "invariable", "forms": {"invariable": "Sockerkulör"}}
+      }
+    },
+    "grapes": {
+      "source": "reg-2019-33-art-48a",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "грозде"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "grožđe"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "hrozny"}},
+        "da": {"official": "invariable", "forms": {"invariable": "druer"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "druiven"}},
+        "en": {"official": "invariable", "forms": {"invariable": "grapes"}},
+        "et": {"official": "invariable", "forms": {"invariable": "viinamarjad"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "rypäleet"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "raisins"}},
+        "de": {"official": "invariable", "forms": {"invariable": "Trauben"}},
+        "el": {"official": "invariable", "forms": {"invariable": "σταφύλια"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "szőlő"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "grapes"}, "note": "2019/33 has no Irish version; the English term is used, English being an official language of Ireland"},
+        "it": {"official": "invariable", "forms": {"invariable": "uve"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "vīnogas"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "vynuogės"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "għeneb"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "winogrona"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "uvas"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "struguri"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "hrozno"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "grozdje"}},
+        "es": {"official": "invariable", "forms": {"invariable": "uvas"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "druvor"}}
+      }
+    },
+    "concentrated grape must": {
+      "source": "reg-2019-33-art-48a",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "концентрирана гроздова мъст"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "koncentrirani mošt"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "zahuštěný hroznový mošt"}},
+        "da": {"official": "invariable", "forms": {"invariable": "koncentreret druemost"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "geconcentreerde druivenmost"}},
+        "en": {"official": "invariable", "forms": {"invariable": "concentrated grape must"}},
+        "et": {"official": "invariable", "forms": {"invariable": "kontsentreeritud viinamarjavirre"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "tiivistetty rypäleen puristemehu"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "moût de raisins concentré"}},
+        "de": {"official": "invariable", "forms": {"invariable": "konzentrierter Traubenmost"}},
+        "el": {"official": "invariable", "forms": {"invariable": "συμπυκνωμένο γλεύκος σταφυλιών"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "szőlőmustsűrítmény"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "concentrated grape must"}, "note": "2019/33 has no Irish version; the English term is used, English being an official language of Ireland"},
+        "it": {"official": "invariable", "forms": {"invariable": "mosto di uve concentrato"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "koncentrēta vīnogu misa"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "koncentruota vynuogių misa"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "most tal-għeneb ikkonċentrat"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "zagęszczony moszcz winogronowy"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "mosto de uvas concentrado"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "must de struguri concentrat"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "zahustený hroznový mušt"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "zgoščeni grozdni mošt"}},
+        "es": {"official": "invariable", "forms": {"invariable": "mosto de uva concentrado"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "koncentrerad druvmust"}}
+      }
+    },
+    "tirage liqueur": {
+      "source": "reg-2019-33-art-48a",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "тиражен ликьор"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "tiražni liker"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "tirážní likér"}},
+        "da": {"official": "invariable", "forms": {"invariable": "tiragelikør"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "liqueur de tirage"}},
+        "en": {"official": "invariable", "forms": {"invariable": "tirage liqueur"}},
+        "et": {"official": "invariable", "forms": {"invariable": "tirage’i segu"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "tirage-liuos"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "liqueur de tirage"}},
+        "de": {"official": "invariable", "forms": {"invariable": "Fülldosage"}},
+        "el": {"official": "invariable", "forms": {"invariable": "liqueur de tirage"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "tirázslikőr"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "tirage liqueur"}, "note": "2019/33 has no Irish version; the English term is used, English being an official language of Ireland"},
+        "it": {"official": "invariable", "forms": {"invariable": "sciroppo zuccherino"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "vecvīnā izšķīdināts cukurs"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "tirage liqueur"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "likur zokkri"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "tirage liqueur"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "licor de tiragem"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "licoare de tiraj"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "tirážny likér"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "tiražni liker"}},
+        "es": {"official": "invariable", "forms": {"invariable": "licor de tiraje"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "tiragelikör"}}
+      }
+    },
+    "expedition liqueur": {
+      "source": "reg-2019-33-art-48a",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "експедиционен ликьор"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "ekspedicioni liker"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "expediční likér"}},
+        "da": {"official": "invariable", "forms": {"invariable": "ekspeditionslikør"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "dosagelikeur"}},
+        "en": {"official": "invariable", "forms": {"invariable": "expedition liqueur"}},
+        "et": {"official": "invariable", "forms": {"invariable": "dosage’i segu"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "expedition-liuos"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "liqueur d’expédition"}},
+        "de": {"official": "invariable", "forms": {"invariable": "Versanddosage"}},
+        "el": {"official": "invariable", "forms": {"invariable": "liqueur d’expédition"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "expedíciós likőr"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "expedition liqueur"}, "note": "2019/33 has no Irish version; the English term is used, English being an official language of Ireland"},
+        "it": {"official": "invariable", "forms": {"invariable": "sciroppo di dosaggio"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "beidzamais saldinātājs"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "expedition liqueur"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "likur tad-dożaġġ"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "expedition liqueur"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "licor de expedição"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "licoare de expediție"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "expedičný likér"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "ekspedicijski liker"}},
+        "es": {"official": "invariable", "forms": {"invariable": "licor de expedición"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "expeditionslikör"}}
       }
     }
   }

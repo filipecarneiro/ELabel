@@ -1,0 +1,30 @@
+{
+  "source": "Delegated Regulation (EU) 2019/33, Article 48a(1), (2) and (7), consolidated version CELEX 02019R0033-20231208",
+  "read": "2026-12-20 on eur-lex.europa.eu: the term each paragraph puts in quotes; the Estonian paragraph 7 gives its two terms without quotes and the Maltese paragraph 2 leaves its quote unclosed ('most tal-għeneb ikkonċentrat jista’ jintuża'). There is no Irish version",
+  "terms": ["grapes", "concentrated grape must", "tirage liqueur", "expedition liqueur"],
+  "versions": {
+    "bg": ["грозде", "концентрирана гроздова мъст", "тиражен ликьор", "експедиционен ликьор"],
+    "es": ["uvas", "mosto de uva concentrado", "licor de tiraje", "licor de expedición"],
+    "cs": ["hrozny", "zahuštěný hroznový mošt", "tirážní likér", "expediční likér"],
+    "da": ["druer", "koncentreret druemost", "tiragelikør", "ekspeditionslikør"],
+    "de": ["Trauben", "konzentrierter Traubenmost", "Fülldosage", "Versanddosage"],
+    "et": ["viinamarjad", "kontsentreeritud viinamarjavirre", "tirage’i segu", "dosage’i segu"],
+    "el": ["σταφύλια", "συμπυκνωμένο γλεύκος σταφυλιών", "liqueur de tirage", "liqueur d’expédition"],
+    "en": ["grapes", "concentrated grape must", "tirage liqueur", "expedition liqueur"],
+    "fr": ["raisins", "moût de raisins concentré", "liqueur de tirage", "liqueur d’expédition"],
+    "hr": ["grožđe", "koncentrirani mošt", "tiražni liker", "ekspedicioni liker"],
+    "it": ["uve", "mosto di uve concentrato", "sciroppo zuccherino", "sciroppo di dosaggio"],
+    "lv": ["vīnogas", "koncentrēta vīnogu misa", "vecvīnā izšķīdināts cukurs", "beidzamais saldinātājs"],
+    "lt": ["vynuogės", "koncentruota vynuogių misa", "tirage liqueur", "expedition liqueur"],
+    "hu": ["szőlő", "szőlőmustsűrítmény", "tirázslikőr", "expedíciós likőr"],
+    "mt": ["għeneb", "most tal-għeneb ikkonċentrat", "likur zokkri", "likur tad-dożaġġ"],
+    "nl": ["druiven", "geconcentreerde druivenmost", "liqueur de tirage", "dosagelikeur"],
+    "pl": ["winogrona", "zagęszczony moszcz winogronowy", "tirage liqueur", "expedition liqueur"],
+    "pt": ["uvas", "mosto de uvas concentrado", "licor de tiragem", "licor de expedição"],
+    "ro": ["struguri", "must de struguri concentrat", "licoare de tiraj", "licoare de expediție"],
+    "sk": ["hrozno", "zahustený hroznový mušt", "tirážny likér", "expedičný likér"],
+    "sl": ["grozdje", "zgoščeni grozdni mošt", "tiražni liker", "ekspedicijski liker"],
+    "fi": ["rypäleet", "tiivistetty rypäleen puristemehu", "tirage-liuos", "expedition-liuos"],
+    "sv": ["druvor", "koncentrerad druvmust", "tiragelikör", "expeditionslikör"]
+  }
+}

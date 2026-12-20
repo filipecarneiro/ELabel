@@ -94,10 +94,6 @@
 		<value>Certifié biologique selon les directives de l'UE</value>
 		<comment>Certifications</comment>
 	</data>
-	<data name="Concentrated grape must" xml:space="preserve">
-		<value>Moût de raisin concentré</value>
-		<comment>EnrichmentSubstance</comment>
-	</data>
 	<data name="Contains negligible amounts of" xml:space="preserve">
 		<value>Contient des quantités négligeables de</value>
 		<comment>REGULATION (EU) No 1169/2011 Article 34 Section 5:&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId242</comment>
@@ -121,16 +117,6 @@
 	<data name="Enrichment substance" xml:space="preserve">
 		<value>Substances utilisées pour l’enrichissement</value>
 		<comment>IngredientCategory</comment>
-	</data>
-	<data name="Expedition liqueur" xml:space="preserve">
-		<value>Liqueur d'expédition</value>
-		<comment>RawMaterial</comment>
-	</data>
-	<data name="Grapes" xml:space="preserve">
-		<value>Raisins</value>
-		<comment>RawMaterial&#13; &#13; Ingredients shall be designated by their specific name, with the exceptions provided for in the FIC Regulation and in Delegated Regulation (EU) 2019/33 (e.g. ‘grapes’ referring to the raw material).&#13; &#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208</comment>
-		<comment>Ingredients shall be designated by their specific name, with the exceptions provided for in the FIC Regulation and in Delegated Regulation (EU) 2019/33 (e.g. ‘grapes’ referring to the raw material).</comment>
-		<comment>https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208</comment>
 	</data>
 	<data name="Home Page" xml:space="preserve">
 		<value>Page d'accueil</value>
@@ -233,10 +219,6 @@
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Ce libellé n'est pas disponible. Désolé pour ça.</value>
 		<comment>404 page content</comment>
-	</data>
-	<data name="Tirage liqueur" xml:space="preserve">
-		<value>Liqueur de tirage</value>
-		<comment>RawMaterial</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">
 		<value>Lignes directrices sur l’accessibilité du Web</value>

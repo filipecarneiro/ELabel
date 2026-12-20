@@ -189,6 +189,22 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("pt", "uvas")]
+        [InlineData("de", "Trauben")]
+        [InlineData("en", "grapes")]
+        public async Task A_raw_material_takes_the_name_article_48a_gives_it(string language, string grapes)
+        {
+            Product product = await AddProductAsync("HTTP-RAW-24");
+            await AddIngredientAsync(product, "Grapes", IngredientCategory.RawMaterial, translations: new LocalizableStrings { Portuguese = "Uvas" });
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-RAW-24");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<span class='ingredient'>{grapes}</span>", page);
+        }
+
+        [Theory]
         [InlineData("de", WineType.Sparkling, "mild")]
         [InlineData("de", WineType.White, "süß")]
         [InlineData("pt", WineType.Sparkling, "doce")]

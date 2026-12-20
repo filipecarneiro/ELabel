@@ -94,10 +94,6 @@
 		<value>Certificeret økologisk baseret på EU-retningslinjer</value>
 		<comment>Certifications</comment>
 	</data>
-	<data name="Concentrated grape must" xml:space="preserve">
-		<value>Koncentreret druemost</value>
-		<comment>EnrichmentSubstance</comment>
-	</data>
 	<data name="Contains negligible amounts of" xml:space="preserve">
 		<value>Indeholder ubetydelige mængder af</value>
 		<comment>REGULATION (EU) No 1169/2011 Article 34 Section 5:&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId242</comment>
@@ -121,16 +117,6 @@
 	<data name="Enrichment substance" xml:space="preserve">
 		<value>Berigelsesstof</value>
 		<comment>IngredientCategory</comment>
-	</data>
-	<data name="Expedition liqueur" xml:space="preserve">
-		<value>Ekspedition likør</value>
-		<comment>RawMaterial</comment>
-	</data>
-	<data name="Grapes" xml:space="preserve">
-		<value>Druer</value>
-		<comment>RawMaterial&#13; &#13; Ingredients shall be designated by their specific name, with the exceptions provided for in the FIC Regulation and in Delegated Regulation (EU) 2019/33 (e.g. ‘grapes’ referring to the raw material).&#13; &#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208</comment>
-		<comment>Ingredients shall be designated by their specific name, with the exceptions provided for in the FIC Regulation and in Delegated Regulation (EU) 2019/33 (e.g. ‘grapes’ referring to the raw material).</comment>
-		<comment>https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208</comment>
 	</data>
 	<data name="Home Page" xml:space="preserve">
 		<value>Hjemmeside</value>
@@ -233,10 +219,6 @@
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Denne etiket er ikke tilgængelig. Det er jeg ked af.</value>
 		<comment>404 page content</comment>
-	</data>
-	<data name="Tirage liqueur" xml:space="preserve">
-		<value>Tirage likør</value>
-		<comment>RawMaterial</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">
 		<value>Retningslinjer for webtilgængelighed</value>
