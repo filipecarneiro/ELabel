@@ -8,16 +8,19 @@ EXPOSE 8081
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
+ARG TARGETARCH
 WORKDIR /src
 COPY ["ELabel.csproj", "."]
-RUN dotnet restore "./ELabel.csproj"
+# One architecture only: the packages carry native libraries for every platform, most of the image otherwise.
+RUN dotnet restore "./ELabel.csproj" -a $TARGETARCH -p:Configuration=$BUILD_CONFIGURATION
 COPY . .
 WORKDIR "/src/."
-RUN dotnet build "ELabel.csproj" -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet build "ELabel.csproj" -c $BUILD_CONFIGURATION -a $TARGETARCH --no-restore -o /app/build
 
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "ELabel.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+ARG TARGETARCH
+RUN dotnet publish "ELabel.csproj" -c $BUILD_CONFIGURATION -a $TARGETARCH --no-self-contained --no-restore -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
