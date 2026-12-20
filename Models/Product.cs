@@ -4,7 +4,6 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace ELabel.Models
 {
     //[Index(nameof(Name), nameof(Volume), "WineInformation_Vintage", IsUnique = true)] // TODO: Protect UI for this constraint on Create, Edit and Import
-    //[Index(nameof(Sku), IsUnique = true)] // TODO: Protect UI for this constraint on Create, Edit and Import
     public class Product : AuditableEntity
     {
         // From a 1 cl miniature to a 60 l keg; a value in millilitres typed by mistake falls outside.

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ELabel.Models
 {
-    [Index(nameof(Name), nameof(Category), IsUnique = true)] // TODO: Protect UI for this constraint on Create, Edit and Import
+    [Index(nameof(Name), nameof(Category), IsUnique = true)]
     //[Index(nameof(ENumber), IsUnique = true)] // TODO: Protect UI for this constraint on Create, Edit and Import
     public class Ingredient : BaseEntity
     {
