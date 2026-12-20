@@ -7,7 +7,8 @@
     "reg-1169-2011-annex-xv": "Regulation (EU) No 1169/2011, Annex XV, consolidated version CELEX 02011R1169-20250401; an 'of which' row is joined to the nutrient it introduces, without the layout dash, colon or list punctuation",
     "reg-2019-33-annex-iii-a": "Delegated Regulation (EU) 2019/33, Annex III Part A (Article 47(1)), consolidated version CELEX 02019R0033-20250118",
     "reg-2019-33-annex-iii-b": "Delegated Regulation (EU) 2019/33, Annex III Part B (Article 52(1)), consolidated version CELEX 02019R0033-20250118",
-    "reg-2019-33-annex-i-a": "Delegated Regulation (EU) 2019/33, Annex I Part A (Article 41(1)), consolidated version CELEX 02019R0033-20250118"
+    "reg-2019-33-annex-i-a": "Delegated Regulation (EU) 2019/33, Annex I Part A (Article 41(1)), consolidated version CELEX 02019R0033-20250118",
+    "reg-1308-2013-annex-vii-ii": "Regulation (EU) No 1308/2013, Annex VII Part II, categories (3) and (4), consolidated version CELEX 02013R1308-20260818"
   },
   "terms": {
     "Acidity regulator": {
@@ -1255,6 +1256,64 @@
         "sl": {"official": "invariable", "forms": {"invariable": "mlečne beljakovine"}},
         "es": {"official": "invariable", "forms": {"invariable": "proteína de leche"}},
         "sv": {"official": "invariable", "forms": {"invariable": "mjölkprotein"}}
+      }
+    },
+    "liqueur wine": {
+      "source": "reg-1308-2013-annex-vii-ii",
+      "languages": {
+        "bg": {"official": "singular", "forms": {"singular": "Ликьорно вино"}},
+        "hr": {"official": "singular", "forms": {"singular": "Likersko vino"}},
+        "cs": {"official": "singular", "forms": {"singular": "Likérové víno"}},
+        "da": {"official": "singular", "forms": {"singular": "Hedvin"}},
+        "nl": {"official": "singular", "forms": {"singular": "Likeurwijn"}},
+        "en": {"official": "singular", "forms": {"singular": "Liqueur wine"}},
+        "et": {"official": "singular", "forms": {"singular": "Liköörvein"}},
+        "fi": {"official": "singular", "forms": {"singular": "Väkevä viini"}},
+        "fr": {"official": "singular", "forms": {"singular": "Vin de liqueur"}},
+        "de": {"official": "singular", "forms": {"singular": "Likörwein"}},
+        "el": {"official": "singular", "forms": {"singular": "Οίνος λικέρ"}},
+        "hu": {"official": "singular", "forms": {"singular": "Likőrbor"}},
+        "ga": {"official": "singular", "forms": {"singular": "Fíon licéir"}},
+        "it": {"official": "singular", "forms": {"singular": "Vino liquoroso"}},
+        "lv": {"official": "singular", "forms": {"singular": "Desertvīns"}},
+        "lt": {"official": "singular", "forms": {"singular": "Likerinis vynas"}},
+        "mt": {"official": "singular", "forms": {"singular": "Inbid likur"}},
+        "pl": {"official": "singular", "forms": {"singular": "Wino likierowe"}},
+        "pt": {"official": "singular", "forms": {"singular": "Vinho licoroso"}},
+        "ro": {"official": "singular", "forms": {"singular": "Vin licoros"}},
+        "sk": {"official": "singular", "forms": {"singular": "Likérové víno"}},
+        "sl": {"official": "singular", "forms": {"singular": "Likersko vino"}},
+        "es": {"official": "singular", "forms": {"singular": "Vino de licor"}},
+        "sv": {"official": "singular", "forms": {"singular": "Likörvin"}}
+      }
+    },
+    "sparkling wine": {
+      "source": "reg-1308-2013-annex-vii-ii",
+      "languages": {
+        "bg": {"official": "singular", "forms": {"singular": "Пенливо вино"}},
+        "hr": {"official": "singular", "forms": {"singular": "Pjenušavo vino"}},
+        "cs": {"official": "singular", "forms": {"singular": "Šumivé víno"}},
+        "da": {"official": "singular", "forms": {"singular": "Mousserende vin"}},
+        "nl": {"official": "singular", "forms": {"singular": "Mousserende wijn"}},
+        "en": {"official": "singular", "forms": {"singular": "Sparkling wine"}},
+        "et": {"official": "singular", "forms": {"singular": "Vahuvein"}},
+        "fi": {"official": "singular", "forms": {"singular": "Kuohuviini"}},
+        "fr": {"official": "singular", "forms": {"singular": "Vin mousseux"}},
+        "de": {"official": "singular", "forms": {"singular": "Schaumwein"}},
+        "el": {"official": "singular", "forms": {"singular": "Αφρώδης οίνος"}},
+        "hu": {"official": "singular", "forms": {"singular": "Pezsgő"}},
+        "ga": {"official": "singular", "forms": {"singular": "Fíon súilíneach"}},
+        "it": {"official": "singular", "forms": {"singular": "Vino spumante"}},
+        "lv": {"official": "singular", "forms": {"singular": "Dzirkstošais vīns"}},
+        "lt": {"official": "singular", "forms": {"singular": "Putojantis vynas"}},
+        "mt": {"official": "singular", "forms": {"singular": "Inbid spumanti"}},
+        "pl": {"official": "singular", "forms": {"singular": "Wino musujące"}},
+        "pt": {"official": "singular", "forms": {"singular": "Vinho espumante natural"}},
+        "ro": {"official": "singular", "forms": {"singular": "Vin spumant"}},
+        "sk": {"official": "singular", "forms": {"singular": "Šumivé víno"}},
+        "sl": {"official": "singular", "forms": {"singular": "Peneče vino"}},
+        "es": {"official": "singular", "forms": {"singular": "Vino espumoso"}},
+        "sv": {"official": "singular", "forms": {"singular": "Mousserande vin"}}
       }
     }
   }

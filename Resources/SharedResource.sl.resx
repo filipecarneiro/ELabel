@@ -158,10 +158,6 @@
 		<value>Ekspedicijski liker</value>
 		<comment>RawMaterial</comment>
 	</data>
-	<data name="Fortified wine" xml:space="preserve">
-		<value>Okrepljeno vino</value>
-		<comment>WineType</comment>
-	</data>
 	<data name="Fumaric acid" xml:space="preserve">
 		<value>Fumarna kislina</value>
 		<comment>Stabiliser</comment>
@@ -285,10 +281,6 @@
 	<data name="Sold by" xml:space="preserve">
 		<value>Prodaja</value>
 		<comment>Indication of the vendor (if not the producer).&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
-	</data>
-	<data name="Sparkling wine" xml:space="preserve">
-		<value>Peneče vino</value>
-		<comment>WineType</comment>
 	</data>
 	<data name="Sucrose" xml:space="preserve">
 		<value>Saharoza</value>

@@ -158,10 +158,6 @@
 		<value>Ekspedicijos likeris</value>
 		<comment>RawMaterial</comment>
 	</data>
-	<data name="Fortified wine" xml:space="preserve">
-		<value>Stiprintas vynas</value>
-		<comment>WineType</comment>
-	</data>
 	<data name="Fumaric acid" xml:space="preserve">
 		<value>Fumaro rūgštis</value>
 		<comment>Stabiliser</comment>
@@ -285,10 +281,6 @@
 	<data name="Sold by" xml:space="preserve">
 		<value>Pardavė</value>
 		<comment>Indication of the vendor (if not the producer).&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
-	</data>
-	<data name="Sparkling wine" xml:space="preserve">
-		<value>Putojantis vynas</value>
-		<comment>WineType</comment>
 	</data>
 	<data name="Sucrose" xml:space="preserve">
 		<value>Sacharozė</value>

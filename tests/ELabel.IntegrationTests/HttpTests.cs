@@ -190,6 +190,23 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("de", WineType.Fortified, "Likörwein")]
+        [InlineData("pt", WineType.Sparkling, "Vinho espumante natural")]
+        [InlineData("pt", WineType.White, "Vinho branco")]
+        [InlineData("en", WineType.Sparkling, "Sparkling wine")]
+        public async Task The_label_names_a_wine_category_as_annex_vii_does(string language, WineType type, string name)
+        {
+            string sku = $"HTTP-CATEGORY-{(int)type}-24";
+            await AddProductAsync(sku, new WineInformation { Type = type });
+            HttpRequestMessage request = new(HttpMethod.Get, $"/l/{sku}");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Matches($@"<div class=""p-2"">\s*{Regex.Escape(name)}\s*</div>", page);
+        }
+
+        [Theory]
         [InlineData(LoginPath)]
         [InlineData("/l/HTTP-HEADERS-24")]
         [InlineData("/page-that-does-not-exist")]

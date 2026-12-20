@@ -1,0 +1,35 @@
+{
+  "source": "Regulation (EU) No 1308/2013, Annex VII Part II, categories (3) and (4), consolidated version CELEX 02013R1308-20260818",
+  "read": "2026-12-20 on eur-lex.europa.eu: the heading of each category, without the correction marker of the Maltese text; 'defined' holds the term the definition quotes where the heading is not a nominative singular (plural in Bulgarian, with the definite article in Romanian)",
+  "categories": ["liqueur wine", "sparkling wine"],
+  "headings": {
+    "bg": ["Ликьорни вина", "Пенливи вина"],
+    "es": ["Vino de licor", "Vino espumoso"],
+    "cs": ["Likérové víno", "Šumivé víno"],
+    "da": ["Hedvin", "Mousserende vin"],
+    "de": ["Likörwein", "Schaumwein"],
+    "et": ["Liköörvein", "Vahuvein"],
+    "el": ["Οίνος λικέρ", "Αφρώδης οίνος"],
+    "en": ["Liqueur wine", "Sparkling wine"],
+    "fr": ["Vin de liqueur", "Vin mousseux"],
+    "ga": ["Fíon licéir", "Fíon súilíneach"],
+    "hr": ["Likersko vino", "Pjenušavo vino"],
+    "it": ["Vino liquoroso", "Vino spumante"],
+    "lv": ["Desertvīns", "Dzirkstošais vīns"],
+    "lt": ["Likerinis vynas", "Putojantis vynas"],
+    "hu": ["Likőrbor", "Pezsgő"],
+    "mt": ["Inbid likur", "Inbid spumanti"],
+    "nl": ["Likeurwijn", "Mousserende wijn"],
+    "pl": ["Wino likierowe", "Wino musujące"],
+    "pt": ["Vinho licoroso", "Vinho espumante natural"],
+    "ro": ["Vinul licoros", "Vinul spumant"],
+    "sk": ["Likérové víno", "Šumivé víno"],
+    "sl": ["Likersko vino", "Peneče vino"],
+    "fi": ["Väkevä viini", "Kuohuviini"],
+    "sv": ["Likörvin", "Mousserande vin"]
+  },
+  "defined": {
+    "bg": ["Ликьорно вино", "Пенливо вино"],
+    "ro": ["Vin licoros", "Vin spumant"]
+  }
+}

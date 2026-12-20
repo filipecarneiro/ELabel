@@ -40,7 +40,10 @@
         @if (Model.WineInformation is not null && Model.WineInformation.Type is not null)
         {
             <div class="p-2">
-                @Localizer[EnumHelper.GetDisplayDescription(Model.WineInformation.Type)!]
+                @* A category of Annex VII Part II of 1308/2013 takes its legal name; a colour stays a translation. *@
+                @(WineCategoryTerms.GlossaryTerm(Model.WineInformation.Type.Value) is string category
+                    ? Glossary.GetOfficial(category, CultureInfo.CurrentCulture.TwoLetterISOLanguageName)
+                    : Localizer[EnumHelper.GetDisplayDescription(Model.WineInformation.Type)!].Value)
             </div>
         }
 
