@@ -208,14 +208,6 @@
 		<value>Prodaja</value>
 		<comment>Indication of the vendor (if not the producer).&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
 	</data>
-	<data name="Sucrose" xml:space="preserve">
-		<value>Saharoza</value>
-		<comment>EnrichmentSubstance</comment>
-	</data>
-	<data name="Sugar" xml:space="preserve">
-		<value>Sladkor</value>
-		<comment>EnrichmentSubstance</comment>
-	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Ta oznaka ni na voljo. Oprostite za to.</value>
 		<comment>404 page content</comment>

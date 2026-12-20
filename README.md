@@ -156,7 +156,7 @@ Wherever EU law defines a term, its translation must be the wording of the offic
 
 The law gives one form of each term, and not always the same number in every language: the Italian text of Regulation 1169/2011 uses the plural where the English uses the singular. The label shows the official form; the other forms are translations that await review by native speakers, and the test output lists them per language.
 
-An ingredient whose name the law defines, such as an allergen of Annex I Part A of Delegated Regulation 2019/33, an oenological substance of Table 2 of Delegated Regulation 2019/934, or a raw material of Article 48a of Delegated Regulation 2019/33, shows the glossary's official name, ahead of the translations stored with the ingredient; every other ingredient keeps its stored translations.
+An ingredient whose name the law defines, such as an allergen of Annex I Part A of Delegated Regulation 2019/33, an oenological substance of Table 2 of Delegated Regulation 2019/934, a raw material of Article 48a of Delegated Regulation 2019/33, or sucrose, shows the glossary's official name, ahead of the translations stored with the ingredient; every other ingredient keeps its stored translations.
 
 The tests check, in every language, each group of terms against the official text kept in [tests/ELabel.Tests/Data](tests/ELabel.Tests/Data), so a translation that drifts from the law fails the build:
 
@@ -168,13 +168,14 @@ The tests check, in every language, each group of terms against the official tex
 | Allergens | Annex I Part A of Delegated Regulation 2019/33 | [official-allergen-terms.json](tests/ELabel.Tests/Data/official-allergen-terms.json) |
 | Raw materials | Article 48a of Delegated Regulation 2019/33 | [official-raw-materials.json](tests/ELabel.Tests/Data/official-raw-materials.json) |
 | Oenological substances | Annex I Part A Table 2 of Delegated Regulation 2019/934 | [official-oenological-substances.json](tests/ELabel.Tests/Data/official-oenological-substances.json) |
+| Sucrose, also shown for an ingredient named sugar | Annex II Section A of Delegated Regulation 2019/934 | [official-sucrose.json](tests/ELabel.Tests/Data/official-sucrose.json) |
 | Sparkling and liqueur wine | Annex VII Part II of Regulation 1308/2013 | [official-wine-categories.json](tests/ELabel.Tests/Data/official-wine-categories.json) |
 
 Each data file names the consolidated version it was read from (its CELEX number) and how it was read. To read a new group from EUR-Lex:
 
 1. Open the consolidated version in each language at `https://eur-lex.europa.eu/legal-content/<LANGUAGE>/TXT/HTML/?uri=CELEX:<number>` in a browser. EUR-Lex answers scripted downloads with a placeholder page, so read the page the browser shows.
 2. Take the text from the page itself (`document.body.innerText`, or the cells of the table), anchored on something every version shares, such as a row number or a reference to another act, never on words of one language.
-3. Take each language's term from its own version. Versions differ in more than words: quotation marks, numbering (`1.`, `(1)`, `1,1`), number and case, and now and then a typo or a term borrowed from another language. Keep what the law prints, and say in the data file what you corrected.
+3. Take each language's term from its own version. Versions differ in more than words: quotation marks, numbering (`1.`, `(1)`, `1,1`), number and case (a word named inside a sentence may come declined: the label then uses its nominative and notes the law's form), and now and then a typo or a term borrowed from another language. Keep what the law prints, and say in the data file what you corrected.
 4. Compare the versions with each other (a diff, or a hash of lists that should match) before trusting one of them, and record the ones that differ.
 5. When a language has no version of the act (Delegated Regulation 2019/33 has no Irish one), the glossary uses the English term and marks it with a note.
 

@@ -9,7 +9,8 @@
     "reg-2019-33-annex-iii-b": "Delegated Regulation (EU) 2019/33, Annex III Part B (Article 52(1)), consolidated version CELEX 02019R0033-20250118",
     "reg-2019-33-annex-i-a": "Delegated Regulation (EU) 2019/33, Annex I Part A (Article 41(1)), consolidated version CELEX 02019R0033-20250118",
     "reg-1308-2013-annex-vii-ii": "Regulation (EU) No 1308/2013, Annex VII Part II, categories (3) and (4), consolidated version CELEX 02013R1308-20260818",
-    "reg-2019-33-art-48a": "Delegated Regulation (EU) 2019/33, Article 48a(1), (2) and (7), consolidated version CELEX 02019R0033-20250118"
+    "reg-2019-33-art-48a": "Delegated Regulation (EU) 2019/33, Article 48a(1), (2) and (7), consolidated version CELEX 02019R0033-20250118",
+    "reg-2019-934-annex-ii-a": "Delegated Regulation (EU) 2019/934, Annex II, Section A, point 2, first indent, consolidated version CELEX 02019R0934-20241229"
   },
   "terms": {
     "Acidity regulator": {
@@ -1924,6 +1925,64 @@
         "sl": {"official": "invariable", "forms": {"invariable": "ekspedicijski liker"}},
         "es": {"official": "invariable", "forms": {"invariable": "licor de expedición"}},
         "sv": {"official": "invariable", "forms": {"invariable": "expeditionslikör"}}
+      }
+    },
+    "sucrose": {
+      "source": "reg-2019-934-annex-ii-a",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "захароза"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "saharoza"}, "note": "2019/934 names sucrose only inside a sentence, as 'saharozu'; the nominative is used"},
+        "cs": {"official": "invariable", "forms": {"invariable": "sacharosa"}, "note": "2019/934 names sucrose only inside a sentence, as 'sacharosu'; the nominative is used"},
+        "da": {"official": "invariable", "forms": {"invariable": "saccharose"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "sacharose"}},
+        "en": {"official": "invariable", "forms": {"invariable": "sucrose"}},
+        "et": {"official": "invariable", "forms": {"invariable": "sahharoos"}, "note": "2019/934 names sucrose only inside a sentence, as 'sahharoosi'; the nominative is used"},
+        "fi": {"official": "invariable", "forms": {"invariable": "sakkaroosi"}, "note": "2019/934 names sucrose only inside a sentence, as 'sakkaroosia'; the nominative is used"},
+        "fr": {"official": "invariable", "forms": {"invariable": "saccharose"}},
+        "de": {"official": "invariable", "forms": {"invariable": "Saccharose"}},
+        "el": {"official": "invariable", "forms": {"invariable": "σακχαρόζη"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "szacharóz"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "sucrose"}, "note": "The Irish version of 2019/934 gives this annex in English; the English term is used"},
+        "it": {"official": "invariable", "forms": {"invariable": "saccarosio"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "saharoze"}, "note": "2019/934 names sucrose only inside a sentence, as 'saharozi'; the nominative is used"},
+        "lt": {"official": "invariable", "forms": {"invariable": "sacharozė"}, "note": "2019/934 names sucrose only inside a sentence, as 'sacharozės'; the nominative is used"},
+        "mt": {"official": "invariable", "forms": {"invariable": "sukrożju"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "sacharoza"}, "note": "2019/934 names sucrose only inside a sentence, as 'sacharozę'; the nominative is used"},
+        "pt": {"official": "invariable", "forms": {"invariable": "sacarose"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "zaharoză"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "sacharóza"}, "note": "2019/934 names sucrose only inside a sentence, as 'sacharózu'; the nominative is used"},
+        "sl": {"official": "invariable", "forms": {"invariable": "saharoza"}, "note": "2019/934 names sucrose only inside a sentence, as 'saharozo'; the nominative is used"},
+        "es": {"official": "invariable", "forms": {"invariable": "sacarosa"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "sackaros"}}
+      }
+    },
+    "sugar": {
+      "source": "reg-2019-934-annex-ii-a",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "захароза"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "saharoza"}, "note": "2019/934 names sucrose only inside a sentence, as 'saharozu'; the nominative is used"},
+        "cs": {"official": "invariable", "forms": {"invariable": "sacharosa"}, "note": "2019/934 names sucrose only inside a sentence, as 'sacharosu'; the nominative is used"},
+        "da": {"official": "invariable", "forms": {"invariable": "saccharose"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "sacharose"}},
+        "en": {"official": "invariable", "forms": {"invariable": "sucrose"}},
+        "et": {"official": "invariable", "forms": {"invariable": "sahharoos"}, "note": "2019/934 names sucrose only inside a sentence, as 'sahharoosi'; the nominative is used"},
+        "fi": {"official": "invariable", "forms": {"invariable": "sakkaroosi"}, "note": "2019/934 names sucrose only inside a sentence, as 'sakkaroosia'; the nominative is used"},
+        "fr": {"official": "invariable", "forms": {"invariable": "saccharose"}},
+        "de": {"official": "invariable", "forms": {"invariable": "Saccharose"}},
+        "el": {"official": "invariable", "forms": {"invariable": "σακχαρόζη"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "szacharóz"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "sucrose"}, "note": "The Irish version of 2019/934 gives this annex in English; the English term is used"},
+        "it": {"official": "invariable", "forms": {"invariable": "saccarosio"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "saharoze"}, "note": "2019/934 names sucrose only inside a sentence, as 'saharozi'; the nominative is used"},
+        "lt": {"official": "invariable", "forms": {"invariable": "sacharozė"}, "note": "2019/934 names sucrose only inside a sentence, as 'sacharozės'; the nominative is used"},
+        "mt": {"official": "invariable", "forms": {"invariable": "sukrożju"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "sacharoza"}, "note": "2019/934 names sucrose only inside a sentence, as 'sacharozę'; the nominative is used"},
+        "pt": {"official": "invariable", "forms": {"invariable": "sacarose"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "zaharoză"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "sacharóza"}, "note": "2019/934 names sucrose only inside a sentence, as 'sacharózu'; the nominative is used"},
+        "sl": {"official": "invariable", "forms": {"invariable": "saharoza"}, "note": "2019/934 names sucrose only inside a sentence, as 'saharozo'; the nominative is used"},
+        "es": {"official": "invariable", "forms": {"invariable": "sacarosa"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "sackaros"}}
       }
     }
   }

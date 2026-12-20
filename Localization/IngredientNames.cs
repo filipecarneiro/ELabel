@@ -10,6 +10,7 @@ namespace ELabel.Localization
         {
             "reg-2019-33-annex-i-a",
             "reg-2019-33-art-48a",
+            "reg-2019-934-annex-ii-a",
             "reg-2019-934-annex-i-a-table-2",
         };
 

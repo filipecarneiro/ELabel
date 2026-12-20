@@ -205,6 +205,22 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("pt", "sacarose")]
+        [InlineData("pl", "sacharoza")]
+        [InlineData("en", "sucrose")]
+        public async Task An_ingredient_named_sugar_shows_the_name_of_sucrose(string language, string sucrose)
+        {
+            Product product = await AddProductAsync("HTTP-SUCROSE-24");
+            await AddIngredientAsync(product, "Sugar", IngredientCategory.Other);
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-SUCROSE-24");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<span class='ingredient'>{sucrose}</span>", page);
+        }
+
+        [Theory]
         [InlineData("de", WineType.Sparkling, "mild")]
         [InlineData("de", WineType.White, "süß")]
         [InlineData("pt", WineType.Sparkling, "doce")]

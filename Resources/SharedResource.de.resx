@@ -208,14 +208,6 @@
 		<value>Verkauft von</value>
 		<comment>Indication of the vendor (if not the producer).&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
 	</data>
-	<data name="Sucrose" xml:space="preserve">
-		<value>Saccharose</value>
-		<comment>EnrichmentSubstance</comment>
-	</data>
-	<data name="Sugar" xml:space="preserve">
-		<value>Zucker</value>
-		<comment>EnrichmentSubstance</comment>
-	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Dieses Label ist nicht verfügbar. Das tut mir leid.</value>
 		<comment>404 page content</comment>
