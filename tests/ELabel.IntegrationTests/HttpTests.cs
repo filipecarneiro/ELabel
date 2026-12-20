@@ -114,6 +114,16 @@ namespace ELabel.IntegrationTests
             Assert.Contains(product.Name, await response.Content.ReadAsStringAsync(Token));
         }
 
+        [Fact]
+        public async Task A_label_shares_its_own_address()
+        {
+            await AddProductAsync("HTTP-SHARE-24");
+
+            string page = await NewClient().GetStringAsync("/l/HTTP-SHARE-24", Token);
+
+            Assert.Contains("<meta property=\"og:url\" content=\"http://localhost/l/HTTP-SHARE-24\">", page);
+        }
+
         [Theory]
         [InlineData(LoginPath)]
         [InlineData("/l/HTTP-HEADERS-24")]

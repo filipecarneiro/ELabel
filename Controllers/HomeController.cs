@@ -12,11 +12,13 @@ namespace ELabel.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private readonly IConfiguration _configuration;
+        private readonly IBaseUrlProvider _baseUrlProvider;
 
-        public HomeController(ILogger<HomeController> logger, IConfiguration configuration)
+        public HomeController(ILogger<HomeController> logger, IConfiguration configuration, IBaseUrlProvider baseUrlProvider)
         {
             _logger = logger;
             _configuration = configuration;
+            _baseUrlProvider = baseUrlProvider;
         }
 
         public IActionResult Index()
@@ -57,7 +59,7 @@ namespace ELabel.Controllers
             {
                 StatusCodeReExecuteFeature? statusCodeReExecuteFeature = (StatusCodeReExecuteFeature?)HttpContext.Features.Get<IStatusCodeReExecuteFeature>();
 
-                string baseUrl = UrlHelper.GetBaseUrl(Request);
+                string baseUrl = _baseUrlProvider.GetBaseUrl();
                 string url = baseUrl + statusCodeReExecuteFeature?.OriginalPath;
                 ViewBag.Url = url;
                 return View("404");

@@ -21,12 +21,14 @@ namespace ELabel.Areas.Admin.Controllers
         private readonly ApplicationDbContext _context;
         private readonly Producer _producer;
         private readonly ILogger<ProductController> _logger;
+        private readonly IBaseUrlProvider _baseUrlProvider;
 
-        public ProductController(ApplicationDbContext context, IOptions<Producer> producerConfiguration, ILogger<ProductController> logger)
+        public ProductController(ApplicationDbContext context, IOptions<Producer> producerConfiguration, ILogger<ProductController> logger, IBaseUrlProvider baseUrlProvider)
         {
             _context = context;
             _producer = producerConfiguration.Value;
             _logger = logger;
+            _baseUrlProvider = baseUrlProvider;
         }
 
         // GET: Product
@@ -156,7 +158,7 @@ namespace ELabel.Areas.Admin.Controllers
 
             WineProductDetailsDto wineProductDetailsDto = product.ToDetailsDto();
 
-            string baseUrl = UrlHelper.GetBaseUrl(Request);
+            string baseUrl = _baseUrlProvider.GetBaseUrl();
             string labelUrl = product.GetAbsoluteLabelUrl(baseUrl, useRedirectUrl: true, useExternalShortUrl: true);
             string filename = "QR Code " + product.GetTitle();
 
@@ -552,8 +554,7 @@ namespace ELabel.Areas.Admin.Controllers
 
             List<ProductExcelDto> products = query.Select(product => product.ToExcelDto()).ToList();
 
-            // TODO: Use UrlResolver, with Dependency Injection, to add the current Url
-            string baseUrl = UrlHelper.GetBaseUrl(Request);
+            string baseUrl = _baseUrlProvider.GetBaseUrl();
             foreach (ProductExcelDto product in products)
             {
                 if (product.Code is not null)

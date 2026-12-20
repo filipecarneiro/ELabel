@@ -15,11 +15,13 @@ namespace ELabel.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly Producer _producer;
+        private readonly IBaseUrlProvider _baseUrlProvider;
 
-        public LabelController(ApplicationDbContext context, IOptions<Producer> producerConfiguration)
+        public LabelController(ApplicationDbContext context, IOptions<Producer> producerConfiguration, IBaseUrlProvider baseUrlProvider)
         {
             _context = context;
             _producer = producerConfiguration.Value;
+            _baseUrlProvider = baseUrlProvider;
         }
 
         // GET: l/code
@@ -75,7 +77,7 @@ namespace ELabel.Controllers
                 labelDto.FoodBusinessOperator.Name = _producer.Name;
             }
 
-            string baseUrl = UrlHelper.GetBaseUrl(Request);
+            string baseUrl = _baseUrlProvider.GetBaseUrl();
             labelDto.LabelUrl = product.GetAbsoluteLabelUrl(baseUrl, false, false);
             labelDto.ShareImageUrl = baseUrl + "/img/icon.png";
 

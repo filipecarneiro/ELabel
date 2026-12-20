@@ -1,5 +1,6 @@
 using ELabel.Areas.Admin.Controllers;
 using ELabel.Data;
+using ELabel.Extensions;
 using ELabel.Models;
 using ELabel.ViewModels;
 using Microsoft.AspNetCore.Http;
@@ -27,7 +28,7 @@ namespace ELabel.Tests
             IActionResult result;
             using (ApplicationDbContext context = _database.CreateContext())
             {
-                ProductController controller = new(context, Options.Create(new Producer()), logger);
+                ProductController controller = new(context, Options.Create(new Producer()), logger, new RequestBaseUrlProvider(new HttpContextAccessor()));
                 using MemoryStream stream = new(content);
                 IFormFile file = new FormFile(stream, 0, content.Length, "File", "fake-image.jpg");
 

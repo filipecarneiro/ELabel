@@ -1,4 +1,5 @@
 using ELabel.Data;
+using ELabel.Extensions;
 using ELabel.Middleware;
 using ELabel.Models;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -45,6 +46,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 builder.Services.AddLocalization();
 builder.Services.AddControllersWithViews(IdentitySetup.RequireSignedInUser).AddViewLocalization();
 builder.Services.AddSingleton<IStringLocalizerFactory, ResourceManagerStringLocalizerFactory>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IBaseUrlProvider, RequestBaseUrlProvider>();
 
 builder.Services.AddRazorPages(IdentitySetup.RequireSignedInUser);
 
