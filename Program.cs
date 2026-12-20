@@ -31,6 +31,7 @@ builder.Configuration.AddEnvironmentVariables(prefix: "ELABEL_");
 
 builder.Services.AddELabelIdentity();
 builder.Services.AddLoginRateLimiter();
+builder.Services.AddPrivateByDefault();
 
 // Only the scaffolded Login and Logout pages exist: the default Identity UI would expose Register to anyone.
 builder.Services.ConfigureApplicationCookie(options =>

@@ -19,6 +19,7 @@ using Microsoft.Extensions.Logging;
 
 namespace ELabel.Areas.Identity.Pages.Account
 {
+    [AllowAnonymous]
     [EnableRateLimiting(IdentitySetup.LoginRateLimitPolicy)]
     public class LoginModel : PageModel
     {

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
@@ -30,6 +31,17 @@ namespace ELabel.Data
                 })
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();
+        }
+
+        /// <summary>
+        /// Every endpoint needs a signed-in user unless it says [AllowAnonymous], so a new one is private when its author forgets.
+        /// </summary>
+        public static IServiceCollection AddPrivateByDefault(this IServiceCollection services)
+        {
+            services.AddAuthorizationBuilder()
+                    .SetFallbackPolicy(new AuthorizationPolicyBuilder().RequireAuthenticatedUser().Build());
+
+            return services;
         }
 
         public static IServiceCollection AddLoginRateLimiter(this IServiceCollection services)
