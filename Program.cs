@@ -130,14 +130,12 @@ else
     }
 
     app.UseExceptionHandler("/Home/Error/500");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
 }
 
 app.UseStatusCodePagesWithReExecute("/Home/Error/{0}");
 
+// TLS ends at the reverse proxy, which owns the HTTPS redirect and Strict-Transport-Security.
 app.UseForwardedHeaders();
-app.UseHttpsRedirection();
 
 var cacheMaxAgeOneWeek = (60 * 60 * 24 * 7).ToString();
 app.UseStaticFiles(new StaticFileOptions
