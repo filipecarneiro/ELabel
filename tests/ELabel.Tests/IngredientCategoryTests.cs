@@ -1,6 +1,7 @@
 using ELabel.Areas.Admin.Controllers;
 using ELabel.Data;
 using ELabel.Extensions;
+using ELabel.Localization;
 using ELabel.Models;
 using ELabel.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -35,10 +36,25 @@ namespace ELabel.Tests
         [MemberData(nameof(Languages))]
         public void The_label_shows_the_official_name_in_each_language(string language)
         {
-            Dictionary<string, string> translations = ReadResx(language == "en" ? "SharedResource.resx" : $"SharedResource.{language}.resx");
+            Glossary glossary = Glossary.LoadEmbedded();
 
             foreach ((string category, string officialName) in Official[language])
-                Assert.True(translations.TryGetValue(category, out string? shown) && shown == officialName, $"{language} '{category}': shows '{shown}', the law says '{officialName}'");
+            {
+                string? shown = glossary.FindOfficial(category, language);
+                Assert.True(shown == officialName, $"{language} '{category}': shows '{shown}', the law says '{officialName}'");
+            }
+        }
+
+        [Fact]
+        public void A_retired_category_keeps_a_translation_in_every_language()
+        {
+            foreach (string language in Official.Keys)
+            {
+                Dictionary<string, string> translations = ReadResx(language == "en" ? "SharedResource.resx" : $"SharedResource.{language}.resx");
+
+                foreach (IngredientCategory retired in IngredientCategories.Retired)
+                    Assert.True(translations.ContainsKey(EnumHelper.GetDisplayName(retired)!), $"{language} lacks '{retired}'");
+            }
         }
 
         [Fact]

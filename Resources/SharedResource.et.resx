@@ -58,14 +58,6 @@
 	<resheader name="writer">
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
-	<data name="Acidity regulator" xml:space="preserve">
-		<value>Happesuse regulaator</value>
-		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
-	</data>
-	<data name="Activators for alcoholic and malolactic fermentation" xml:space="preserve">
-		<value>Alkohol- ja malolaktilise käärimise aktivaatorid</value>
-		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
-	</data>
 	<data name="Admin Dashboard" xml:space="preserve">
 		<value>Administreerimise armatuurlaud</value>
 		<comment>Home</comment>
@@ -73,10 +65,6 @@
 	<data name="Aleppo pine resin" xml:space="preserve">
 		<value>Aleppo männi vaik</value>
 		<comment>Other</comment>
-	</data>
-	<data name="Antioxidant" xml:space="preserve">
-		<value>Antioksüdant</value>
-		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Ascorbic acid" xml:space="preserve">
 		<value>Askorbiinhape</value>
@@ -146,10 +134,6 @@
 		<value>Sidrunhappe</value>
 		<comment>Stabiliser</comment>
 	</data>
-	<data name="Clarifying agents" xml:space="preserve">
-		<value>Selitusained</value>
-		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
-	</data>
 	<data name="Concentrated grape must" xml:space="preserve">
 		<value>Kontsentreeritud viinamarjavirre</value>
 		<comment>EnrichmentSubstance</comment>
@@ -157,10 +141,6 @@
 	<data name="Contains negligible amounts of" xml:space="preserve">
 		<value>Sisaldab tühistes kogustes</value>
 		<comment>REGULATION (EU) No 1169/2011 Article 34 Section 5:&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId242</comment>
-	</data>
-	<data name="Correction of defects" xml:space="preserve">
-		<value>Puuduste kõrvaldamine</value>
-		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Dimethyldicarbonate" xml:space="preserve">
 		<value>Dimetüüldikarbonaat</value>
@@ -199,10 +179,6 @@
 		<value>Rikastav aine</value>
 		<comment>IngredientCategory</comment>
 	</data>
-	<data name="Enzymes" xml:space="preserve">
-		<value>Ensüümid</value>
-		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
-	</data>
 	<data name="Expedition liqueur" xml:space="preserve">
 		<value>Ekspeditsiooni liköör</value>
 		<comment>RawMaterial</comment>
@@ -219,10 +195,6 @@
 		<value>Rasv</value>
 		<comment>Nutrition Information</comment>
 	</data>
-	<data name="Fermentation agents" xml:space="preserve">
-		<value>Kääritamisained</value>
-		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
-	</data>
 	<data name="Fortified wine" xml:space="preserve">
 		<value>Kangendatud vein</value>
 		<comment>WineType</comment>
@@ -230,18 +202,6 @@
 	<data name="Fumaric acid" xml:space="preserve">
 		<value>Fumaarhape</value>
 		<comment>Stabiliser</comment>
-	</data>
-	<data name="Gases and packaging gases" xml:space="preserve">
-		<value>Gaasid ja pakendamisgaasid</value>
-		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
-	</data>
-	<data name="Other practices" xml:space="preserve">
-		<value>Muu</value>
-		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
-	</data>
-	<data name="Adsorbents" xml:space="preserve">
-		<value>Adsorbendid</value>
-		<comment>IngredientCategory&#13; Official wording of Delegated Regulation (EU) 2019/934, Annex I Part A Table 2 (CELEX 02019R0934-20241229), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Grapes" xml:space="preserve">
 		<value>Viinamarjad</value>
@@ -355,10 +315,6 @@
 		<value>Kaaliumsorbaat</value>
 		<comment>Preservative</comment>
 	</data>
-	<data name="Preservative" xml:space="preserve">
-		<value>Säilitusaine</value>
-		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
-	</data>
 	<data name="Produced and Bottled by" xml:space="preserve">
 		<value>Toodetud ja villitud</value>
 		<comment>Indication of the producer and bottler (if they concern the same natural or legal person).&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
@@ -399,10 +355,6 @@
 		<value>Kujunduse valimine</value>
 		<comment>Header message</comment>
 	</data>
-	<data name="Sequestrant" xml:space="preserve">
-		<value>Sekvestrant</value>
-		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
-	</data>
 	<data name="Sold by" xml:space="preserve">
 		<value>Müüs</value>
 		<comment>Indication of the vendor (if not the producer).&#13; Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46</comment>
@@ -410,10 +362,6 @@
 	<data name="Sparkling wine" xml:space="preserve">
 		<value>Vahuvein</value>
 		<comment>WineType</comment>
-	</data>
-	<data name="Stabiliser" xml:space="preserve">
-		<value>Stabilisaator</value>
-		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Sucrose" xml:space="preserve">
 		<value>Sahharoos</value>
@@ -431,10 +379,6 @@
 	<data name="Sweet" xml:space="preserve">
 		<value>Armas</value>
 		<comment>Check glossary with tag "Wine sugar content"</comment>
-	</data>
-	<data name="Sweetener" xml:space="preserve">
-		<value>Magusaine</value>
-		<comment>IngredientCategory&#13; Official wording of Regulation (EU) No 1169/2011, Annex VII Part C (CELEX 02011R1169-20250401), checked by IngredientCategoryTests.</comment>
 	</data>
 	<data name="Tartaric acid" xml:space="preserve">
 		<value>Viinhape</value>

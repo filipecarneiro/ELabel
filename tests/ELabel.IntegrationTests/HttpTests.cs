@@ -125,6 +125,22 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("it", "Stabilizzanti")]
+        [InlineData("pt", "Estabilizador")]
+        [InlineData("en", "Stabiliser")]
+        public async Task A_label_names_the_category_as_the_law_does_in_the_visitors_language(string language, string officialName)
+        {
+            Product product = await AddProductAsync("HTTP-GLOSSARY-24");
+            await AddIngredientAsync(product, "Gum arabic", IngredientCategory.Stabiliser);
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-GLOSSARY-24");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token);
+
+            Assert.Contains($"<span class='category'>{officialName}</span>", page);
+        }
+
+        [Theory]
         [InlineData(LoginPath)]
         [InlineData("/l/HTTP-HEADERS-24")]
         [InlineData("/page-that-does-not-exist")]
@@ -175,6 +191,19 @@ namespace ELabel.IntegrationTests
             string page = await client.GetStringAsync(LoginPath, Token);
 
             return AntiforgeryToken().Match(page).Groups[1].Value;
+        }
+
+        private async Task AddIngredientAsync(Product product, string name, IngredientCategory category)
+        {
+            using IServiceScope scope = _factory.Services.CreateScope();
+            ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            if (context.ProductIngredient.Any(pi => pi.ProductId == product.Id))
+                return;
+
+            Ingredient ingredient = new() { Id = Guid.NewGuid(), Name = name, Category = category, Allergen = false, Custom = true, LocalizableStrings = new() };
+            context.Ingredient.Add(ingredient);
+            context.ProductIngredient.Add(new ProductIngredient { Id = Guid.NewGuid(), ProductId = product.Id, IngredientId = ingredient.Id });
+            await context.SaveChangesAsync(Token);
         }
 
         private async Task<Product> AddProductAsync(string sku)

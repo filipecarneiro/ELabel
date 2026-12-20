@@ -2,6 +2,7 @@
 @using Microsoft.Extensions.Options
 @inject IHtmlLocalizer<SharedResource> Localizer
 @inject IOptions<Producer> Producer
+@inject ELabel.Localization.IGlossary Glossary
 
 @{
     IngredientListForCategoryFormat ingredientListForCategoryFormat = Producer.Value.IngredientListFormat;
@@ -49,9 +50,10 @@
 
         if(category!= null && category != IngredientCategory.RawMaterial && category != IngredientCategory.Other)
         {
-            // The display name keys the official category name of the visitor's language in SharedResource.<language>.resx.
+            // The display name keys the glossary, which holds the official wording; a retired category is only in SharedResource.resx.
             string categoryName = EnumHelper.GetDisplayName(category) ?? "";
-            string localizedCategoryName = Localizer[categoryName].Value;
+            string localizedCategoryName = Glossary.FindOfficial(categoryName, System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName)
+                                           ?? Localizer[categoryName].Value;
 
             // Start category item
             @Html.Raw($"<span class='category'>{localizedCategoryName}</span>");

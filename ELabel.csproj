@@ -26,6 +26,12 @@
     <InternalsVisibleTo Include="ELabel.Tests" />
   </ItemGroup>
 
+  <!-- Embedded so the app, the tests and the image read the same glossary without a file path. -->
+  <ItemGroup>
+    <Content Remove="Resources/Glossary/glossary.json" />
+    <EmbeddedResource Include="Resources/Glossary/glossary.json" LogicalName="ELabel.Glossary.json" />
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="ExcelMapper" Version="6.0.712" />
     <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="10.0.16" />

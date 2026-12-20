@@ -144,16 +144,21 @@ Contributions are welcome! Please read our [contributing guidelines](https://git
 
 ### Translation
 
-The label is shown in the 24 official languages of the European Union. Translations live in the code, one resource file per language: [Resources/SharedResource.resx](Resources/SharedResource.resx) for English and `Resources/SharedResource.<language>.resx` for the others.
+The label is shown in the 24 official languages of the European Union. Its translations live in the code, in two places:
+
+- **Base terms**, such as the ingredient categories, are in the glossary [Resources/Glossary/glossary.json](Resources/Glossary/glossary.json). Each term lists, per language, its grammatical forms (singular and plural, and in time case and gender) and names the `official` one, copied from the source act.
+- **Whole sentences**, such as headings and warnings, are in [Resources/SharedResource.resx](Resources/SharedResource.resx) for English and `Resources/SharedResource.<language>.resx` for the others. A sentence is translated whole; it never composes a glossary term.
 
 Wherever EU law defines a term, its translation must be the wording of the official text in that language, taken from [EUR-Lex](https://eur-lex.europa.eu/), where every language version is equally authentic. This applies, for example, to:
 
 - the ingredient categories, from Annex VII Part C of [Regulation (EU) No 1169/2011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02011R1169-20250401) and, for wine, Annex I Part A Table 2 of [Delegated Regulation (EU) 2019/934](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0934-20241229);
 - the wine particulars of [Delegated Regulation (EU) 2019/33](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20250118), such as "Bottled in a protective atmosphere".
 
+The law gives one form of each term, and not always the same number in every language: the Italian text of Regulation 1169/2011 uses the plural where the English uses the singular. The label shows the official form; the other forms are translations that await review by native speakers, and the test output lists them per language.
+
 Today the tests check every ingredient category, in every language, against the official names kept in [official-ingredient-categories.json](tests/ELabel.Tests/Data/official-ingredient-categories.json), so a translation that drifts from the law fails the build.
 
-To correct or add a translation, open a pull request that edits the resource file and cites the EUR-Lex text (CELEX number and article or annex) it comes from. Proofreading by native speakers is a big help for the terms the law does not define.
+To correct or add a translation, open a pull request that edits the glossary or the resource file and cites the EUR-Lex text (CELEX number and article or annex) it comes from. Proofreading by native speakers is a big help, above all for the forms the law does not give and for the sentences it does not define.
 
 ## ⚖️ License
 

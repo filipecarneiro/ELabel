@@ -1,5 +1,6 @@
 using ELabel.Data;
 using ELabel.Extensions;
+using ELabel.Localization;
 using ELabel.Middleware;
 using ELabel.Models;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -44,6 +45,8 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 // Adding the view/localization services
 builder.Services.AddLocalization();
+// Loaded at startup so a malformed glossary stops the app before it serves a label.
+builder.Services.AddSingleton<IGlossary>(Glossary.LoadEmbedded());
 builder.Services.AddControllersWithViews(IdentitySetup.RequireSignedInUser).AddViewLocalization();
 builder.Services.AddSingleton<IStringLocalizerFactory, ResourceManagerStringLocalizerFactory>();
 builder.Services.AddHttpContextAccessor();
