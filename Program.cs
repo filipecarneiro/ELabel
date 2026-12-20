@@ -156,6 +156,7 @@ app.UseRouting();
 
 var locOptions = app.Services.GetService<IOptions<RequestLocalizationOptions>>();
 app.UseRequestLocalization(locOptions?.Value!);
+app.UseInvariantCultureForAdmin();
 
 app.UseAuthorization();
 
