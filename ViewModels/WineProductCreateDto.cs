@@ -13,7 +13,7 @@ namespace ELabel.ViewModels
         public required string Name { get; set; }
 
         [Display(Name = "Net volume", Description = "Enter the volume of the liquid in liters.")]
-        [Range(float.Epsilon, float.MaxValue)]
+        [Range(typeof(float), Product.MinVolume, Product.MaxVolume, ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true, ErrorMessage = Product.VolumeRangeMessage)]
         public float? Volume { get; set; }
 
         /*

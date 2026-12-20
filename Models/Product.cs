@@ -7,6 +7,12 @@ namespace ELabel.Models
     //[Index(nameof(Sku), IsUnique = true)] // TODO: Protect UI for this constraint on Create, Edit and Import
     public class Product : AuditableEntity
     {
+        // From a 1 cl miniature to a 60 l keg; a value in millilitres typed by mistake falls outside.
+        // Strings so the range compares as float: 0.01f is below the double 0.01.
+        public const string MinVolume = "0.01";
+        public const string MaxVolume = "60";
+        public const string VolumeRangeMessage = "The net volume must be between 0.01 and 60 liters.";
+
         [MaxLength(100)]
         public required string Name { get; set; }
 
