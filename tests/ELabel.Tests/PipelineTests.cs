@@ -10,6 +10,12 @@ namespace ELabel.Tests
             Assert.DoesNotContain(call, File.ReadAllText(Path.Combine(RepositoryRoot(), "Program.cs")));
         }
 
+        [Fact]
+        public void The_app_does_not_name_its_web_server()
+        {
+            Assert.Contains("AddServerHeader = false", File.ReadAllText(Path.Combine(RepositoryRoot(), "Program.cs")));
+        }
+
         internal static string RepositoryRoot()
         {
             DirectoryInfo? directory = new(AppContext.BaseDirectory);
