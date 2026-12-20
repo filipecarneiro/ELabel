@@ -83,7 +83,7 @@
         @if (Model.PackagingGases != null && Model.PackagingGases != PackagingGases.None)
         {
             <div class="ps-2">
-                <p>@Localizer[EnumHelper.GetDisplayName(Model.PackagingGases)!]<span>.</span></p>
+                <p class="first-letter-upper">@Glossary.GetOfficial(PackagingGasTerms.GlossaryTerm(Model.PackagingGases.Value)!, CultureInfo.CurrentCulture.TwoLetterISOLanguageName)<span>.</span></p>
             </div>
         }
     </div>

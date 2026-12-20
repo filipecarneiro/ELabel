@@ -11,7 +11,8 @@
     "reg-1308-2013-annex-vii-ii": "Regulation (EU) No 1308/2013, Annex VII Part II, categories (3) and (4), consolidated version CELEX 02013R1308-20260818",
     "reg-2019-33-art-48a": "Delegated Regulation (EU) 2019/33, Article 48a(1), (2) and (7), consolidated version CELEX 02019R0033-20250118",
     "reg-2019-934-annex-ii-a": "Delegated Regulation (EU) 2019/934, Annex II, Section A, point 2, first indent, consolidated version CELEX 02019R0934-20241229",
-    "reg-2019-33-art-46": "Delegated Regulation (EU) 2019/33, Article 46(2) to (4), consolidated version CELEX 02019R0033-20250118; the placeholder for the name and a trailing colon are left out"
+    "reg-2019-33-art-46": "Delegated Regulation (EU) 2019/33, Article 46(2) to (4), consolidated version CELEX 02019R0033-20250118; the placeholder for the name and a trailing colon are left out",
+    "reg-2019-33-art-48a-6": "Delegated Regulation (EU) 2019/33, Article 48a(6), consolidated version CELEX 02019R0033-20250118"
   },
   "terms": {
     "Acidity regulator": {
@@ -2129,6 +2130,64 @@
         "sl": {"official": "invariable", "forms": {"invariable": "uvaža"}},
         "es": {"official": "invariable", "forms": {"invariable": "importado por"}},
         "sv": {"official": "invariable", "forms": {"invariable": "importerat av"}}
+      }
+    },
+    "bottled in a protective atmosphere": {
+      "source": "reg-2019-33-art-48a-6",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "Бутилирано в защитна атмосфера"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "punjeno u kontroliranoj atmosferi"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "plněno v ochranné atmosféře"}},
+        "da": {"official": "invariable", "forms": {"invariable": "aftappet i en beskyttende atmosfære"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "Gebotteld onder beschermende atmosfeer"}},
+        "en": {"official": "invariable", "forms": {"invariable": "Bottled in a protective atmosphere"}},
+        "et": {"official": "invariable", "forms": {"invariable": "Villitud gaasikeskkonnas"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "Pullotettu suojakaasussa"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "Mis en bouteille sous atmosphère protectrice"}},
+        "de": {"official": "invariable", "forms": {"invariable": "unter Schutzatmosphäre abgefüllt"}},
+        "el": {"official": "invariable", "forms": {"invariable": "Εμφιαλωμένο σε προστατευτική ατμόσφαιρα"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "Védőgázas csomagolásban palackozva"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "Bottled in a protective atmosphere"}, "note": "2019/33 has no Irish version; the English term is used, English being an official language of Ireland"},
+        "it": {"official": "invariable", "forms": {"invariable": "Imbottigliato in atmosfera protettiva"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "Pudelēs pildīts aizsargatmosfērā"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "Išpilstyta apsauginėje atmosferoje"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "Ibbottiljat f’atmosfera protettiva"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "butelkowane w atmosferze ochronnej"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "Engarrafado em atmosfera protetora"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "Îmbuteliat în atmosferă protectoare"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "Plnené do fliaš v ochrannej atmosfére"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "Polnjeno v zaščitni atmosferi"}},
+        "es": {"official": "invariable", "forms": {"invariable": "embotellado en atmósfera protectora"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "Tappat i en skyddande atmosfär"}}
+      }
+    },
+    "bottling may happen in a protective atmosphere": {
+      "source": "reg-2019-33-art-48a-6",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "Бутилирането може да се случи в защитна атмосфера"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "punjenje se može odvijati u kontroliranoj atmosferi"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "plnění může probíhat v ochranné atmosféře"}},
+        "da": {"official": "invariable", "forms": {"invariable": "kan være aftappet i en beskyttende atmosfære"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "Botteling kan onder beschermende atmosfeer plaatsvinden"}},
+        "en": {"official": "invariable", "forms": {"invariable": "Bottling may happen in a protective atmosphere"}},
+        "et": {"official": "invariable", "forms": {"invariable": "Villimine võib toimuda gaasikeskkonnas"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "Pullotus voidaan tehdä suojakaasussa"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "Peut être mis en bouteille sous atmosphère protectrice"}},
+        "de": {"official": "invariable", "forms": {"invariable": "Die Abfüllung kann unter Schutzatmosphäre erfolgen"}},
+        "el": {"official": "invariable", "forms": {"invariable": "Η εμφιάλωση μπορεί να πραγματοποιηθεί σε προστατευτική ατμόσφαιρα"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "A palackozás védőgázas csomagolásban is történhet"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "Bottling may happen in a protective atmosphere"}, "note": "2019/33 has no Irish version; the English term is used, English being an official language of Ireland"},
+        "it": {"official": "invariable", "forms": {"invariable": "Può essere imbottigliato in atmosfera protettiva"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "Pildīšana pudelēs var būt veikta aizsargatmosfērā"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "Gali būti išpilstyta apsauginėje atmosferoje"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "L-ibbottiljar jista’ jseħħ f’atmosfera protettiva"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "butelkowanie może odbywać się w atmosferze ochronnej"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "O engarrafamento pode ocorrer em atmosfera protetora"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "Îmbutelierea poate fi efectuată în atmosferă protectoare"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "Plnenie do fliaš sa môže uskutočňovať v ochrannej atmosfére"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "Lahko je polnjeno v zaščitni atmosferi"}},
+        "es": {"official": "invariable", "forms": {"invariable": "el embotellado puede realizarse en atmósfera protectora"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "Tappning kan ske i en skyddande atmosfär"}}
       }
     }
   }

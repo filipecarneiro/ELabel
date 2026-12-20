@@ -238,6 +238,23 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("pt", PackagingGases.BottledInAProtectiveAtmosphere, "Engarrafado em atmosfera protetora")]
+        [InlineData("de", PackagingGases.BottledInAProtectiveAtmosphere, "unter Schutzatmosphäre abgefüllt")]
+        [InlineData("en", PackagingGases.BottlingMayHappenInAProtectiveAtmosphere, "Bottling may happen in a protective atmosphere")]
+        public async Task The_packaging_gases_are_declared_as_article_48a_6_words_it(string language, PackagingGases gases, string particular)
+        {
+            string sku = $"HTTP-GASES-{(int)gases}-24";
+            Product product = await AddProductAsync(sku, gases: gases);
+            await AddIngredientAsync(product, $"Integration {sku}", IngredientCategory.Other);
+            HttpRequestMessage request = new(HttpMethod.Get, $"/l/{sku}");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<p class=\"first-letter-upper\">{particular}<span>.</span></p>", page);
+        }
+
+        [Theory]
         [InlineData("de", WineType.Sparkling, "mild")]
         [InlineData("de", WineType.White, "süß")]
         [InlineData("pt", WineType.Sparkling, "doce")]

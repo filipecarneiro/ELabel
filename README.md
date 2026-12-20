@@ -168,6 +168,7 @@ The tests check, in every language, each group of terms against the official tex
 | Allergens | Annex I Part A of Delegated Regulation 2019/33 | [official-allergen-terms.json](tests/ELabel.Tests/Data/official-allergen-terms.json) |
 | Bottler, packager, producer, vendor and importer indications | Article 46 of Delegated Regulation 2019/33 | [official-operators.json](tests/ELabel.Tests/Data/official-operators.json) |
 | Raw materials | Article 48a of Delegated Regulation 2019/33 | [official-raw-materials.json](tests/ELabel.Tests/Data/official-raw-materials.json) |
+| Packaging gases particulars | Article 48a(6) of Delegated Regulation 2019/33 | [official-packaging-gases.json](tests/ELabel.Tests/Data/official-packaging-gases.json) |
 | Oenological substances | Annex I Part A Table 2 of Delegated Regulation 2019/934 | [official-oenological-substances.json](tests/ELabel.Tests/Data/official-oenological-substances.json) |
 | Sucrose, also shown for an ingredient named sugar | Annex II Section A of Delegated Regulation 2019/934 | [official-sucrose.json](tests/ELabel.Tests/Data/official-sucrose.json) |
 | Sparkling and liqueur wine | Annex VII Part II of Regulation 1308/2013 | [official-wine-categories.json](tests/ELabel.Tests/Data/official-wine-categories.json) |

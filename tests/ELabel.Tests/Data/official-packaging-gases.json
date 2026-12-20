@@ -1,0 +1,30 @@
+{
+  "source": "Delegated Regulation (EU) 2019/33, Article 48a(6), consolidated version CELEX 02019R0033-20250118",
+  "read": "2026-12-20 on eur-lex.europa.eu: the two particulars the paragraph quotes, in the letter case each version prints; the label capitalises the first letter. The Maltese version opens its second particular with “ and closes it with ’. There is no Irish version",
+  "terms": ["bottled in a protective atmosphere", "bottling may happen in a protective atmosphere"],
+  "versions": {
+    "bg": ["Бутилирано в защитна атмосфера", "Бутилирането може да се случи в защитна атмосфера"],
+    "es": ["embotellado en atmósfera protectora", "el embotellado puede realizarse en atmósfera protectora"],
+    "cs": ["plněno v ochranné atmosféře", "plnění může probíhat v ochranné atmosféře"],
+    "da": ["aftappet i en beskyttende atmosfære", "kan være aftappet i en beskyttende atmosfære"],
+    "de": ["unter Schutzatmosphäre abgefüllt", "Die Abfüllung kann unter Schutzatmosphäre erfolgen"],
+    "et": ["Villitud gaasikeskkonnas", "Villimine võib toimuda gaasikeskkonnas"],
+    "el": ["Εμφιαλωμένο σε προστατευτική ατμόσφαιρα", "Η εμφιάλωση μπορεί να πραγματοποιηθεί σε προστατευτική ατμόσφαιρα"],
+    "en": ["Bottled in a protective atmosphere", "Bottling may happen in a protective atmosphere"],
+    "fr": ["Mis en bouteille sous atmosphère protectrice", "Peut être mis en bouteille sous atmosphère protectrice"],
+    "hr": ["punjeno u kontroliranoj atmosferi", "punjenje se može odvijati u kontroliranoj atmosferi"],
+    "it": ["Imbottigliato in atmosfera protettiva", "Può essere imbottigliato in atmosfera protettiva"],
+    "lv": ["Pudelēs pildīts aizsargatmosfērā", "Pildīšana pudelēs var būt veikta aizsargatmosfērā"],
+    "lt": ["Išpilstyta apsauginėje atmosferoje", "Gali būti išpilstyta apsauginėje atmosferoje"],
+    "hu": ["Védőgázas csomagolásban palackozva", "A palackozás védőgázas csomagolásban is történhet"],
+    "mt": ["Ibbottiljat f’atmosfera protettiva", "L-ibbottiljar jista’ jseħħ f’atmosfera protettiva"],
+    "nl": ["Gebotteld onder beschermende atmosfeer", "Botteling kan onder beschermende atmosfeer plaatsvinden"],
+    "pl": ["butelkowane w atmosferze ochronnej", "butelkowanie może odbywać się w atmosferze ochronnej"],
+    "pt": ["Engarrafado em atmosfera protetora", "O engarrafamento pode ocorrer em atmosfera protetora"],
+    "ro": ["Îmbuteliat în atmosferă protectoare", "Îmbutelierea poate fi efectuată în atmosferă protectoare"],
+    "sk": ["Plnené do fliaš v ochrannej atmosfére", "Plnenie do fliaš sa môže uskutočňovať v ochrannej atmosfére"],
+    "sl": ["Polnjeno v zaščitni atmosferi", "Lahko je polnjeno v zaščitni atmosferi"],
+    "fi": ["Pullotettu suojakaasussa", "Pullotus voidaan tehdä suojakaasussa"],
+    "sv": ["Tappat i en skyddande atmosfär", "Tappning kan ske i en skyddande atmosfär"]
+  }
+}
