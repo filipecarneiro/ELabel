@@ -62,10 +62,6 @@
 		<value>Riadiaci panel správy</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Bottled and produced by" xml:space="preserve">
-		<value>Fľaškované a vyrobené spoločnosťou</value>
-		<comment>Deprecated. Use "Produced and Bottled by"</comment>
-	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Certifikácie</value>
 		<comment>Certifications</comment>
@@ -132,17 +128,9 @@
 		<value>Oranžové víno</value>
 		<comment>WineType</comment>
 	</data>
-	<data name="Other ingredient" xml:space="preserve">
-		<value>Ďalšia zložka</value>
-		<comment>IngredientCategory</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Stránka nebola nájdená</value>
 		<comment>404 page title</comment>
-	</data>
-	<data name="Raw material" xml:space="preserve">
-		<value>Surovina</value>
-		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
 		<value>Červené víno</value>

@@ -62,10 +62,6 @@
 		<value>Administravimo prietaisų skydelis</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Bottled and produced by" xml:space="preserve">
-		<value>Išpilstyta į butelius ir pagaminta</value>
-		<comment>Deprecated. Use "Produced and Bottled by"</comment>
-	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Sertifikatai</value>
 		<comment>Certifications</comment>
@@ -132,17 +128,9 @@
 		<value>Apelsinų vynas</value>
 		<comment>WineType</comment>
 	</data>
-	<data name="Other ingredient" xml:space="preserve">
-		<value>Kitas ingredientas</value>
-		<comment>IngredientCategory</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Puslapis nerastas</value>
 		<comment>404 page title</comment>
-	</data>
-	<data name="Raw material" xml:space="preserve">
-		<value>Žaliava</value>
-		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
 		<value>Raudonasis vynas</value>

@@ -62,10 +62,6 @@
 		<value>Hallintahallintapaneeli</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Bottled and produced by" xml:space="preserve">
-		<value>Pullottanut ja valmistanut</value>
-		<comment>Deprecated. Use "Produced and Bottled by"</comment>
-	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Sertifikaatit</value>
 		<comment>Certifications</comment>
@@ -132,17 +128,9 @@
 		<value>Oranssi viini</value>
 		<comment>WineType</comment>
 	</data>
-	<data name="Other ingredient" xml:space="preserve">
-		<value>Muu ainesosa</value>
-		<comment>IngredientCategory</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Sivua ei löydetty</value>
 		<comment>404 page title</comment>
-	</data>
-	<data name="Raw material" xml:space="preserve">
-		<value>Raaka-aine</value>
-		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
 		<value>Punaviini</value>

@@ -62,10 +62,6 @@
 		<value>Administratie Dashboard</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Bottled and produced by" xml:space="preserve">
-		<value>Gebotteld en geproduceerd door</value>
-		<comment>Deprecated. Use "Produced and Bottled by"</comment>
-	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Certificeringen</value>
 		<comment>Certifications</comment>
@@ -132,17 +128,9 @@
 		<value>Oranje wijn</value>
 		<comment>WineType</comment>
 	</data>
-	<data name="Other ingredient" xml:space="preserve">
-		<value>Ander ingrediënt</value>
-		<comment>IngredientCategory</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Pagina niet gevonden</value>
 		<comment>404 page title</comment>
-	</data>
-	<data name="Raw material" xml:space="preserve">
-		<value>Grondstof</value>
-		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
 		<value>rode wijn</value>

@@ -62,10 +62,6 @@
 		<value>Administration Dashboard</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Bottled and produced by" xml:space="preserve">
-		<value>Bottled and produced by</value>
-		<comment>Deprecated. Use "Produced and Bottled by"</comment>
-	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Certifications</value>
 		<comment>Certifications</comment>
@@ -132,17 +128,9 @@
 		<value>Orange wine</value>
 		<comment>WineType</comment>
 	</data>
-	<data name="Other ingredient" xml:space="preserve">
-		<value>Other ingredient</value>
-		<comment>IngredientCategory</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Page not found</value>
 		<comment>404 page title</comment>
-	</data>
-	<data name="Raw material" xml:space="preserve">
-		<value>Raw material</value>
-		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
 		<value>Red wine</value>

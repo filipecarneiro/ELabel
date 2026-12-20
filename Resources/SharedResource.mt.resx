@@ -62,10 +62,6 @@
 		<value>Dashboard tal-Amministrazzjoni</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Bottled and produced by" xml:space="preserve">
-		<value>Ibbottiljat u prodott minn</value>
-		<comment>Deprecated. Use "Produced and Bottled by"</comment>
-	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Ċertifikazzjonijiet</value>
 		<comment>Certifications</comment>
@@ -132,17 +128,9 @@
 		<value>Inbid oranġjo</value>
 		<comment>WineType</comment>
 	</data>
-	<data name="Other ingredient" xml:space="preserve">
-		<value>Sustanzi oħra</value>
-		<comment>IngredientCategory</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Paġna mhux misjuba</value>
 		<comment>404 page title</comment>
-	</data>
-	<data name="Raw material" xml:space="preserve">
-		<value>Materja prima</value>
-		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
 		<value>Inbid aħmar</value>

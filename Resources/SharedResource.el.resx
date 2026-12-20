@@ -62,10 +62,6 @@
 		<value>Πίνακας ελέγχου διαχείρισης</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Bottled and produced by" xml:space="preserve">
-		<value>Εμφιαλώνεται και παράγεται από</value>
-		<comment>Deprecated. Use "Produced and Bottled by"</comment>
-	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Πιστοποιήσεις</value>
 		<comment>Certifications</comment>
@@ -132,17 +128,9 @@
 		<value>Πορτοκαλί κρασί</value>
 		<comment>WineType</comment>
 	</data>
-	<data name="Other ingredient" xml:space="preserve">
-		<value>Άλλο συστατικό</value>
-		<comment>IngredientCategory</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Η σελίδα δεν βρέθηκε</value>
 		<comment>404 page title</comment>
-	</data>
-	<data name="Raw material" xml:space="preserve">
-		<value>Πρώτη ύλη</value>
-		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
 		<value>Κόκκινο κρασί</value>
