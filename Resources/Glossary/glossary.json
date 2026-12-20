@@ -12,7 +12,8 @@
     "reg-2019-33-art-48a": "Delegated Regulation (EU) 2019/33, Article 48a(1), (2) and (7), consolidated version CELEX 02019R0033-20250118",
     "reg-2019-934-annex-ii-a": "Delegated Regulation (EU) 2019/934, Annex II, Section A, point 2, first indent, consolidated version CELEX 02019R0934-20241229",
     "reg-2019-33-art-46": "Delegated Regulation (EU) 2019/33, Article 46(2) to (4), consolidated version CELEX 02019R0033-20250118; the placeholder for the name and a trailing colon are left out",
-    "reg-2019-33-art-48a-6": "Delegated Regulation (EU) 2019/33, Article 48a(6), consolidated version CELEX 02019R0033-20250118"
+    "reg-2019-33-art-48a-6": "Delegated Regulation (EU) 2019/33, Article 48a(6), consolidated version CELEX 02019R0033-20250118",
+    "reg-1169-2011-art-18-1": "Regulation (EU) No 1169/2011, Article 18(1), consolidated version CELEX 02011R1169-20250401"
   },
   "terms": {
     "Acidity regulator": {
@@ -2188,6 +2189,35 @@
         "sl": {"official": "invariable", "forms": {"invariable": "Lahko je polnjeno v zaščitni atmosferi"}},
         "es": {"official": "invariable", "forms": {"invariable": "el embotellado puede realizarse en atmósfera protectora"}},
         "sv": {"official": "invariable", "forms": {"invariable": "Tappning kan ske i en skyddande atmosfär"}}
+      }
+    },
+    "ingredients": {
+      "source": "reg-1169-2011-art-18-1",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "съставки"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "sastojci"}},
+        "cs": {"official": "invariable", "forms": {"invariable": "složení"}},
+        "da": {"official": "invariable", "forms": {"invariable": "ingredienser"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "ingrediënten"}},
+        "en": {"official": "invariable", "forms": {"invariable": "ingredients"}},
+        "et": {"official": "invariable", "forms": {"invariable": "koostisosad"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "ainesosat"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "ingrédients"}},
+        "de": {"official": "invariable", "forms": {"invariable": "Zutaten"}},
+        "el": {"official": "invariable", "forms": {"invariable": "συστατικά"}},
+        "hu": {"official": "invariable", "forms": {"invariable": "összetevők"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "comhábhair"}},
+        "it": {"official": "invariable", "forms": {"invariable": "ingredienti"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "sastāvdaļas"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "sudedamosios dalys"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "ingredjenti"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "składniki"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "ingredientes"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "ingrediente"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "zloženie"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "sestavine"}},
+        "es": {"official": "invariable", "forms": {"invariable": "ingredientes"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "ingredienser"}}
       }
     }
   }

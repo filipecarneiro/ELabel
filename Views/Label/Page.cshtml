@@ -74,7 +74,7 @@
 @if (Model.ProductIngredients is not null && Model.ProductIngredients.Count > 0)
 {
     <div class="pb-3">
-        <h3>@Localizer["Ingredients"]</h3>
+        <h3 class="first-letter-upper">@Glossary.GetOfficial("ingredients", CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h3>
         <div class="ps-2">
 
             @Html.DisplayFor(model => model.ProductIngredients, "IngredientList")

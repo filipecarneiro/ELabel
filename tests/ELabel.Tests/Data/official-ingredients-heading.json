@@ -1,0 +1,5 @@
+{
+  "source": "Regulation (EU) No 1169/2011, Article 18(1), consolidated version CELEX 02011R1169-20250401",
+  "read": "2026-12-20 on eur-lex.europa.eu: the word the heading of the list of ingredients must consist of or include, as the paragraph quotes it; the label capitalises the first letter. The Slovak word sits inside a corrigendum marker (► ◄), left out; the Czech and Slovak words mean 'composition'",
+  "versions": { "bg": "съставки", "es": "ingredientes", "cs": "složení", "da": "ingredienser", "de": "Zutaten", "et": "koostisosad", "el": "συστατικά", "en": "ingredients", "fr": "ingrédients", "ga": "comhábhair", "hr": "sastojci", "it": "ingredienti", "lv": "sastāvdaļas", "lt": "sudedamosios dalys", "hu": "összetevők", "mt": "ingredjenti", "nl": "ingrediënten", "pl": "składniki", "pt": "ingredientes", "ro": "ingrediente", "sk": "zloženie", "sl": "sestavine", "fi": "ainesosat", "sv": "ingredienser" }
+}

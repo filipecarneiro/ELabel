@@ -255,6 +255,22 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("pt", "ingredientes")]
+        [InlineData("de", "Zutaten")]
+        [InlineData("cs", "složení")]
+        public async Task The_list_of_ingredients_is_headed_as_article_18_words_it(string language, string heading)
+        {
+            Product product = await AddProductAsync("HTTP-HEADING-24");
+            await AddIngredientAsync(product, "Integration HTTP-HEADING-24", IngredientCategory.Other);
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-HEADING-24");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains($"<h3 class=\"first-letter-upper\">{heading}</h3>", page);
+        }
+
+        [Theory]
         [InlineData("de", WineType.Sparkling, "mild")]
         [InlineData("de", WineType.White, "süß")]
         [InlineData("pt", WineType.Sparkling, "doce")]

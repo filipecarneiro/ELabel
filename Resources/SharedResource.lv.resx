@@ -110,11 +110,6 @@
 		<value>Mājas lapā</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Ingredients" xml:space="preserve">
-		<value>Sastāvdaļas</value>
-		<comment>Ingredients&#13; &#13; Table 2 of Part A of Annex I of Delegated Regulation (EU) 2019/934 identifies the full list of additives and processing aids that can be used in wine production.&#13; &#13; https://eur-lex.europa.eu/search.html?scope=EURLEX&amp;text=2019%2F934&amp;lang=en&amp;type=quick&amp;qid=1701362513497</comment>
-		<comment>Table 2 of Part A of Annex I of Delegated Regulation (EU) 2019/934 identifies the full list of additives and processing aids that can be used in wine productionhttps://eur-lex.europa.eu/search.html?scope=EURLEX&amp;text=2019%2F934&amp;lang=en&amp;type=quick&amp;qid=1701362513497</comment>
-	</data>
 	<data name="Ingredients and nutrition information" xml:space="preserve">
 		<value>Sastāvdaļas un uzturvērtība</value>
 		<comment>Open graph meta description.</comment>
