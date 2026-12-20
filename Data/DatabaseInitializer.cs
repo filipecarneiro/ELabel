@@ -41,6 +41,11 @@ namespace ELabel.Data
 
             string token = await _userManager.GeneratePasswordResetTokenAsync(adminUser);
             ThrowIfFailed(await _userManager.ResetPasswordAsync(adminUser, token, adminPassword), "set the admin password");
+
+            // A restart is how the owner unlocks an admin locked out by failed logins.
+            ThrowIfFailed(await _userManager.SetLockoutEnabledAsync(adminUser, true), "enable lockout for the admin user");
+            ThrowIfFailed(await _userManager.SetLockoutEndDateAsync(adminUser, null), "unlock the admin user");
+            ThrowIfFailed(await _userManager.ResetAccessFailedCountAsync(adminUser), "reset the failed logins of the admin user");
             _logger.LogInformation("Password of admin user {UserName} set from the configuration", AdminName);
         }
 

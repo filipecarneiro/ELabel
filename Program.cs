@@ -26,16 +26,8 @@ builder.Services.Configure<Producer>(builder.Configuration.GetSection("Producer"
 // Load environment variable with ELABEL prefix
 builder.Configuration.AddEnvironmentVariables(prefix: "ELABEL_");
 
-builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
-    {
-        options.SignIn.RequireConfirmedAccount = false;
-        options.User.RequireUniqueEmail = false;
-        options.Password.RequiredLength = 4;
-        options.Password.RequireNonAlphanumeric = false;
-        options.Password.RequireDigit = false;
-    })
-    .AddEntityFrameworkStores<ApplicationDbContext>()
-    .AddDefaultTokenProviders();
+builder.Services.AddELabelIdentity();
+builder.Services.AddLoginRateLimiter();
 
 // Only the scaffolded Login and Logout pages exist: the default Identity UI would expose Register to anyone.
 builder.Services.ConfigureApplicationCookie(options =>
@@ -158,6 +150,7 @@ app.UseStaticFiles(new StaticFileOptions
 });
 
 app.UseRouting();
+app.UseRateLimiter();
 
 var locOptions = app.Services.GetService<IOptions<RequestLocalizationOptions>>();
 app.UseRequestLocalization(locOptions?.Value!);

@@ -42,9 +42,7 @@ namespace ELabel.Tests
             services.AddDataProtection();
             services.AddHttpContextAccessor();
             services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(_connection));
-            services.AddIdentity<IdentityUser, IdentityRole>()
-                    .AddEntityFrameworkStores<ApplicationDbContext>()
-                    .AddDefaultTokenProviders();
+            services.AddELabelIdentity();
             services.AddTransient<DatabaseInitializer>();
 
             return services.BuildServiceProvider();

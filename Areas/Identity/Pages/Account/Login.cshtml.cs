@@ -9,14 +9,17 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication;
+using ELabel.Data;
 using ELabel.Extensions;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Logging;
 
 namespace ELabel.Areas.Identity.Pages.Account
 {
+    [EnableRateLimiting(IdentitySetup.LoginRateLimitPolicy)]
     public class LoginModel : PageModel
     {
         private readonly SignInManager<IdentityUser> _signInManager;
@@ -104,20 +107,23 @@ namespace ELabel.Areas.Identity.Pages.Account
 
             if (ModelState.IsValid)
             {
-                // This doesn't count login failures towards account lockout
-                // To enable password failures to trigger account lockout, set lockoutOnFailure: true
-                var result = await _signInManager.PasswordSignInAsync(Input.Username, Input.Password, Input.RememberMe, lockoutOnFailure: false);
+                var result = await _signInManager.PasswordSignInAsync(Input.Username, Input.Password, Input.RememberMe, lockoutOnFailure: true);
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User logged in.");
                     return LocalRedirect(returnUrl);
                 }
 
-                // There are no two-factor or lockout pages: those accounts are refused here, with the reason in the log.
+                if (result.IsLockedOut)
+                {
+                    _logger.LogWarning("Login refused for {UserName}: the account is locked out", Input.Username);
+                    ModelState.AddModelError(string.Empty, "Too many failed attempts. Try again later.");
+                    return Page();
+                }
+
+                // There is no two-factor page: such an account is refused here, with the reason in the log.
                 if (result.RequiresTwoFactor)
                     _logger.LogWarning("Login refused for {UserName}: the account requires two-factor authentication, which is not supported", Input.Username);
-                else if (result.IsLockedOut)
-                    _logger.LogWarning("Login refused for {UserName}: the account is locked out", Input.Username);
 
                 ModelState.AddModelError(string.Empty, "Invalid login attempt.");
                 return Page();
