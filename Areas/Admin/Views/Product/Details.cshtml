@@ -36,6 +36,11 @@
             var imgElement = document.getElementById('image-preview');
             var checkSwitchImageBackground = document.getElementById('checkSwitchImageBackground');
 
+            // Products without an image have no preview and no switch.
+            if (!imgElement || !checkSwitchImageBackground) {
+                return;
+            }
+
             checkSwitchImageBackground.addEventListener('click', function () {
                 if (checkSwitchImageBackground.checked) {
                     imgElement.classList.remove('bg-dark');

@@ -20,12 +20,14 @@ namespace ELabel.Areas.Admin.Controllers
         private readonly ApplicationDbContext _context;
         private readonly IMapper _mapper;
         private readonly Producer _producer;
+        private readonly ILogger<ProductController> _logger;
 
-        public ProductController(ApplicationDbContext context, IMapper mapper, IOptions<Producer> producerConfiguration)
+        public ProductController(ApplicationDbContext context, IMapper mapper, IOptions<Producer> producerConfiguration, ILogger<ProductController> logger)
         {
             _context = context;
             _mapper = mapper;
             _producer = producerConfiguration.Value;
+            _logger = logger;
         }
 
         // GET: Product
@@ -509,7 +511,7 @@ namespace ELabel.Areas.Admin.Controllers
                 byteArray = stream.ToArray();
             }
 
-            return File(byteArray, "application/xlsx", $"elabel-products.xlsx");
+            return File(byteArray, ContentTypes.Xlsx, "elabel-products.xlsx");
         }
 
         // GET: Product/Import
@@ -548,7 +550,8 @@ namespace ELabel.Areas.Admin.Controllers
                 }
                 catch (Exception e)
                 {
-                    ModelState.AddModelError("CustomError", e.Message);
+                    _logger.LogWarning(e, "Product import could not read {FileName}", importFileUpload.File.FileName);
+                    ModelState.AddModelError("CustomError", "The file could not be read. Use an Excel file exported by E-Label, with a 'Products' sheet.");
                     return View(importFileUpload);
                 }
             }
@@ -638,12 +641,18 @@ namespace ELabel.Areas.Admin.Controllers
                         int? biggerSideLenght = ImageHelper.GetBiggerSideLenght(imageByteBuffer);
 
                         if (biggerSideLenght == null || biggerSideLenght < Image.MinBiggerSideLenght)
+                        {
+                            _logger.LogWarning("Imported image of product {ProductId} skipped: bigger side {BiggerSide} px, minimum {MinimumSide} px", product.Id, biggerSideLenght, Image.MinBiggerSideLenght);
                             continue;
+                        }
 
                         OptimizedImage?[] optimizedImages = ImageHelper.OptimizedSet(imageByteBuffer, Image.DefaultSizes, Image.DefaultQuality);
 
                         if (optimizedImages == null)
+                        {
+                            _logger.LogWarning("Imported image of product {ProductId} skipped: it could not be resized", product.Id);
                             continue;
+                        }
 
                         // Delete existing images
 
@@ -757,7 +766,7 @@ namespace ELabel.Areas.Admin.Controllers
 
                 if (biggerSideLenght < Image.MinBiggerSideLenght)
                 {
-                    ModelState.AddModelError("CustomError", $"Image is too small (The bigger side has {biggerSideLenght}px)! Chose an image with, at least, {Image.MinBiggerSideLenght} pixels in width or height.");
+                    ModelState.AddModelError("CustomError", $"Image is too small (The bigger side has {biggerSideLenght}px)! Choose an image with, at least, {Image.MinBiggerSideLenght} pixels in width or height.");
                     ViewData["ProductTitle"] = ProductTitle;
                     return View(imageFileUpload);
                 }
@@ -795,7 +804,8 @@ namespace ELabel.Areas.Admin.Controllers
             }
             catch (Exception e)
             {
-                ModelState.AddModelError("CustomError", e.Message);
+                _logger.LogError(e, "Image upload failed for product {ProductId} with file {FileName}", id, imageFileUpload.File.FileName);
+                ModelState.AddModelError("CustomError", "The image could not be processed. Try another JPEG, PNG or WebP file.");
                 ViewData["ProductTitle"] = ProductTitle;
                 return View(imageFileUpload);
             }

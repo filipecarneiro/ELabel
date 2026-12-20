@@ -16,11 +16,13 @@ namespace ELabel.Areas.Admin.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly IMapper _mapper;
+        private readonly ILogger<IngredientController> _logger;
 
-        public IngredientController(ApplicationDbContext context, IMapper mapper)
+        public IngredientController(ApplicationDbContext context, IMapper mapper, ILogger<IngredientController> logger)
         {
             _context = context;
             _mapper = mapper;
+            _logger = logger;
         }
 
         // GET: Ingredient
@@ -143,7 +145,7 @@ namespace ELabel.Areas.Admin.Controllers
             if (ModelState.IsValid)
             {
                 Ingredient ingredient = _mapper.Map<Ingredient>(ingredientDto);
-                ingredientDto.Custom = true;
+                ingredient.Custom = true;
 
                 _context.Add(ingredient);
                 await _context.SaveChangesAsync();
@@ -297,7 +299,7 @@ namespace ELabel.Areas.Admin.Controllers
                 byteArray = stream.ToArray();
             }
 
-            return File(byteArray, "application/xlsx", $"elabel-ingredients.xlsx");
+            return File(byteArray, ContentTypes.Xlsx, "elabel-ingredients.xlsx");
         }
 
         // GET: Ingredient/Import
@@ -336,7 +338,8 @@ namespace ELabel.Areas.Admin.Controllers
                 }
                 catch (Exception e)
                 {
-                    ModelState.AddModelError("CustomError", e.Message);
+                    _logger.LogWarning(e, "Ingredient import could not read {FileName}", importFileUpload.File.FileName);
+                    ModelState.AddModelError("CustomError", "The file could not be read. Use an Excel file exported by E-Label, with an 'Ingredients' sheet.");
                     return View(importFileUpload);
                 }
             }

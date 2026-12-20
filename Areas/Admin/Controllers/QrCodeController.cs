@@ -1,3 +1,4 @@
+using ELabel.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Net.Codecrete.QrCodeGenerator;
@@ -9,43 +10,56 @@ namespace ELabel.Areas.Admin.Controllers
     [Authorize()]
     public class QrCodeController : Controller
     {
+        private readonly ILogger<QrCodeController> _logger;
+
+        public QrCodeController(ILogger<QrCodeController> logger)
+        {
+            _logger = logger;
+        }
+
         // GET: QrCode/Download
         public IActionResult Download([FromQuery] string content, [FromQuery] string filename = "qrcode", [FromQuery] string format = "svg")
         {
-            if (content == null || string.IsNullOrWhiteSpace(content))
+            if (string.IsNullOrWhiteSpace(content))
             {
                 return NotFound();
             }
 
-            // Generate QrCode
-            var qr = QrCode.EncodeText(content, QrCode.Ecc.Medium);
+            string? extension = NormalizeFormat(format);
 
-            byte[] byteArray;
-
-            // PNG
-
-            if (format.ToLower() == "png")
+            if (extension == null)
             {
-                byteArray = qr.ToPng(10, 4);
-
-                return File(byteArray, "image/png", filename + ".png");
+                return BadRequest($"Unknown format '{format}'. Use svg, png or jpeg.");
             }
 
-            // JPEG
-
-            if (format.ToLower() == "jpeg" || format.ToLower() == "jpg")
+            QrCode qr;
+            try
             {
-                byteArray = qr.ToJpeg(10, 4);
-
-                return File(byteArray, "image/jpeg", filename + ".jpeg");
+                qr = QrCode.EncodeText(content, QrCode.Ecc.Medium);
+            }
+            catch (DataTooLongException e)
+            {
+                _logger.LogInformation(e, "QR code refused: content of {ContentLength} characters is too long", content.Length);
+                return BadRequest("The content is too long for a QR code.");
             }
 
-            // SVG
-
-            byteArray = Encoding.UTF8.GetBytes(qr.ToSvgString(4));
-
-            return File(byteArray, "text/svg", filename + ".svg");
+            return extension switch
+            {
+                "png" => File(qr.ToPng(10, 4), "image/png", filename + ".png"),
+                "jpeg" => File(qr.ToJpeg(10, 4), "image/jpeg", filename + ".jpeg"),
+                _ => File(Encoding.UTF8.GetBytes(qr.ToSvgString(4)), ContentTypes.Svg, filename + ".svg")
+            };
         }
 
+        internal static string? NormalizeFormat(string? format)
+        {
+            return format?.ToLowerInvariant() switch
+            {
+                null or "" or "svg" => "svg",
+                "png" => "png",
+                "jpeg" or "jpg" => "jpeg",
+                _ => null
+            };
+        }
     }
 }

@@ -123,27 +123,21 @@ namespace ELabel.Extensions
             return images.ToArray();
         }
 
+        /// <summary>
+        /// Reads the size from the image header; returns null when the bytes are not an image SkiaSharp can decode.
+        /// </summary>
         public static int? GetBiggerSideLenght(byte[] content)
         {
-            SKBitmap bitmap = SKBitmap.Decode(content);
+            // SKBitmap.Decode throws on unknown formats since SkiaSharp 4; SKCodec.Create returns null instead.
+            using SKData data = SKData.CreateCopy(content);
+            using SKCodec? codec = SKCodec.Create(data);
 
-            if (bitmap == null)
+            if (codec == null || codec.Info.Width <= 0 || codec.Info.Height <= 0)
             {
                 return null;
             }
 
-            if (bitmap.IsEmpty)
-            {
-                bitmap.Dispose();
-                return null;
-            }
-
-            int width = bitmap.Width;
-            int height = bitmap.Height;
-
-            bitmap.Dispose();
-
-            return width >= height ? width : height;
+            return Math.Max(codec.Info.Width, codec.Info.Height);
         }
     }
 }
