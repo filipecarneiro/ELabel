@@ -31,6 +31,21 @@ namespace ELabel.Tests
             Assert.Equal(600, ImageHelper.GetBiggerSideLenght(png.ToArray()));
         }
 
+        [Fact]
+        public void Uploaded_image_becomes_the_webp_set_the_labels_serve()
+        {
+            using SKBitmap bitmap = new(1000, 2000);
+            bitmap.Erase(SKColors.DarkRed);
+            using SKData jpeg = bitmap.Encode(SKEncodedImageFormat.Jpeg, 90);
+
+            OptimizedImage?[] set = ImageHelper.OptimizedSet(jpeg.ToArray(), Image.DefaultSizes, Image.DefaultQuality);
+
+            Assert.Equal(Image.DefaultSizes.Count, set.Length);
+            Assert.All(set, optimized => Assert.Equal("image/webp", optimized?.ContentType));
+            Assert.All(set, optimized => Assert.Equal(optimized!.Height, ImageHelper.GetBiggerSideLenght(optimized.Content)));
+            Assert.Equal([125, 250, 500, 1000, 1500, 2000], set.Select(optimized => optimized!.Height));
+        }
+
         [Theory]
         [InlineData(null, "svg")]
         [InlineData("SVG", "svg")]
