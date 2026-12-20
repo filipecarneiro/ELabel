@@ -1,0 +1,111 @@
+using DotNet.Testcontainers.Containers;
+using System.Net;
+using System.Text.RegularExpressions;
+
+namespace ELabel.ImageTests
+{
+    /// <summary>
+    /// Smoke tests of the published image: run with ELABEL_IMAGE=elabel:smoke after `docker build -t elabel:smoke .`; skipped without it.
+    /// </summary>
+    public partial class ImageTests : IClassFixture<ImageStack>
+    {
+        private const string LoginPath = "/Identity/Account/Login";
+
+        private readonly ImageStack _stack;
+
+        public ImageTests(ImageStack stack)
+        {
+            _stack = stack;
+        }
+
+        private static CancellationToken Token => TestContext.Current.CancellationToken;
+
+        [Theory]
+        [InlineData("/healthz", HttpStatusCode.OK)]
+        [InlineData(LoginPath, HttpStatusCode.OK)]
+        [InlineData("/Identity/Account/Register", HttpStatusCode.NotFound)]
+        [InlineData("/Admin/Product", HttpStatusCode.Redirect)]
+        [InlineData("/l/NO-SUCH-LABEL", HttpStatusCode.NotFound)]
+        [InlineData("/css/label.min.css", HttpStatusCode.OK)]
+        [InlineData("/css/admin.css", HttpStatusCode.OK)]
+        [InlineData("/lib/bootstrap/css/bootstrap.min.css", HttpStatusCode.OK)]
+        [InlineData("/favicon.svg", HttpStatusCode.OK)]
+        public async Task The_image_answers_as_a_deployment_should(string path, HttpStatusCode expected)
+        {
+            SkipWithoutImage();
+
+            HttpResponseMessage response = await NewClient().GetAsync(path, Token);
+
+            Assert.Equal(expected, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task The_admin_signs_in_with_the_configured_password()
+        {
+            SkipWithoutImage();
+            HttpClient client = NewClient();
+            string page = await client.GetStringAsync(LoginPath, Token);
+            string antiforgery = AntiforgeryToken().Match(page).Groups[1].Value;
+
+            HttpResponseMessage login = await client.PostAsync(LoginPath, new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["Input.Username"] = "Admin",
+                ["Input.Password"] = _stack.AdminPassword,
+                ["__RequestVerificationToken"] = antiforgery
+            }), Token);
+
+            Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/Admin/Product", Token)).StatusCode);
+        }
+
+        [Fact]
+        public async Task The_image_is_stamped_with_a_version()
+        {
+            SkipWithoutImage();
+
+            string page = await NewClient().GetStringAsync(LoginPath, Token);
+
+            Assert.Matches(@"v\d+\.\d+\.\d+", page);
+        }
+
+        [Fact]
+        public async Task Without_the_admin_password_the_app_stops_and_says_why()
+        {
+            SkipWithoutImage();
+            await using IContainer app = _stack.AppContainer(withAdminPassword: false).Build();
+
+            await app.StartAsync(Token);
+            long exitCode = await app.GetExitCodeAsync(Token);
+
+            (string stdout, string stderr) = await app.GetLogsAsync(ct: Token);
+            Assert.NotEqual(0, exitCode);
+            Assert.Contains("ELABEL_ADMIN_PASSWORD", stdout + stderr);
+        }
+
+        [Fact]
+        public async Task The_app_logs_no_errors_while_serving()
+        {
+            SkipWithoutImage();
+            await NewClient().GetAsync("/l/NO-SUCH-LABEL", Token);
+
+            string logs = await _stack.AppLogsAsync();
+
+            Assert.DoesNotMatch(new Regex("^(fail|crit):", RegexOptions.Multiline), logs);
+        }
+
+        private HttpClient NewClient()
+        {
+            HttpClientHandler handler = new() { AllowAutoRedirect = false };
+            return new HttpClient(handler) { BaseAddress = _stack.BaseAddress };
+        }
+
+        private static void SkipWithoutImage()
+        {
+            if (ImageStack.Image == null)
+                Assert.Skip($"Set {ImageStack.ImageVariable} to the image to test, for example after `docker build -t elabel:smoke .`.");
+        }
+
+        [GeneratedRegex("name=\"__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"")]
+        private static partial Regex AntiforgeryToken();
+    }
+}
