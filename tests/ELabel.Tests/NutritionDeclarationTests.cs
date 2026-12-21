@@ -29,7 +29,7 @@ namespace ELabel.Tests
 
             foreach ((string term, int[] rows) in RowsOfTerm)
             {
-                string official = string.Join(' ', rows.Select(row => Clean(Rows[language][row])));
+                string official = RunningText.Of(string.Join(' ', rows.Select(row => Clean(Rows[language][row]))), language);
                 Assert.True(glossary.FindOfficial(term, language) == official, $"{language} '{term}': shows '{glossary.FindOfficial(term, language)}', the law says '{official}'");
             }
         }

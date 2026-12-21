@@ -444,16 +444,16 @@
         "hu": {"official": "invariable", "forms": {"invariable": "energia"}},
         "ga": {"official": "invariable", "forms": {"invariable": "fuinneamh"}},
         "it": {"official": "invariable", "forms": {"invariable": "energia"}},
-        "lv": {"official": "invariable", "forms": {"invariable": "Enerģētiskā vērtība"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "enerģētiskā vērtība"}},
         "lt": {"official": "invariable", "forms": {"invariable": "energinė vertė"}},
         "mt": {"official": "invariable", "forms": {"invariable": "enerġija"}},
         "pl": {"official": "invariable", "forms": {"invariable": "wartość energetyczna (energia)"}},
         "pt": {"official": "invariable", "forms": {"invariable": "energia"}},
         "ro": {"official": "invariable", "forms": {"invariable": "valoare energetică"}},
-        "sk": {"official": "invariable", "forms": {"invariable": "Energia"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "energia"}},
         "sl": {"official": "invariable", "forms": {"invariable": "energijska vrednost"}},
         "es": {"official": "invariable", "forms": {"invariable": "valor energético"}},
-        "sv": {"official": "invariable", "forms": {"invariable": "Energi"}}
+        "sv": {"official": "invariable", "forms": {"invariable": "energi"}}
       }
     },
     "fat": {
@@ -482,7 +482,7 @@
         "sk": {"official": "invariable", "forms": {"invariable": "tuky"}},
         "sl": {"official": "invariable", "forms": {"invariable": "maščobe"}},
         "es": {"official": "invariable", "forms": {"invariable": "grasas"}},
-        "sv": {"official": "invariable", "forms": {"invariable": "Fett"}}
+        "sv": {"official": "invariable", "forms": {"invariable": "fett"}}
       }
     },
     "of which saturates": {
@@ -569,7 +569,7 @@
         "sk": {"official": "invariable", "forms": {"invariable": "sacharidy"}},
         "sl": {"official": "invariable", "forms": {"invariable": "ogljikovi hidrati"}},
         "es": {"official": "invariable", "forms": {"invariable": "hidratos de carbono"}},
-        "sv": {"official": "invariable", "forms": {"invariable": "Kolhydrat"}}
+        "sv": {"official": "invariable", "forms": {"invariable": "kolhydrat"}}
       }
     },
     "of which sugars": {
@@ -656,7 +656,7 @@
         "sk": {"official": "invariable", "forms": {"invariable": "bielkoviny"}},
         "sl": {"official": "invariable", "forms": {"invariable": "beljakovine"}},
         "es": {"official": "invariable", "forms": {"invariable": "proteínas"}},
-        "sv": {"official": "invariable", "forms": {"invariable": "Protein"}}
+        "sv": {"official": "invariable", "forms": {"invariable": "protein"}}
       }
     },
     "salt": {
@@ -685,7 +685,7 @@
         "sk": {"official": "invariable", "forms": {"invariable": "soľ"}},
         "sl": {"official": "invariable", "forms": {"invariable": "sol"}},
         "es": {"official": "invariable", "forms": {"invariable": "sal"}},
-        "sv": {"official": "invariable", "forms": {"invariable": "Salt"}}
+        "sv": {"official": "invariable", "forms": {"invariable": "salt"}}
       }
     },
     "brut nature": {
