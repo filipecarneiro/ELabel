@@ -3,7 +3,7 @@
 @inject ELabel.Localization.IGlossary Glossary
 @{
     // Annex IV of Regulation (EU) 2018/848 gives the term for organic production in each language.
-    string organic = ELabel.Localization.GlossaryExtensions.GetOfficial(Glossary, "organic", System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName);
+    string organic = ELabel.Localization.GlossaryExtensions.GetOfficial(Glossary, "organic", System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
 }
 
 <div class="text-center mx-5">

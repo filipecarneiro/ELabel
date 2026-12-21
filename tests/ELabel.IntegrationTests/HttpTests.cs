@@ -76,6 +76,18 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
+        public async Task The_admin_shows_a_product_with_nutrition_ingredients_and_certifications()
+        {
+            Product product = await AddProductAsync("HTTP-DETAILS-40", nutrition: new NutritionInformation { Energy = new Energy(73f), CarbohydrateTotal = 0.3f, CarbohydrateSugar = 0.3f }, certifications: new Certifications { Organic = true });
+            HttpClient client = NewClient();
+            await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            HttpResponseMessage response = await client.GetAsync($"/Admin/Product/Details/{product.Id}", Token);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Fact]
         public async Task The_admin_downloads_the_label_as_pdf_a_in_the_chosen_language()
         {
             Product product = await AddProductAsync("HTTP-PDF-38", country: "PT");

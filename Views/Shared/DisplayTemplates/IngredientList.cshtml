@@ -6,7 +6,7 @@
 @inject IGlossary Glossary
 
 @{
-    string language = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
+    string language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
     IngredientListForCategoryFormat format = Producer.Value.IngredientListFormat;
     (string start, string separator, string end) = IngredientListText.Delimiters(format, language);
     IReadOnlyList<IngredientListGroup> groups = IngredientListText.Compose(Model, format, Glossary, name => Localizer[name].Value, language);

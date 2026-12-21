@@ -3,7 +3,7 @@
 @inject Microsoft.Extensions.Options.IOptions<Producer> Producer
 @{
     // Row names are the Annex XV wording of Regulation (EU) No 1169/2011, kept in lower case as the law writes them.
-    string language = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
+    string language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
     string Nutrient(string term) => ELabel.Localization.GlossaryExtensions.GetOfficial(Glossary, term, language);
 
     // Article 32(2) requires the declaration per 100 ml; Article 33 allows a portion only in addition, quantified.
