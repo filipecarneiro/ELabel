@@ -125,9 +125,10 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
-        [InlineData("it", "Stabilizzanti")]
-        [InlineData("pt", "Estabilizador")]
-        [InlineData("en", "Stabiliser")]
+        [InlineData("it", "stabilizzanti")]
+        [InlineData("pt", "estabilizador")]
+        [InlineData("en", "stabiliser")]
+        [InlineData("de", "Stabilisator")]
         public async Task A_label_names_the_category_as_the_law_does_in_the_visitors_language(string language, string officialName)
         {
             Product product = await AddProductAsync("HTTP-GLOSSARY-24");
@@ -173,9 +174,9 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
-        [InlineData("pt", "Ácido L-(+)-tartárico")]
-        [InlineData("es", "Ácido tartárico")]
-        [InlineData("en", "Tartaric acid")]
+        [InlineData("pt", "ácido L-(+)-tartárico")]
+        [InlineData("es", "ácido tartárico")]
+        [InlineData("en", "tartaric acid")]
         public async Task An_oenological_substance_takes_the_name_table_2_gives_it(string language, string tartaric)
         {
             Product product = await AddProductAsync("HTTP-SUBSTANCE-24");
@@ -185,6 +186,7 @@ namespace ELabel.IntegrationTests
 
             string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
+            Assert.Contains("<p class='ingredient-list first-letter-upper'>", page);
             Assert.Contains($"<span class='ingredient'>{tartaric}</span>", page);
         }
 

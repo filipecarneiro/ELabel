@@ -23,9 +23,9 @@ namespace ELabel.Tests
         [Fact]
         public void A_term_gives_its_official_wording_and_its_other_forms()
         {
-            Assert.Equal("Correttori di acidità", Embedded.FindOfficial("Acidity regulator", "it"));
-            Assert.Equal("Correttore di acidità", Embedded.Find("Acidity regulator", "it", GlossaryForm.Singular));
-            Assert.Equal("Regulador de acidez", Embedded.FindOfficial("Acidity regulator", "pt"));
+            Assert.Equal("correttori di acidità", Embedded.FindOfficial("Acidity regulator", "it"));
+            Assert.Equal("correttore di acidità", Embedded.Find("Acidity regulator", "it", GlossaryForm.Singular));
+            Assert.Equal("regulador de acidez", Embedded.FindOfficial("Acidity regulator", "pt"));
         }
 
         [Fact]

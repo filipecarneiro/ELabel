@@ -157,6 +157,8 @@ Wherever EU law defines a term, its translation must be the wording of the offic
 
 The law gives one form of each term, and not always the same number in every language: the Italian text of Regulation 1169/2011 uses the plural where the English uses the singular. The label shows the official form; the other forms are translations that await review by native speakers, and the test output lists them per language.
 
+A term the label writes inside a sentence, such as a category or an ingredient in the list, is kept as running text: it loses the capital that starts its table cell or title, except in German, where nouns keep it, and where it starts with a place name ("Aleppo pine resin"). The label capitalises only the first letter of the list.
+
 An ingredient whose name the law defines, such as an allergen of Annex I Part A of Delegated Regulation 2019/33, an oenological substance of Table 2 of Delegated Regulation 2019/934, a raw material of Article 48a of Delegated Regulation 2019/33, or sucrose, shows the glossary's official name, ahead of the translations stored with the ingredient; every other ingredient keeps its stored translations.
 
 The tests check, in every language, each group of terms against the official text kept in [tests/ELabel.Tests/Data](tests/ELabel.Tests/Data), so a translation that drifts from the law fails the build:

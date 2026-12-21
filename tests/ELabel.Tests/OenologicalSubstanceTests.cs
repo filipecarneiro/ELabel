@@ -38,7 +38,7 @@ namespace ELabel.Tests
 
         [Theory]
         [MemberData(nameof(Terms))]
-        public void Every_language_shows_its_row_of_table_2_without_a_trailing_qualifier(string term)
+        public void Every_language_shows_its_row_of_table_2_as_running_text_without_a_trailing_qualifier(string term)
         {
             GlossaryTerm entry = Embedded.Terms[term];
 
@@ -46,7 +46,7 @@ namespace ELabel.Tests
             Assert.Equal(24, entry.Languages.Count);
             Assert.All(entry.Languages, language =>
             {
-                string row = Rows[language.Key][RowOfTerm[term]];
+                string row = RunningText.Of(Rows[language.Key][RowOfTerm[term]], language.Key, term);
                 string official = language.Value.OfficialText;
 
                 Assert.StartsWith(official, row);
@@ -61,13 +61,14 @@ namespace ELabel.Tests
         }
 
         [Theory]
-        [InlineData("Tartaric acid", "en", "Tartaric acid")]
-        [InlineData("Tartaric acid", "pt", "Ácido L-(+)-tartárico")]
-        [InlineData("Tartaric acid", "es", "Ácido tartárico")]
-        [InlineData("Dimethyldicarbonate", "pt", "Dicarbonato dimetílico")]
-        [InlineData("Malic acid", "ga", "Aigéad malach")]
+        [InlineData("Tartaric acid", "en", "tartaric acid")]
+        [InlineData("Tartaric acid", "pt", "ácido L-(+)-tartárico")]
+        [InlineData("Tartaric acid", "es", "ácido tartárico")]
+        [InlineData("Dimethyldicarbonate", "pt", "dicarbonato dimetílico")]
+        [InlineData("Malic acid", "ga", "aigéad malach")]
         [InlineData("Ascorbic acid", "en", "L ascorbic acid")]
-        [InlineData("Caramel", "en", "Plain caramel")]
+        [InlineData("Caramel", "en", "plain caramel")]
+        [InlineData("Aleppo pine resin", "en", "Aleppo pine resin")]
         [InlineData(" gum arabic ", "de", "Gummi arabicum")]
         public void An_oenological_substance_takes_the_name_table_2_gives_it(string ingredientName, string language, string official)
         {

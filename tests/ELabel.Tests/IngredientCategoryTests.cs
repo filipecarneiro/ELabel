@@ -41,7 +41,8 @@ namespace ELabel.Tests
             foreach ((string category, string officialName) in Official[language])
             {
                 string? shown = glossary.FindOfficial(category, language);
-                Assert.True(shown == officialName, $"{language} '{category}': shows '{shown}', the law says '{officialName}'");
+                string expected = RunningText.Of(officialName, language);
+                Assert.True(shown == expected, $"{language} '{category}': shows '{shown}', the law says '{officialName}'");
             }
         }
 
