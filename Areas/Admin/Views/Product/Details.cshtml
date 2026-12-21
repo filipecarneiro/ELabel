@@ -1,4 +1,5 @@
 @model ELabel.ViewModels.WineProductDetailsDto
+@inject Microsoft.Extensions.Options.IOptions<Microsoft.AspNetCore.Builder.RequestLocalizationOptions> LocalizationOptions
 
 @{
     ViewData["Title"] = "Product details";
@@ -14,6 +15,25 @@
 
     @Html.DisplayFor(model => model.QrCodeInfo)
 
+</div>
+
+<div class="mb-3">
+    <h4>PDF/A</h4>
+    <hr />
+
+    <form class="row g-2 align-items-center" method="get" asp-action="Pdf" asp-route-id="@Model?.Id">
+        <div class="col-auto">
+            <select name="culture" class="form-select" aria-label="Language of the PDF">
+                @foreach (System.Globalization.CultureInfo culture in LocalizationOptions.Value.SupportedUICultures!.OrderBy(c => c.NativeName, StringComparer.Create(System.Globalization.CultureInfo.InvariantCulture, true)))
+                {
+                    <option value="@culture.Name" selected="@(culture.Name == System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)">@System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(culture.NativeName)</option>
+                }
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-primary">Download PDF/A</button>
+        </div>
+    </form>
 </div>
 
 <partial name="_AuditableEntityPartial" />

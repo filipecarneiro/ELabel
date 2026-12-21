@@ -59,6 +59,31 @@ namespace ELabel.ImageTests
         }
 
         [Fact]
+        public async Task The_image_renders_a_label_as_pdf_a_with_its_embedded_fonts()
+        {
+            SkipWithoutImage();
+            HttpClient client = NewClient();
+            await SignInAsync(client);
+            string form = await client.GetStringAsync("/Admin/Product/Create", Token);
+
+            HttpResponseMessage created = await client.PostAsync("/Admin/Product/Create", new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["Name"] = "Image PDF",
+                ["Volume"] = "0.75",
+                ["WineInformation.Type"] = "1",
+                ["__RequestVerificationToken"] = AntiforgeryToken().Match(form).Groups[1].Value
+            }), Token);
+            string id = created.Headers.Location!.OriginalString.Split('/')[^1];
+
+            HttpResponseMessage pdf = await client.GetAsync($"/Admin/Product/Pdf/{id}?culture=el", Token);
+
+            Assert.Equal(HttpStatusCode.OK, pdf.StatusCode);
+            string content = System.Text.Encoding.Latin1.GetString(await pdf.Content.ReadAsByteArrayAsync(Token));
+            Assert.StartsWith("%PDF-", content);
+            Assert.Contains("<pdfaid:part>2</pdfaid:part>", content);
+        }
+
+        [Fact]
         public async Task The_image_is_stamped_with_a_version()
         {
             SkipWithoutImage();
@@ -91,6 +116,18 @@ namespace ELabel.ImageTests
             string logs = await _stack.AppLogsAsync();
 
             Assert.DoesNotMatch(new Regex("^(fail|crit):", RegexOptions.Multiline), logs);
+        }
+
+        private async Task SignInAsync(HttpClient client)
+        {
+            string page = await client.GetStringAsync(LoginPath, Token);
+            HttpResponseMessage login = await client.PostAsync(LoginPath, new FormUrlEncodedContent(new Dictionary<string, string>
+            {
+                ["Input.Username"] = "Admin",
+                ["Input.Password"] = _stack.AdminPassword,
+                ["__RequestVerificationToken"] = AntiforgeryToken().Match(page).Groups[1].Value
+            }), Token);
+            Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
         }
 
         private HttpClient NewClient()

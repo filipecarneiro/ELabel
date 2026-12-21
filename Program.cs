@@ -48,10 +48,13 @@ builder.Services.AddLocalization();
 // Loaded at startup so a malformed glossary stops the app before it serves a label.
 builder.Services.AddSingleton<IGlossary>(Glossary.LoadEmbedded());
 builder.Services.AddSingleton<ICountryNames>(CountryNames.LoadEmbedded());
+builder.Services.AddSingleton<IProvenancePhrases>(ProvenancePhrases.LoadEmbedded());
 builder.Services.AddControllersWithViews(IdentitySetup.RequireSignedInUser).AddViewLocalization();
 builder.Services.AddSingleton<IStringLocalizerFactory, ResourceManagerStringLocalizerFactory>();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IBaseUrlProvider, RequestBaseUrlProvider>();
+builder.Services.AddScoped<ELabel.Labels.LabelReader>();
+builder.Services.AddScoped<ELabel.Labels.LabelPdf>();
 
 builder.Services.AddRazorPages(IdentitySetup.RequireSignedInUser);
 

@@ -51,6 +51,7 @@ We believe that technology to provide non-commercial nutrition information to be
 - **Electronic Labeling**: Replacing traditional paper labels with electronic labels, promoting sustainability and reducing waste.
 - **Multilingual Support**: Ensuring labels can be displayed in multiple languages to accommodate diverse consumers within the EU.
 - **Regulatory Compliance**: Adhering to EU regulations regarding wine labeling, providing a platform that streamlines compliance for wineries.
+- **PDF/A export**: The product page of the admin downloads the label as an A4 PDF/A-2B in the language chosen, worded and laid out as the public page, for filing with a certification body such as the CVRVV.
 
 ## 📖 EU Regulations
 
@@ -186,6 +187,7 @@ The tests check, in every language, each group of terms against the official tex
 | Packaging gases particulars | Article 48a(6) of Delegated Regulation 2019/33 | [official-packaging-gases.json](tests/ELabel.Tests/Data/official-packaging-gases.json) |
 | Organic certification | Annex IV of Regulation 2018/848 | [official-organic-terms.json](tests/ELabel.Tests/Data/official-organic-terms.json) |
 | Country of origin, introduced by the title of Article 45 | Article 45 of Delegated Regulation 2019/33; country names from the [Country authority table](https://op.europa.eu/en/web/eu-vocabularies/concept-scheme/-/resource?uri=http://publications.europa.eu/resource/authority/country) of the Publications Office | [official-provenance.json](tests/ELabel.Tests/Data/official-provenance.json), [country-names.json](Resources/Countries/country-names.json) |
+| Country of origin of the main wine countries (AT, BG, DE, ES, FR, GR, HR, HU, IT, PT, RO, SI) as 'product of (…)', the country inflected as each language requires | Article 45(1)(a) of Delegated Regulation 2019/33; the notes in the file mark the Greek, Italian and Maltese articles and the English used for Irish | [provenance.json](Resources/Countries/provenance.json) |
 | Oenological substances | Annex I Part A Table 2 of Delegated Regulation 2019/934 | [official-oenological-substances.json](tests/ELabel.Tests/Data/official-oenological-substances.json) |
 | Sucrose, also shown for an ingredient named sugar | Annex II Section A of Delegated Regulation 2019/934 | [official-sucrose.json](tests/ELabel.Tests/Data/official-sucrose.json) |
 | Sparkling and liqueur wine | Annex VII Part II of Regulation 1308/2013 | [official-wine-categories.json](tests/ELabel.Tests/Data/official-wine-categories.json) |
@@ -203,3 +205,5 @@ To correct or add a translation, open a pull request that edits the glossary or 
 ## ⚖️ License
 
 Open E-Label is open-source under the MIT license. See the [LICENSE file](https://github.com/filipecarneiro/ELabel/blob/main/LICENSE.txt) for more information.
+
+The PDF export uses [QuestPDF](https://www.questpdf.com/) under its Community licence, which is free for open-source projects and for organisations with less than USD 1 million in annual gross revenue. An installation run by a larger organisation needs a QuestPDF commercial licence; see the [QuestPDF licence](https://www.questpdf.com/license/). The PDF embeds the Noto Sans and Noto Sans Mono fonts, under the [SIL Open Font License 1.1](Resources/Fonts/OFL.txt).

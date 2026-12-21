@@ -24,8 +24,7 @@ namespace ELabel.TagHelpers
         {
             output.TagName = "span";
 
-            // Allways zero decimal digits. Rounding to the nearest 1 kJ/kcal
-            string valueText = Value.ToString("N0");
+            string valueText = Localization.NutritionValues.Energy(Value, CultureInfo.CurrentCulture);
 
             string energyHtml = $"<span class='display' data-value='{Value}'>{HttpUtility.HtmlEncode(valueText)}</span>&nbsp;<span class='unit'>{Unit}</span>";
 

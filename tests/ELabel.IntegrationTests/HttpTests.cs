@@ -55,6 +55,7 @@ namespace ELabel.IntegrationTests
         [InlineData("/Admin/Product")]
         [InlineData("/Admin/Ingredient/Create")]
         [InlineData("/Admin/Product/Export")]
+        [InlineData("/Admin/Product/Pdf/00000000-0000-0000-0000-000000000001?culture=pt")]
         public async Task The_admin_needs_a_signed_in_user(string path)
         {
             HttpResponseMessage response = await NewClient().GetAsync(path, Token);
@@ -72,6 +73,37 @@ namespace ELabel.IntegrationTests
 
             Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
             Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/Admin/Product", Token)).StatusCode);
+        }
+
+        [Fact]
+        public async Task The_admin_downloads_the_label_as_pdf_a_in_the_chosen_language()
+        {
+            Product product = await AddProductAsync("HTTP-PDF-38", country: "PT");
+            HttpClient client = NewClient();
+            await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            HttpResponseMessage response = await client.GetAsync($"/Admin/Product/Pdf/{product.Id}?culture=pt", Token);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal("application/pdf", response.Content.Headers.ContentType?.MediaType);
+            Assert.Equal("HTTP-PDF-38-pt.pdf", response.Content.Headers.ContentDisposition?.FileNameStar ?? response.Content.Headers.ContentDisposition?.FileName);
+            string pdf = System.Text.Encoding.Latin1.GetString(await response.Content.ReadAsByteArrayAsync(Token));
+            Assert.StartsWith("%PDF-", pdf);
+            Assert.Contains("<pdfaid:part>2</pdfaid:part>", pdf);
+        }
+
+        [Theory]
+        [InlineData("")]
+        [InlineData("?culture=lb")]
+        public async Task A_pdf_in_a_language_the_app_does_not_offer_is_refused(string query)
+        {
+            Product product = await AddProductAsync("HTTP-PDF-39");
+            HttpClient client = NewClient();
+            await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            HttpResponseMessage response = await client.GetAsync($"/Admin/Product/Pdf/{product.Id}{query}", Token);
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         }
 
         [Fact]
@@ -239,12 +271,21 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
-        [InlineData("HTTP-PROVENANCE-31", "PT", "pl", "Wskazanie miejsca wytworzenia: Portugalia")]
+        [InlineData("HTTP-PROVENANCE-31", "PT", "pl", "produkt Portugalii")]
+        [InlineData("HTTP-PROVENANCE-33", "PT", "bg", "продукт от Португалия")]
+        [InlineData("HTTP-PROVENANCE-35", "ES", "fr", "produit d'Espagne")]
+        [InlineData("HTTP-PROVENANCE-36", "PT", "pt", "produto de Portugal")]
+        public async Task A_wine_country_is_written_with_the_product_of_term_of_article_45(string sku, string country, string language, string provenance) =>
+            await AssertProvenanceAsync(sku, country, language, provenance);
+
+        [Theory]
         [InlineData("HTTP-PROVENANCE-32", "ZA", "de", "Angabe der Herkunft: Südafrika")]
-        [InlineData("HTTP-PROVENANCE-33", "PT", "bg", "Обозначение на мястото на произход: Португалия")]
         [InlineData("HTTP-PROVENANCE-34", "XK", "en", "Indication of provenance: XK")]
-        [InlineData("HTTP-PROVENANCE-35", "ES", "fr", "Indication de la provenance\u00A0: Espagne")]
-        public async Task The_country_of_origin_is_named_after_the_title_of_article_45(string sku, string country, string language, string provenance)
+        [InlineData("HTTP-PROVENANCE-37", "US", "fr", "Indication de la provenance\u00A0: États-Unis")]
+        public async Task Another_country_is_named_after_the_title_of_article_45(string sku, string country, string language, string provenance) =>
+            await AssertProvenanceAsync(sku, country, language, provenance);
+
+        private async Task AssertProvenanceAsync(string sku, string country, string language, string provenance)
         {
             await AddProductAsync(sku, country: country);
             HttpRequestMessage request = new(HttpMethod.Get, $"/l/{sku}");

@@ -1,12 +1,8 @@
 using ELabel.Data;
-using ELabel.Extensions;
-using ELabel.Mappings;
-using ELabel.Models;
+using ELabel.Labels;
 using ELabel.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 
 namespace ELabel.Controllers
 {
@@ -14,14 +10,12 @@ namespace ELabel.Controllers
     public class LabelController : Controller
     {
         private readonly ApplicationDbContext _context;
-        private readonly Producer _producer;
-        private readonly IBaseUrlProvider _baseUrlProvider;
+        private readonly LabelReader _labelReader;
 
-        public LabelController(ApplicationDbContext context, IOptions<Producer> producerConfiguration, IBaseUrlProvider baseUrlProvider)
+        public LabelController(ApplicationDbContext context, LabelReader labelReader)
         {
             _context = context;
-            _producer = producerConfiguration.Value;
-            _baseUrlProvider = baseUrlProvider;
+            _labelReader = labelReader;
         }
 
         // GET: l/code
@@ -40,7 +34,7 @@ namespace ELabel.Controllers
                 return NotFound();
             }
 
-            LabelDto? labelDto = await GetLabelAsync(id.Value);
+            LabelDto? labelDto = (await _labelReader.ReadAsync(id.Value, HttpContext.RequestAborted))?.Label;
 
             if (labelDto == null)
             {
@@ -54,35 +48,5 @@ namespace ELabel.Controllers
 
             return View(labelDto);
         }
-
-        private async Task<LabelDto?> GetLabelAsync(Guid id)
-        {
-            var product = await _context.Product
-                            .Include(p => p.Images.OrderBy(i => i.Width))
-                            .Include(p => p.ProductIngredients.OrderBy(pi => pi.Order))
-                            .ThenInclude(pi => pi.Ingredient)
-                            .AsSplitQuery()
-                            .AsNoTracking()
-                            .FirstOrDefaultAsync(m => m.Id == id);
-
-            if (product == null)
-            {
-                return null;
-            }
-
-            LabelDto labelDto = product.ToLabelDto();
-
-            if (labelDto.FoodBusinessOperator != null && String.IsNullOrWhiteSpace(labelDto.FoodBusinessOperator.Name))
-            {
-                labelDto.FoodBusinessOperator.Name = _producer.Name;
-            }
-
-            string baseUrl = _baseUrlProvider.GetBaseUrl();
-            labelDto.LabelUrl = product.GetAbsoluteLabelUrl(baseUrl, false, false);
-            labelDto.ShareImageUrl = baseUrl + "/img/icon.png";
-
-            return labelDto;
-        }
-
     }
 }

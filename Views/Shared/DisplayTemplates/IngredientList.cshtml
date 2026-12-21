@@ -1,117 +1,50 @@
 @model List<ProductIngredientDto>
+@using ELabel.Localization
 @using Microsoft.Extensions.Options
 @inject IHtmlLocalizer<SharedResource> Localizer
 @inject IOptions<Producer> Producer
-@inject ELabel.Localization.IGlossary Glossary
+@inject IGlossary Glossary
 
 @{
-    IngredientListForCategoryFormat ingredientListForCategoryFormat = Producer.Value.IngredientListFormat;
-    string ingredientListForCategoryFormatStart, ingredientListForCategoryFormatSeparator, ingredientListForCategoryFormatEnd;
-
-    switch (ingredientListForCategoryFormat)
-    {
-        default:
-        case IngredientListForCategoryFormat.Parentheses:
-            ingredientListForCategoryFormatStart = " (";
-            ingredientListForCategoryFormatSeparator = ", ";
-            ingredientListForCategoryFormatEnd = ")";
-            break;
-        case IngredientListForCategoryFormat.Colon:
-            ingredientListForCategoryFormatStart = ELabel.Localization.Punctuation.Colon(System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName);
-            ingredientListForCategoryFormatSeparator = ", ";
-            ingredientListForCategoryFormatEnd = "";
-            break;
-        case IngredientListForCategoryFormat.ENumber:
-            ingredientListForCategoryFormatStart = " ";
-            ingredientListForCategoryFormatSeparator = " ";
-            ingredientListForCategoryFormatEnd = "";
-            break;
-    }
-
-    var query = Model.GroupBy(pi => pi.Ingredient?.Category)
-                     .Select(group => new
-                     {
-                         Category = group.Key,
-                         MinOrder = group.Min(pi => pi.Order),
-                         Ingredients = group.OrderBy(pi => pi.Order).Select(pi => pi.Ingredient).ToList()
-                     })
-                     .OrderBy(g => g.MinOrder)
-                     .ToList();
-
-    bool parenthesesOpend = false;
+    string language = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
+    IngredientListForCategoryFormat format = Producer.Value.IngredientListFormat;
+    (string start, string separator, string end) = IngredientListText.Delimiters(format, language);
+    IReadOnlyList<IngredientListGroup> groups = IngredientListText.Compose(Model, format, Glossary, name => Localizer[name].Value, language);
 
     @Html.Raw("<p class='ingredient-list first-letter-upper'>");
 
-    @foreach(var group in query)
+    @for (int g = 0; g < groups.Count; g++)
     {
+        IngredientListGroup group = groups[g];
+
         @Html.Raw("<span class='category-group'>");
 
-        IngredientCategory? category = group.Category;
-
-        if(category!= null && category != IngredientCategory.RawMaterial && category != IngredientCategory.Other)
+        if (group.Category is not null)
         {
-            // The display name keys the glossary, which holds the official wording; a retired category is only in SharedResource.resx.
-            string categoryName = EnumHelper.GetDisplayName(category) ?? "";
-            string localizedCategoryName = Glossary.FindOfficial(categoryName, System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName)
-                                           ?? Localizer[categoryName].Value;
-
-            // Start category item
-            @Html.Raw($"<span class='category'>{localizedCategoryName}</span>");
-
-            // Start ingredients in category list
-            @Html.Raw(ingredientListForCategoryFormatStart);
-            parenthesesOpend = true;
+            @Html.Raw($"<span class='category'>{group.Category}</span>");
+            @Html.Raw(start);
         }
 
-        @foreach (IngredientDto? ingredient in group.Ingredients)
+        @for (int i = 0; i < group.Ingredients.Count; i++)
         {
-            if(ingredient != null)
+            IngredientListItem ingredient = group.Ingredients[i];
+
+            @Html.Raw($"<span class='ingredient{(ingredient.Allergen ? " fw-bold" : "")}'>{ingredient.Text}</span>");
+
+            if (i < group.Ingredients.Count - 1)
             {
-                string ingredientText;
-
-                if (ingredientListForCategoryFormat == IngredientListForCategoryFormat.ENumber && ingredient.ENumber != null)
-                {
-                    ingredientText = $"E{ingredient.ENumber}";
-                }
-                else
-                {
-                    // The law's name wins over the producer's translation; the database and then the resx name every other ingredient.
-                    string language = System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
-                    string? localizedName = ELabel.Localization.IngredientNames.FindIngredientName(Glossary, ingredient.Name, language)
-                                            ?? ingredient.LocalizableStrings.GetLocalized(language);
-
-                    ingredientText = String.IsNullOrEmpty(localizedName) ? Localizer[ingredient.Name].Value : localizedName;
-                }
-
-                string ingredientSpan = $"<span class='ingredient{(ingredient.Allergen ? " fw-bold" : "")}'>{ingredientText}</span>";
-                    
-                @Html.Raw(ingredientSpan);
-
-                if (ingredient != group.Ingredients.Last())
-                {
-                    @Html.Raw(ingredientListForCategoryFormatSeparator);
-                }
+                @Html.Raw(separator);
             }
         }
 
-        // End ingredients in category list
-        @if (parenthesesOpend)
+        @if (group.Category is not null)
         {
-            @Html.Raw(ingredientListForCategoryFormatEnd);
-            parenthesesOpend = false;
+            @Html.Raw(end);
         }
 
-        // End category item
         @Html.Raw("</span>");
 
-        @if (group != query.Last())
-        {
-            @Html.Raw(", ");
-        }
-        else
-        {
-            @Html.Raw(".");
-        }
+        @Html.Raw(g < groups.Count - 1 ? ", " : ".");
     }
 
     @Html.Raw("</p>");

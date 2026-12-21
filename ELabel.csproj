@@ -32,6 +32,9 @@
     <EmbeddedResource Include="Resources/Glossary/glossary.json" LogicalName="ELabel.Glossary.json" />
     <Content Remove="Resources/Countries/country-names.json" />
     <EmbeddedResource Include="Resources/Countries/country-names.json" LogicalName="ELabel.CountryNames.json" />
+    <Content Remove="Resources/Countries/provenance.json" />
+    <EmbeddedResource Include="Resources/Countries/provenance.json" LogicalName="ELabel.ProvenancePhrases.json" />
+    <EmbeddedResource Include="Resources/Fonts/*.ttf" LogicalName="ELabel.Fonts.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
@@ -47,6 +50,7 @@
     <!-- Visual Studio scaffolding only. ExcludeAssets="runtime" would break the per-architecture restore of the Docker image. -->
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" Condition="'$(Configuration)' == 'Debug'" />
     <PackageReference Include="Net.Codecrete.QrCodeGenerator" Version="3.2.1" />
+    <PackageReference Include="QuestPDF" Version="2026.9.2" />
     <PackageReference Include="SkiaSharp" Version="4.159.0" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
   </ItemGroup>

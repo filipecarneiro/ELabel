@@ -38,58 +38,7 @@ namespace ELabel.TagHelpers
         {
             output.TagName = "span";
 
-            // High value infered from EU Tolerance summary table
-            float highValue = float.MaxValue;
-
-            if (MaxDecimals == 1)
-                highValue = 10;
-            else if (MaxDecimals >= 2)
-                highValue = 1;
-
-            ValueRange valueRange;
-            short decimals;
-
-            if (Value <= 0)
-            {
-                valueRange = ValueRange.Zero;
-                decimals = 0;
-            }
-            else if (Value > 0 && Value <= Tolerance)
-            {
-                valueRange = ValueRange.Low;
-                decimals = MaxDecimals;
-            }
-            else if (Value > Tolerance && Value < highValue)
-            {
-                valueRange = ValueRange.Normal;
-                decimals = MaxDecimals;
-            }
-            else // Value >= highValue
-            {
-                valueRange = ValueRange.High;
-                decimals = (short)(MaxDecimals > 0 ? MaxDecimals - 1 : 0);
-            }
-
-            CultureInfo currentCultureInfo = (CultureInfo)CultureInfo.CurrentCulture.Clone();
-            NumberFormatInfo numberFormatInfo = currentCultureInfo.NumberFormat;
-
-            numberFormatInfo.NumberDecimalDigits = decimals;
-
-            string valueText;
-            switch (valueRange)
-            {
-                case ValueRange.Zero:
-                    valueText = "0";
-                    break;
-                case ValueRange.Low:
-                    valueText = "< " + Tolerance.ToString("N", numberFormatInfo);
-                    break;
-                default:
-                case ValueRange.Normal:
-                case ValueRange.High:
-                    valueText = Value.ToString("N", numberFormatInfo);
-                    break;
-            }
+            (string valueText, ValueRange valueRange) = Localization.NutritionValues.Nutrient(Value, Tolerance, MaxDecimals, CultureInfo.CurrentCulture);
 
             string nutrientHtml = $"<span class='display' data-value='{Value}' data-value-range='{valueRange.ToString().ToLower()}'>{HttpUtility.HtmlEncode(valueText)}</span>&nbsp;<span class='unit'>{Unit}</span>";
 

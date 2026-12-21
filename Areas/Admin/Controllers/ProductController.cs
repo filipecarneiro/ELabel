@@ -1,5 +1,6 @@
 using ELabel.Data;
 using ELabel.Extensions;
+using ELabel.Labels;
 using ELabel.Mappings;
 using ELabel.Models;
 using ELabel.ViewModels;
@@ -196,6 +197,28 @@ namespace ELabel.Areas.Admin.Controllers
             }
 
             return Redirect(url);
+        }
+
+        // GET: Product/Pdf/5?culture=pt
+        public async Task<IActionResult> Pdf(Guid id, string? culture, [FromServices] LabelReader labelReader, [FromServices] LabelPdf labelPdf, [FromServices] IOptions<RequestLocalizationOptions> localization)
+        {
+            System.Globalization.CultureInfo? language = localization.Value.SupportedUICultures?.FirstOrDefault(c => c.Name == culture);
+
+            if (language == null)
+            {
+                return BadRequest();
+            }
+
+            LabelRead? label = await labelReader.ReadAsync(id, HttpContext.RequestAborted);
+
+            if (label == null)
+            {
+                return NotFound();
+            }
+
+            string name = label.Label.Logistics?.Sku ?? label.Label.Id.ToString();
+
+            return File(labelPdf.Render(label, language), "application/pdf", $"{name}-{language.Name}.pdf");
         }
 
         // GET: Product/Create
