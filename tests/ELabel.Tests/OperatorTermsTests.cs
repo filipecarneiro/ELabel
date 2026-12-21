@@ -59,6 +59,24 @@ namespace ELabel.Tests
             Assert.Equal(official, Embedded.GetOfficial(OperatorTerms.GlossaryTerms(type).Single(), language));
         }
 
+        [Theory]
+        [InlineData("en", "produced", "bottled by")]
+        [InlineData("cs", "vyrobeno", "plněno v")]
+        [InlineData("fi", "tuottanut", "pullottanut")]
+        [InlineData("sk", "vyrába", "do fliaš plní")]
+        public void A_producer_who_bottles_shares_the_last_word_both_indications_end_with(string language, string first, string second)
+        {
+            string[] indications = [.. OperatorTerms.GlossaryTerms(FoodBusinessOperatorType.ProducerAndBottler).Select(term => Embedded.GetOfficial(term, language))];
+
+            Assert.Equal([first, second], OperatorTerms.ShareLastWord(indications));
+        }
+
+        [Fact]
+        public void One_indication_is_left_as_it_is()
+        {
+            Assert.Equal(["bottled by"], OperatorTerms.ShareLastWord(["bottled by"]));
+        }
+
         private static Article46 ReadArticle()
         {
             string path = Path.Combine(PipelineTests.RepositoryRoot(), "tests", "ELabel.Tests", "Data", "official-operators.json");

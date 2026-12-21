@@ -281,8 +281,9 @@ namespace ELabel.IntegrationTests
 
         [Theory]
         [InlineData("pt", FoodBusinessOperatorType.Bottler, "engarrafado por")]
-        [InlineData("pt", FoodBusinessOperatorType.ProducerAndBottler, "produzido por e engarrafado por")]
-        [InlineData("de", FoodBusinessOperatorType.ProducerAndBottler, "hergestellt von und abgefüllt von")]
+        [InlineData("pt", FoodBusinessOperatorType.ProducerAndBottler, "produzido e engarrafado por")]
+        [InlineData("de", FoodBusinessOperatorType.ProducerAndBottler, "hergestellt und abgefüllt von")]
+        [InlineData("fi", FoodBusinessOperatorType.ProducerAndBottler, "tuottanut ja pullottanut")]
         [InlineData("en", FoodBusinessOperatorType.Importer, "imported by")]
         public async Task The_operator_is_introduced_as_article_46_words_it(string language, FoodBusinessOperatorType type, string indication)
         {

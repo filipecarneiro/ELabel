@@ -19,5 +19,21 @@ namespace ELabel.Localization
                 FoodBusinessOperatorType.ProducerAndBottler => ["produced by", "bottled by"],
                 _ => [],
             };
+
+        /// <summary>The indications with the last word they all share kept only on the last one, as in "produced and bottled by".</summary>
+        public static IReadOnlyList<string> ShareLastWord(IReadOnlyList<string> indications)
+        {
+            if (indications.Count < 2 || indications.Any(indication => !indication.Contains(' ')))
+                return indications;
+
+            string last = LastWord(indications[0]);
+
+            if (indications.Any(indication => LastWord(indication) != last))
+                return indications;
+
+            return [.. indications.SkipLast(1).Select(indication => indication[..^last.Length].TrimEnd()), indications[^1]];
+        }
+
+        private static string LastWord(string indication) => indication[(indication.LastIndexOf(' ') + 1)..];
     }
 }

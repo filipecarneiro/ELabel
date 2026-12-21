@@ -136,10 +136,10 @@
 
             @if (Model.FoodBusinessOperator.Type != 0)
             {
-                string[] indications = OperatorTerms.GlossaryTerms(Model.FoodBusinessOperator.Type)
-                    .Select(term => Glossary.GetOfficial(term, CultureInfo.CurrentCulture.TwoLetterISOLanguageName)).ToArray();
+                IReadOnlyList<string> indications = OperatorTerms.ShareLastWord(OperatorTerms.GlossaryTerms(Model.FoodBusinessOperator.Type)
+                    .Select(term => Glossary.GetOfficial(term, CultureInfo.CurrentCulture.TwoLetterISOLanguageName)).ToArray());
                 @* The law gives each indication, not their grouping, so only the conjunction is a translation. *@
-                @if (indications.Length == 2)
+                @if (indications.Count == 2)
                 {
                     <h3 class="fs-4 first-letter-upper">@Localizer["{0} and {1}", indications[0], indications[1]]</h3>
                 }
