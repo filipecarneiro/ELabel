@@ -8,10 +8,16 @@
         @Html.DisplayFor(model => model.Vintage)
     </dd>
     <dt class="col-sm-2 mb-2">
-        @Html.DisplayNameFor(model => model.Type)
+        @Html.DisplayNameFor(model => model.Category)
     </dt>
     <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.Type)
+        @Html.DisplayFor(model => model.Category)
+    </dd>
+    <dt class="col-sm-2 mb-2">
+        @Html.DisplayNameFor(model => model.Colour)
+    </dt>
+    <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.Colour)
     </dd>
     <dt class="col-sm-2 mb-2">
         @Html.DisplayNameFor(model => model.SugarContent)
@@ -31,4 +37,25 @@
     <dd class="col-sm-10">
         @Html.DisplayFor(model => model.Alcohol)
     </dd>
+    <dt class="col-sm-2 mb-2">
+        @Html.DisplayNameFor(model => model.Dealcoholisation)
+    </dt>
+    <dd class="col-sm-10">
+        @Html.DisplayFor(model => model.Dealcoholisation)
+    </dd>
+    @if (Model.Dealcoholisation == Dealcoholisation.PartiallyDealcoholised)
+    {
+        <dt class="col-sm-2 mb-2">
+            @Html.DisplayNameFor(model => model.GrowingZone)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.GrowingZone)
+        </dd>
+        <dt class="col-sm-2 mb-2">
+            @Html.DisplayNameFor(model => model.ProtectedIndication)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ProtectedIndication)
+        </dd>
+    }
 </dl>

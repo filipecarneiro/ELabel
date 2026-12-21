@@ -2,8 +2,13 @@ using ELabel.Data;
 using ELabel.Middleware;
 using ELabel.Models;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System.Net;
 using System.Text.RegularExpressions;
@@ -584,37 +589,111 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
-        [InlineData("de", WineType.Sparkling, "mild")]
-        [InlineData("de", WineType.White, "süß")]
-        [InlineData("pt", WineType.Sparkling, "doce")]
-        [InlineData("en", WineType.White, "sweet")]
-        public async Task The_label_names_the_sugar_content_as_annex_iii_does_for_its_wine(string language, WineType type, string sweet)
+        [InlineData("de", WineCategory.SparklingWine, "mild")]
+        [InlineData("de", WineCategory.Wine, "süß")]
+        [InlineData("pt", WineCategory.AeratedSparklingWine, "doce")]
+        [InlineData("en", WineCategory.Wine, "sweet")]
+        public async Task The_label_names_the_sugar_content_as_annex_iii_does_for_its_wine(string language, WineCategory category, string sweet)
         {
-            string sku = $"HTTP-SUGAR-{(int)type}-24";
-            await AddProductAsync(sku, new WineInformation { Type = type, SugarContent = WineSugarContent.Sweet });
-            HttpRequestMessage request = new(HttpMethod.Get, $"/l/{sku}");
-            request.Headers.AcceptLanguage.ParseAdd(language);
+            string sku = $"HTTP-SUGAR-{(int)category}-24";
+            await AddProductAsync(sku, new WineInformation { Category = category, SugarContent = WineSugarContent.Sweet });
 
-            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+            string page = await LabelPageAsync(sku, language);
 
             Assert.Matches($@"<div class=""p-2 first-letter-upper"">\s*{Regex.Escape(sweet)}\s*</div>", page);
         }
 
         [Theory]
-        [InlineData("de", WineType.Fortified, "Likörwein")]
-        [InlineData("pt", WineType.Sparkling, "Vinho espumante natural")]
-        [InlineData("pt", WineType.White, "Vinho branco")]
-        [InlineData("en", WineType.Sparkling, "Sparkling wine")]
-        public async Task The_label_names_a_wine_category_as_annex_vii_does(string language, WineType type, string name)
+        [InlineData("de", WineCategory.LiqueurWine, "Likörwein")]
+        [InlineData("pt", WineCategory.SparklingWine, "Vinho espumante natural")]
+        [InlineData("pt", WineCategory.SemiSparklingWine, "Vinho frisante natural")]
+        [InlineData("en", WineCategory.WineOfOverripeGrapes, "Wine of overripe grapes")]
+        public async Task The_label_names_a_wine_category_as_annex_vii_does(string language, WineCategory category, string name)
         {
-            string sku = $"HTTP-CATEGORY-{(int)type}-24";
-            await AddProductAsync(sku, new WineInformation { Type = type });
+            string sku = $"HTTP-CATEGORY-{(int)category}-24";
+            await AddProductAsync(sku, new WineInformation { Category = category });
+
+            string page = await LabelPageAsync(sku, language);
+
+            Assert.Matches($@"<div class=""p-2"">\s*{Regex.Escape(name)}\s*</div>", page);
+        }
+
+        [Theory]
+        [InlineData("pt", "Vinho", "desalcoolizado", "Branco")]
+        [InlineData("en", "Wine", "de-alcoholised", "White")]
+        [InlineData("de", "Wein", "entalkoholisierter", "Weiß")]
+        public async Task A_de_alcoholised_wine_shows_its_term_and_colour_each_on_its_own(string language, string category, string term, string colour)
+        {
+            const string sku = "HTTP-DEALC-24";
+            await AddProductAsync(sku, new WineInformation { Category = WineCategory.Wine, Colour = WineColour.White, Dealcoholisation = Dealcoholisation.Dealcoholised, Alcohol = 0f });
+
+            string page = await LabelPageAsync(sku, language);
+
+            Assert.Matches($@"<div class=""p-2"">\s*{Regex.Escape(category)}\s*</div>\s*<div class=""p-2 first-letter-upper"">\s*{Regex.Escape(term)}\s*</div>\s*<div class=""p-2"">\s*{Regex.Escape(colour)}\s*</div>", page);
+        }
+
+        [Fact]
+        public async Task The_migration_turns_each_old_type_into_a_category_and_a_colour()
+        {
+            using IServiceScope scope = _factory.Services.CreateScope();
+            string connectionString = scope.ServiceProvider.GetRequiredService<IConfiguration>().GetConnectionString("DefaultConnection")!.Replace("Database=elabel", "Database=elabel_wine_type");
+            DbContextOptions<ApplicationDbContext> options = new DbContextOptionsBuilder<ApplicationDbContext>().UseSqlServer(connectionString).Options;
+            await using ApplicationDbContext context = new(options, new HttpContextAccessor());
+            IMigrator migrator = context.GetService<IMigrator>();
+            await context.Database.EnsureDeletedAsync(Token);
+            await migrator.MigrateAsync("20261220164624_RestrictIngredientDelete", Token);
+
+            for (int type = 1; type <= 6; type++)
+                await InsertOldProductAsync(context, type);
+            await InsertOldProductAsync(context, null);
+            await migrator.MigrateAsync(cancellationToken: Token);
+
+            List<(int? Type, int? Category, int? Colour)> rows = [.. (await context.Database
+                .SqlQueryRaw<MigratedWine>("SELECT Name, WineCategory AS Category, WineColour AS Colour FROM Product")
+                .ToListAsync(Token))
+                .Select(row => (row.Name == "none" ? (int?)null : int.Parse(row.Name), row.Category, row.Colour))
+                .OrderBy(row => row.Item1)];
+
+            Assert.Equal<(int?, int?, int?)>([(null, null, null), (1, 1, 1), (2, 1, 2), (3, 1, 3), (4, 4, null), (5, 3, null), (6, 1, 4)], rows);
+            await context.Database.EnsureDeletedAsync(Token);
+        }
+
+        // Fills every column the old table requires with a neutral value, so the test does not repeat its schema.
+        private async Task InsertOldProductAsync(ApplicationDbContext context, int? type)
+        {
+            List<RequiredColumn> columns = await context.Database.SqlQueryRaw<RequiredColumn>(
+                "SELECT COLUMN_NAME AS Name, DATA_TYPE AS Type FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'Product' AND IS_NULLABLE = 'NO' AND COLUMN_DEFAULT IS NULL")
+                .ToListAsync(Token);
+            Dictionary<string, object> values = columns.Where(column => column.Name != "Name").ToDictionary(column => column.Name, column => column.Type switch
+            {
+                "uniqueidentifier" => (object)Guid.NewGuid(),
+                "datetime2" or "datetime" => DateTime.UtcNow,
+                "nvarchar" or "varchar" => "x",
+                "bit" => false,
+                "real" or "float" => 0f,
+                _ => 0,
+            });
+            values["Name"] = type?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "none";
+            if (type is not null)
+                values["WineType"] = type;
+
+            string names = string.Join(", ", values.Keys.Select(name => $"[{name}]"));
+            string parameters = string.Join(", ", values.Keys.Select((_, index) => $"{{{index}}}"));
+            // The names come from the schema and every value is a parameter.
+            string insert = $"INSERT INTO Product ({names}) VALUES ({parameters})";
+            await context.Database.ExecuteSqlRawAsync(insert, values.Values, Token);
+        }
+
+        private sealed record RequiredColumn(string Name, string Type);
+
+        private sealed record MigratedWine(string Name, int? Category, int? Colour);
+
+        private async Task<string> LabelPageAsync(string sku, string language)
+        {
             HttpRequestMessage request = new(HttpMethod.Get, $"/l/{sku}");
             request.Headers.AcceptLanguage.ParseAdd(language);
 
-            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
-
-            Assert.Matches($@"<div class=""p-2"">\s*{Regex.Escape(name)}\s*</div>", page);
+            return System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
         }
 
         [Theory]

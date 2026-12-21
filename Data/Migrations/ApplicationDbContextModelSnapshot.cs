@@ -664,13 +664,29 @@ namespace ELabel.Data.Migrations
                                 .HasColumnType("nvarchar(100)")
                                 .HasColumnName("WineAppellation");
 
+                            b1.Property<int?>("Category")
+                                .HasColumnType("int")
+                                .HasColumnName("WineCategory");
+
+                            b1.Property<int?>("Colour")
+                                .HasColumnType("int")
+                                .HasColumnName("WineColour");
+
+                            b1.Property<int>("Dealcoholisation")
+                                .HasColumnType("int")
+                                .HasColumnName("WineDealcoholisation");
+
+                            b1.Property<int?>("GrowingZone")
+                                .HasColumnType("int")
+                                .HasColumnName("WineGrowingZone");
+
+                            b1.Property<bool>("ProtectedIndication")
+                                .HasColumnType("bit")
+                                .HasColumnName("WineProtectedIndication");
+
                             b1.Property<int?>("SugarContent")
                                 .HasColumnType("int")
                                 .HasColumnName("WineSugarContent");
-
-                            b1.Property<int?>("Type")
-                                .HasColumnType("int")
-                                .HasColumnName("WineType");
 
                             b1.Property<int?>("Vintage")
                                 .HasColumnType("int")

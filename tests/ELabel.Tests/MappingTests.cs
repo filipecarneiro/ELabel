@@ -155,7 +155,7 @@ namespace ELabel.Tests
                 Volume = 0.75f,
                 Weight = 1.2f,
                 Kind = ProductKind.Wine,
-                WineInformation = new WineInformation { Vintage = 2025, Type = WineType.White, Appellation = "Vinho Verde", Alcohol = 12.5f },
+                WineInformation = new WineInformation { Vintage = 2025, Category = WineCategory.Wine, Colour = WineColour.White, Appellation = "Vinho Verde", Alcohol = 12.5f },
                 PackagingGases = PackagingGases.BottledInAProtectiveAtmosphere,
                 NutritionInformation = new NutritionInformation(),
                 ResponsibleConsumption = new ResponsibleConsumption(),

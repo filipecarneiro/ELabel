@@ -106,25 +106,25 @@
 		<value>Odprtokodna rešitev za elektronske etikete</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange wine" xml:space="preserve">
-		<value>Oranžno vino</value>
-		<comment>WineType</comment>
+	<data name="Orange" xml:space="preserve">
+		<value>Oranžno</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Strani ni bilo mogoče najti</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red wine" xml:space="preserve">
-		<value>Rdeče vino</value>
-		<comment>WineType</comment>
+	<data name="Red" xml:space="preserve">
+		<value>Rdeče</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Odgovorna poraba</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Rosé wine" xml:space="preserve">
-		<value>Vino rosé</value>
-		<comment>WineType</comment>
+	<data name="Rosé" xml:space="preserve">
+		<value>Rosé</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Izberite jezik</value>
@@ -162,8 +162,8 @@
 		<value>Smernice za dostopnost spletnih vsebin (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White wine" xml:space="preserve">
-		<value>Belo vino</value>
-		<comment>WineType</comment>
+	<data name="White" xml:space="preserve">
+		<value>Belo</value>
+		<comment>WineColour</comment>
 	</data>
 </root>

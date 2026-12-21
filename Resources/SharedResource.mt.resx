@@ -106,25 +106,25 @@
 		<value>Soluzzjoni open-source għal tikketti elettroniċi</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange wine" xml:space="preserve">
-		<value>Inbid oranġjo</value>
-		<comment>WineType</comment>
+	<data name="Orange" xml:space="preserve">
+		<value>Oranġjo</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Paġna mhux misjuba</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red wine" xml:space="preserve">
-		<value>Inbid aħmar</value>
-		<comment>WineType</comment>
+	<data name="Red" xml:space="preserve">
+		<value>Aħmar</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Konsum responsabbli</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Rosé wine" xml:space="preserve">
-		<value>Inbid rosé</value>
-		<comment>WineType</comment>
+	<data name="Rosé" xml:space="preserve">
+		<value>Rosé</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Agħżel il-lingwa</value>
@@ -162,8 +162,8 @@
 		<value>Linji Gwida dwar l-Aċċessibilità tal-Kontenut tal-Web (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White wine" xml:space="preserve">
-		<value>Inbid abjad</value>
-		<comment>WineType</comment>
+	<data name="White" xml:space="preserve">
+		<value>Abjad</value>
+		<comment>WineColour</comment>
 	</data>
 </root>

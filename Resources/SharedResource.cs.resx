@@ -106,25 +106,25 @@
 		<value>Open-source řešení pro elektronické etikety</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange wine" xml:space="preserve">
-		<value>Oranžové víno</value>
-		<comment>WineType</comment>
+	<data name="Orange" xml:space="preserve">
+		<value>Oranžové</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Stránka nenalezena</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red wine" xml:space="preserve">
-		<value>Červené víno</value>
-		<comment>WineType</comment>
+	<data name="Red" xml:space="preserve">
+		<value>Červené</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Odpovědná spotřeba</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Rosé wine" xml:space="preserve">
-		<value>Růžové víno</value>
-		<comment>WineType</comment>
+	<data name="Rosé" xml:space="preserve">
+		<value>Růžové</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Vybrat jazyk</value>
@@ -162,8 +162,8 @@
 		<value>Pokyny pro přístupnost webového obsahu (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White wine" xml:space="preserve">
-		<value>Bílé víno</value>
-		<comment>WineType</comment>
+	<data name="White" xml:space="preserve">
+		<value>Bílé</value>
+		<comment>WineColour</comment>
 	</data>
 </root>

@@ -51,25 +51,39 @@ namespace ELabel.Tests
         }
 
         [Theory]
-        [InlineData(WineSugarContent.Dry, WineType.Sparkling, "dry (sparkling wine)")]
-        [InlineData(WineSugarContent.Dry, WineType.Red, "dry")]
+        [InlineData(WineSugarContent.Dry, WineCategory.SparklingWine, "dry (sparkling wine)")]
+        [InlineData(WineSugarContent.Dry, WineCategory.AeratedSparklingWine, "dry (sparkling wine)")]
+        [InlineData(WineSugarContent.Dry, WineCategory.SemiSparklingWine, "dry")]
+        [InlineData(WineSugarContent.Dry, WineCategory.Wine, "dry")]
         [InlineData(WineSugarContent.Dry, null, "dry")]
-        [InlineData(WineSugarContent.Sweet, WineType.Sparkling, "sweet (sparkling wine)")]
-        [InlineData(WineSugarContent.Brut, WineType.White, "brut")]
-        [InlineData(WineSugarContent.MediumSweet, WineType.Sparkling, "medium sweet")]
-        public void The_wine_type_picks_the_part_of_annex_iii(WineSugarContent sugarContent, WineType? type, string term)
+        [InlineData(WineSugarContent.Sweet, WineCategory.QualityAromaticSparklingWine, "sweet (sparkling wine)")]
+        [InlineData(WineSugarContent.Brut, WineCategory.Wine, "brut")]
+        [InlineData(WineSugarContent.MediumSweet, WineCategory.QualitySparklingWine, "medium sweet")]
+        public void The_category_picks_the_part_of_annex_iii(WineSugarContent sugarContent, WineCategory? category, string term)
         {
-            Assert.Equal(term, SugarContentTerms.GlossaryTerm(sugarContent, type));
+            Assert.Equal(term, SugarContentTerms.GlossaryTerm(sugarContent, category));
+        }
+
+        [Theory]
+        [InlineData(WineCategory.SparklingWine, true)]
+        [InlineData(WineCategory.QualitySparklingWine, true)]
+        [InlineData(WineCategory.QualityAromaticSparklingWine, true)]
+        [InlineData(WineCategory.AeratedSparklingWine, true)]
+        [InlineData(WineCategory.SemiSparklingWine, false)]
+        [InlineData(WineCategory.LiqueurWine, false)]
+        public void Only_the_sparkling_wines_of_article_119_1_g_take_part_a(WineCategory category, bool sparkling)
+        {
+            Assert.Equal(sparkling, SugarContentTerms.IsSparkling(category));
         }
 
         [Fact]
         public void Every_sugar_content_of_every_wine_has_a_term_in_the_glossary()
         {
-            IEnumerable<WineType?> types = [null, .. Enum.GetValues<WineType>().Cast<WineType?>()];
+            IEnumerable<WineCategory?> categories = [null, .. Enum.GetValues<WineCategory>().Cast<WineCategory?>()];
 
             foreach (WineSugarContent sugarContent in Enum.GetValues<WineSugarContent>())
-                foreach (WineType? type in types)
-                    Assert.Contains(SugarContentTerms.GlossaryTerm(sugarContent, type), (IDictionary<string, GlossaryTerm>)Embedded.Terms.ToDictionary());
+                foreach (WineCategory? category in categories)
+                    Assert.Contains(SugarContentTerms.GlossaryTerm(sugarContent, category), (IDictionary<string, GlossaryTerm>)Embedded.Terms.ToDictionary());
         }
 
         [Fact]

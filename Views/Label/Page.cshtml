@@ -45,20 +45,32 @@
 @if (Model.WineInformation is not null || Model.Volume is not null)
 {
     <div class="d-flex justify-content-center mb-3">
-        @if (Model.WineInformation is not null && Model.WineInformation.Type is not null)
+        @if (Model.WineInformation is not null && Model.WineInformation.Category is not null)
         {
             <div class="p-2">
-                @* A category of Annex VII Part II of 1308/2013 takes its legal name; a colour stays a translation. *@
-                @(WineCategoryTerms.GlossaryTerm(Model.WineInformation.Type.Value) is string category
-                    ? Glossary.GetOfficial(category, CultureInfo.CurrentCulture.TwoLetterISOLanguageName)
-                    : Localizer[EnumHelper.GetDisplayDescription(Model.WineInformation.Type)!].Value)
+                @Glossary.GetOfficial(WineCategoryTerms.GlossaryTerm(Model.WineInformation.Category.Value), CultureInfo.CurrentCulture.TwoLetterISOLanguageName)
+            </div>
+        }
+
+        @if (Model.WineInformation is not null && WineCategoryTerms.GlossaryTerm(Model.WineInformation.Dealcoholisation) is string dealcoholisation)
+        {
+            @* Each term stands on its own: the acts word it for their own syntax, which differs from one language to the next. *@
+            <div class="p-2 first-letter-upper">
+                @Glossary.GetOfficial(dealcoholisation, CultureInfo.CurrentCulture.TwoLetterISOLanguageName)
+            </div>
+        }
+
+        @if (Model.WineInformation is not null && Model.WineInformation.Colour is not null)
+        {
+            <div class="p-2">
+                @Localizer[WineCategoryTerms.ResourceKey(Model.WineInformation.Colour.Value)]
             </div>
         }
 
         @if (Model.WineInformation is not null && Model.WineInformation.SugarContent is not null)
         {
             <div class="p-2 first-letter-upper">
-                @Glossary.GetOfficial(SugarContentTerms.GlossaryTerm(Model.WineInformation.SugarContent.Value, Model.WineInformation.Type), CultureInfo.CurrentCulture.TwoLetterISOLanguageName)
+                @Glossary.GetOfficial(SugarContentTerms.GlossaryTerm(Model.WineInformation.SugarContent.Value, Model.WineInformation.Category), CultureInfo.CurrentCulture.TwoLetterISOLanguageName)
             </div>
         }
 

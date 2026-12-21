@@ -12,6 +12,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using System.ComponentModel.DataAnnotations;
 using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
 
 namespace ELabel.Areas.Admin.Controllers
 {
@@ -43,7 +44,7 @@ namespace ELabel.Areas.Admin.Controllers
             ViewBag.SortParmName = sortOrder == "Name" ? "-Name" : "Name";
             ViewBag.SortParmVolume = sortOrder == "Volume" ? "-Volume" : "Volume";
             ViewBag.SortParmWineVintage = sortOrder == "WineVintage" ? "-WineVintage" : "WineVintage";
-            ViewBag.SortParmWineType = sortOrder == "WineType" ? "-WineType" : "WineType";
+            ViewBag.SortParmWineCategory = sortOrder == "WineCategory" ? "-WineCategory" : "WineCategory";
             ViewBag.SortParmWineSugarContent = sortOrder == "WineSugarContent" ? "-WineSugarContent" : "WineSugarContent";
             ViewBag.SortParmWineAppelation = sortOrder == "WineAppelation" ? "-WineAppelation" : "WineAppelation";
             ViewBag.SortParmSku = sortOrder == "Sku" ? "-Sku" : "Sku";
@@ -67,7 +68,7 @@ namespace ELabel.Areas.Admin.Controllers
                 query = query.Where(p => p.Name.Contains(filterText, StringComparison.InvariantCultureIgnoreCase) ||
                                           p.Volume != null && float.TryParse(filterText, out filterFloat) && p.Volume == filterFloat ||
                                           p.WineInformation.Vintage != null && ushort.TryParse(filterText, out filterUShort) && p.WineInformation.Vintage == filterUShort ||
-                                          p.WineInformation.Type != null && EnumHelper.GetDisplayName(p.WineInformation.Type)?.ToLower() == filterText ||
+                                          p.WineInformation.Category != null && EnumHelper.GetDisplayName(p.WineInformation.Category)?.ToLower() == filterText ||
                                           p.WineInformation.SugarContent != null && EnumHelper.GetDisplayName(p.WineInformation.SugarContent)?.ToLower() == filterText ||
                                           p.WineInformation.Appellation != null && p.WineInformation.Appellation.Contains(filterText, StringComparison.InvariantCultureIgnoreCase) ||
                                           p.Logistics.Sku != null && p.Logistics.Sku.Contains(filterText, StringComparison.InvariantCultureIgnoreCase)
@@ -100,11 +101,11 @@ namespace ELabel.Areas.Admin.Controllers
                 case "-WineVintage":
                     query = query.OrderByDescending(p => p.WineInformation.Vintage).ThenBy(p => p.Name).ThenBy(p => p.Volume);
                     break;
-                case "WineType":
-                    query = query.OrderBy(p => p.WineInformation.Type).ThenBy(p => p.Name).ThenBy(p => p.Volume).ThenBy(p => p.WineInformation.Vintage);
+                case "WineCategory":
+                    query = query.OrderBy(p => p.WineInformation.Category).ThenBy(p => p.Name).ThenBy(p => p.Volume).ThenBy(p => p.WineInformation.Vintage);
                     break;
-                case "-WineType":
-                    query = query.OrderByDescending(p => p.WineInformation.Type).ThenBy(p => p.Name).ThenBy(p => p.Volume).ThenBy(p => p.WineInformation.Vintage);
+                case "-WineCategory":
+                    query = query.OrderByDescending(p => p.WineInformation.Category).ThenBy(p => p.Name).ThenBy(p => p.Volume).ThenBy(p => p.WineInformation.Vintage);
                     break;
                 case "WineSugarContent":
                     query = query.OrderBy(p => p.WineInformation.SugarContent).ThenBy(p => p.Name).ThenBy(p => p.Volume).ThenBy(p => p.WineInformation.Vintage);
@@ -129,7 +130,7 @@ namespace ELabel.Areas.Admin.Controllers
             ViewBag.FilterText = filterText;
 
             ViewBag.UniqueWineVintages = _context.Product.AsNoTracking().Select(p => p.WineInformation.Vintage).Where(i => i.HasValue).Distinct().OrderByDescending(i => i).ToList();
-            ViewBag.UniqueWineTypes = _context.Product.AsNoTracking().Select(p => p.WineInformation.Type).Where(i => i.HasValue).Distinct().OrderBy(i => i).ToList();
+            ViewBag.UniqueWineCategories = _context.Product.AsNoTracking().Select(p => p.WineInformation.Category).Where(i => i.HasValue).Distinct().OrderBy(i => i).ToList();
             ViewBag.UniqueWineSugarContents = _context.Product.AsNoTracking().Select(p => p.WineInformation.SugarContent).Where(i => i.HasValue).Distinct().OrderBy(i => i).ToList();
             ViewBag.UniqueWineAppellations = _context.Product.AsNoTracking().Select(p => p.WineInformation.Appellation).Where(i => !string.IsNullOrWhiteSpace(i)).Distinct().OrderBy(i => i).ToList();
 
@@ -526,6 +527,33 @@ namespace ELabel.Areas.Admin.Controllers
             return errors;
         }
 
+        /// <summary>
+        /// Reads the Type column of a file exported before category and colour were split, for the rows that have no category;
+        /// rows are numbered as Excel shows them.
+        /// </summary>
+        internal static List<string> ApplyLegacyWineTypes(IReadOnlyList<ProductExcelDto> products, IReadOnlyList<IDictionary<string, object?>> rows)
+        {
+            List<string> errors = [];
+            for (int index = 0; index < products.Count && index < rows.Count; index++)
+            {
+                WineInformation wine = products[index].WineInformation;
+                if (wine.Category is not null || !rows[index].TryGetValue("Type", out object? cell) || cell is null || string.IsNullOrWhiteSpace(cell.ToString()))
+                    continue;
+
+                string text = Convert.ToString(cell, CultureInfo.InvariantCulture)!.Trim();
+                if (!Enum.TryParse(text, ignoreCase: true, out WineType type) || !Enum.IsDefined(type))
+                {
+                    errors.Add($"Row {index + 2} ('{products[index].Name}'): the type '{text}' is not one of {string.Join(", ", Enum.GetNames<WineType>())}.");
+                    continue;
+                }
+
+                wine.Category = type.Category();
+                wine.Colour ??= type.Colour();
+            }
+
+            return errors;
+        }
+
         internal static List<string> FindUnknownIngredients(IEnumerable<ProductExcelDto> products, IReadOnlySet<Guid> knownIngredientIds)
         {
             return products.SelectMany(p => (p.IngredientIdList ?? [])
@@ -618,6 +646,7 @@ namespace ELabel.Areas.Admin.Controllers
             }
 
             IEnumerable<ProductExcelDto> importedProducts;
+            List<string> legacyTypeErrors;
 
             using (var memoryStream = new MemoryStream())
             {
@@ -627,7 +656,9 @@ namespace ELabel.Areas.Admin.Controllers
                 try
                 {
                     ExcelMapper excelMapper = new ExcelMapper(memoryStream);
-                    importedProducts = excelMapper.Fetch<ProductExcelDto>("Products").ToList();
+                    List<ProductExcelDto> products = excelMapper.Fetch<ProductExcelDto>("Products").ToList();
+                    legacyTypeErrors = ApplyLegacyWineTypes(products, excelMapper.Fetch("Products").Cast<IDictionary<string, object?>>().ToList());
+                    importedProducts = products;
                 }
                 catch (Exception e)
                 {
@@ -640,6 +671,12 @@ namespace ELabel.Areas.Admin.Controllers
             if (importedProducts == null || !importedProducts.Any())
             {
                 ModelState.AddModelError("CustomError", "Empty excel!");
+                return View(importFileUpload);
+            }
+
+            if (legacyTypeErrors.Count > 0)
+            {
+                ModelState.AddModelError("CustomError", $"{string.Join(" ", legacyTypeErrors.Take(MaxImportErrorsShown))} Nothing was imported.");
                 return View(importFileUpload);
             }
 

@@ -106,25 +106,25 @@
 		<value>Nyílt forráskódú megoldás elektronikus címkékhez</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange wine" xml:space="preserve">
-		<value>Narancsbor</value>
-		<comment>WineType</comment>
+	<data name="Orange" xml:space="preserve">
+		<value>Narancs</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Az oldal nem található</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red wine" xml:space="preserve">
-		<value>Vörösbor</value>
-		<comment>WineType</comment>
+	<data name="Red" xml:space="preserve">
+		<value>Vörös</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Felelős fogyasztás</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Rosé wine" xml:space="preserve">
-		<value>Rozé bor</value>
-		<comment>WineType</comment>
+	<data name="Rosé" xml:space="preserve">
+		<value>Rozé</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Nyelv kiválasztása</value>
@@ -162,8 +162,8 @@
 		<value>Webes tartalom hozzáférhetőségi irányelvei (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White wine" xml:space="preserve">
-		<value>Fehérbor</value>
-		<comment>WineType</comment>
+	<data name="White" xml:space="preserve">
+		<value>Fehér</value>
+		<comment>WineColour</comment>
 	</data>
 </root>

@@ -3,13 +3,17 @@ using ELabel.Models;
 namespace ELabel.Localization
 {
     /// <summary>
-    /// Names the sugar content as Annex III of Delegated Regulation (EU) 2019/33 does: Part A for sparkling wine,
-    /// Part B for every other product. Brut nature to extra dry exist only in Part A, medium sweet only in Part B.
+    /// Names the sugar content as Annex III of Delegated Regulation (EU) 2019/33 does: Part A for the sparkling wines whose
+    /// sugar content Article 119(1)(g) of Regulation (EU) No 1308/2013 requires, Part B for every other product.
+    /// Brut nature to extra dry exist only in Part A, medium sweet only in Part B.
     /// </summary>
     public static class SugarContentTerms
     {
-        public static string GlossaryTerm(WineSugarContent sugarContent, WineType? type) =>
-            (sugarContent, type == WineType.Sparkling) switch
+        public static bool IsSparkling(WineCategory? category) =>
+            category is >= WineCategory.SparklingWine and <= WineCategory.AeratedSparklingWine;
+
+        public static string GlossaryTerm(WineSugarContent sugarContent, WineCategory? category) =>
+            (sugarContent, IsSparkling(category)) switch
             {
                 (WineSugarContent.BrutNature, _) => "brut nature",
                 (WineSugarContent.ExtraBrut, _) => "extra brut",

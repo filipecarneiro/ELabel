@@ -140,26 +140,37 @@ namespace ELabel.Labels
 
         private void ComposeWine(ColumnDescriptor column, LabelDto label, CultureInfo culture, string language)
         {
-            WineInformation? wine = label.WineInformation;
-            if (wine is null && label.Volume is null)
+            if (label.WineInformation is null && label.Volume is null)
                 return;
 
-            List<string> items = [];
-            if (wine?.Type is WineType type)
-                items.Add(WineCategoryTerms.GlossaryTerm(type) is string category ? glossary.GetOfficial(category, language) : localizer[EnumHelper.GetDisplayDescription(type)!]);
-            if (wine?.SugarContent is WineSugarContent sugar)
-                items.Add(TextCase.UpperFirst(glossary.GetOfficial(SugarContentTerms.GlossaryTerm(sugar, wine.Type), language), culture));
-            if (label.Volume is float volume)
-                items.Add(string.Format(culture, "{0:G} l", volume));
-            if (wine?.Alcohol is float alcohol)
-                items.Add(string.Format(culture, "{0:G} % vol.", alcohol));
-
+            List<string> items = WineItems(label, culture, language);
             column.Item().AlignCenter().Row(row =>
             {
                 foreach (string item in items)
                     row.AutoItem().Padding(8 * Px).Text(item);
             });
             HorizontalRule(column);
+        }
+
+        /// <summary>The items under the title, in the order the public page shows them; the localizer reads the current UI culture.</summary>
+        internal List<string> WineItems(LabelDto label, CultureInfo culture, string language)
+        {
+            WineInformation? wine = label.WineInformation;
+            List<string> items = [];
+            if (wine?.Category is WineCategory category)
+                items.Add(glossary.GetOfficial(WineCategoryTerms.GlossaryTerm(category), language));
+            if (wine is not null && WineCategoryTerms.GlossaryTerm(wine.Dealcoholisation) is string dealcoholisation)
+                items.Add(TextCase.UpperFirst(glossary.GetOfficial(dealcoholisation, language), culture));
+            if (wine?.Colour is WineColour colour)
+                items.Add(localizer[WineCategoryTerms.ResourceKey(colour)]);
+            if (wine?.SugarContent is WineSugarContent sugar)
+                items.Add(TextCase.UpperFirst(glossary.GetOfficial(SugarContentTerms.GlossaryTerm(sugar, wine.Category), language), culture));
+            if (label.Volume is float volume)
+                items.Add(string.Format(culture, "{0:G} l", volume));
+            if (wine?.Alcohol is float alcohol)
+                items.Add(string.Format(culture, "{0:G} % vol.", alcohol));
+
+            return items;
         }
 
         private void ComposeIngredients(ColumnDescriptor column, LabelDto label, CultureInfo culture, string language)

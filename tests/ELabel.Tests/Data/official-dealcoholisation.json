@@ -1,0 +1,31 @@
+{
+  "source": "Regulation (EU) No 1308/2013, Article 119(1)(a)(i) and (ii), consolidated version CELEX 02013R1308-20260818",
+  "read": "2026-12-21 on eur-lex.europa.eu: the two terms between the quotation marks of each language; the Swedish text writes them without quotation marks",
+  "terms": ["de-alcoholised", "partially de-alcoholised"],
+  "wording": {
+    "bg": ["с намалено алкохолно съдържание", "с частично намалено алкохолно съдържание"],
+    "es": ["desalcoholizado", "parcialmente desalcoholizado"],
+    "cs": ["dealkoholizovaný", "částečně dealkoholizovaný"],
+    "da": ["dealkoholiseret", "delvis dealkoholiseret"],
+    "de": ["entalkoholisierter", "teilweise entalkoholisierter"],
+    "et": ["alkoholitustatud", "osaliselt alkoholitustatud"],
+    "el": ["αποαλκοολωμένο", "μερικώς αποαλκοολωμένο"],
+    "en": ["de-alcoholised", "partially de-alcoholised"],
+    "fr": ["désalcoolisé", "partiellement désalcoolisé"],
+    "ga": ["dí-alcólaithe", "páirt-dhí-alcólaithe"],
+    "hr": ["dealkoholizirano", "djelomično dealkoholizirano"],
+    "it": ["dealcolizzato", "parzialmente dealcolizzato"],
+    "lv": ["dealkoholizēts", "daļēji dealkoholizēts"],
+    "lt": ["nealkoholinis", "sumažinto alkoholio kiekio"],
+    "hu": ["alkoholmentesített", "részlegesen alkoholmentesített"],
+    "mt": ["dealkoħolizzat", "parzjalment dealkoħolizzat"],
+    "nl": ["gedealcoholiseerd", "gedeeltelijk gedealcoholiseerd"],
+    "pl": ["odalkoholizowany", "częściowo odalkoholizowany"],
+    "pt": ["desalcoolizado", "parcialmente desalcoolizado"],
+    "ro": ["dezalcoolizat", "parțial dezalcoolizat"],
+    "sk": ["odalkoholizovaný", "čiastočne odalkoholizovaný"],
+    "sl": ["dealkoholiziran", "delno dealkoholiziran"],
+    "fi": ["alkoholi poistettu", "alkoholi poistettu osittain"],
+    "sv": ["avalkoholiserad", "delvis avalkoholiserad"]
+  }
+}

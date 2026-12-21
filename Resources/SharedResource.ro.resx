@@ -106,25 +106,25 @@
 		<value>Soluție open-source pentru etichete electronice</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange wine" xml:space="preserve">
-		<value>Vin portocaliu</value>
-		<comment>WineType</comment>
+	<data name="Orange" xml:space="preserve">
+		<value>Portocaliu</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Pagina nu a fost găsită</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red wine" xml:space="preserve">
-		<value>Vin roșu</value>
-		<comment>WineType</comment>
+	<data name="Red" xml:space="preserve">
+		<value>Roșu</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Consum responsabil</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Rosé wine" xml:space="preserve">
-		<value>Vin roze</value>
-		<comment>WineType</comment>
+	<data name="Rosé" xml:space="preserve">
+		<value>Roze</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Selectați limba</value>
@@ -162,8 +162,8 @@
 		<value>Ghid pentru accesibilitatea conținutului web (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White wine" xml:space="preserve">
-		<value>Vin alb</value>
-		<comment>WineType</comment>
+	<data name="White" xml:space="preserve">
+		<value>Alb</value>
+		<comment>WineColour</comment>
 	</data>
 </root>

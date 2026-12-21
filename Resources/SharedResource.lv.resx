@@ -106,25 +106,25 @@
 		<value>Atvērtā koda risinājums elektroniskajām etiķetēm</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange wine" xml:space="preserve">
-		<value>Oranžais vīns</value>
-		<comment>WineType</comment>
+	<data name="Orange" xml:space="preserve">
+		<value>Oranžais</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Lapa nav atrasta</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red wine" xml:space="preserve">
-		<value>Sarkanvīns</value>
-		<comment>WineType</comment>
+	<data name="Red" xml:space="preserve">
+		<value>Sarkanais</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Atbildīgs patēriņš</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Rosé wine" xml:space="preserve">
-		<value>Rozā vīns</value>
-		<comment>WineType</comment>
+	<data name="Rosé" xml:space="preserve">
+		<value>Rozā</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Izvēlēties valodu</value>
@@ -162,8 +162,8 @@
 		<value>Tīmekļa satura pieejamības vadlīnijas (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White wine" xml:space="preserve">
-		<value>Baltvīns</value>
-		<comment>WineType</comment>
+	<data name="White" xml:space="preserve">
+		<value>Baltais</value>
+		<comment>WineColour</comment>
 	</data>
 </root>

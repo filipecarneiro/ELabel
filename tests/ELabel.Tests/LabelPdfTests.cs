@@ -105,6 +105,25 @@ namespace ELabel.Tests
             Assert.Equal(482, LabelPdf.PrintImage(images, images[0]).Width);
         }
 
+        [Theory]
+        [InlineData("pt", new[] { "Vinho", "Parcialmente desalcoolizado", "Branco", "Seco", "0,75 l", "5,5 % vol." })]
+        [InlineData("en", new[] { "Wine", "Partially de-alcoholised", "White", "Dry", "0.75 l", "5.5 % vol." })]
+        public void The_wine_items_follow_the_page_with_the_de_alcoholisation_term_and_colour_on_their_own(string language, string[] expected)
+        {
+            LabelDto label = Label();
+            label.WineInformation = new WineInformation { Category = WineCategory.Wine, Colour = WineColour.White, Dealcoholisation = Dealcoholisation.PartiallyDealcoholised, SugarContent = WineSugarContent.Dry, Alcohol = 5.5f };
+            CultureInfo culture = new(language), previous = CultureInfo.CurrentUICulture;
+            CultureInfo.CurrentUICulture = culture;
+            try
+            {
+                Assert.Equal(expected, NewLabelPdf().WineItems(label, culture, language));
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = previous;
+            }
+        }
+
         private static byte[] RenderIn(string language, Producer? producer = null) =>
             NewLabelPdf(producer).Render(new LabelRead(Label(), []), new CultureInfo(language));
 
@@ -138,7 +157,7 @@ namespace ELabel.Tests
                 Title = "Test wine 2025",
                 Brand = "Test brand",
                 Volume = 0.75f,
-                WineInformation = new WineInformation { Type = WineType.White, SugarContent = WineSugarContent.Dry, Alcohol = 12.5f, Appellation = "Vinho Verde DOC" },
+                WineInformation = new WineInformation { Category = WineCategory.Wine, Colour = WineColour.White, SugarContent = WineSugarContent.Dry, Alcohol = 12.5f, Appellation = "Vinho Verde DOC" },
                 ProductIngredients = [Ingredient(1, "Grapes", IngredientCategory.RawMaterial, false), Ingredient(2, "Sulphites", IngredientCategory.Preservative, true)],
                 PackagingGases = PackagingGases.BottledInAProtectiveAtmosphere,
                 NutritionInformation = new NutritionInformation { Energy = new Energy(73f), CarbohydrateTotal = 0.3f, CarbohydrateSugar = 0.3f },

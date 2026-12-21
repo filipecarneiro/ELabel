@@ -38,9 +38,9 @@
     {
         <a class="btn btn-light btn-sm" asp-action="Index" asp-route-filterText="@wineVintage" role="button" title="Filter for wine vintage @wineVintage">@wineVintage</a>
     }
-    @foreach (var wineType in ViewBag.UniqueWineTypes)
+    @foreach (var wineCategory in ViewBag.UniqueWineCategories)
     {
-        <a class="btn btn-light btn-sm" asp-action="Index" asp-route-filterText="@EnumHelper.GetDisplayName(wineType)" role="button" title="Filter for wine appelation @EnumHelper.GetDisplayName(wineType)">@EnumHelper.GetDisplayName(wineType)</a>
+        <a class="btn btn-light btn-sm" asp-action="Index" asp-route-filterText="@EnumHelper.GetDisplayName(wineCategory)" role="button" title="Filter for wine category @EnumHelper.GetDisplayName(wineCategory)">@EnumHelper.GetDisplayName(wineCategory)</a>
     }
     @foreach (var wineSugerContent in ViewBag.UniqueWineSugarContents)
     {
@@ -68,7 +68,7 @@
                 <a asp-action="Index" asp-route-sortOrder="@ViewBag.SortParmWineVintage">@Html.DisplayNameFor(model => model.WineInformation.Vintage)</a>
             </th>
             <th scope="col">
-                <a asp-action="Index" asp-route-sortOrder="@ViewBag.SortParmWineType">@Html.DisplayNameFor(model => model.WineInformation.Type)</a>
+                <a asp-action="Index" asp-route-sortOrder="@ViewBag.SortParmWineCategory">@Html.DisplayNameFor(model => model.WineInformation.Category)</a>
             </th>
             <th scope="col">
                 <a asp-action="Index" asp-route-sortOrder="@ViewBag.SortParmWineSugarContent">@Html.DisplayNameFor(model => model.WineInformation.SugarContent)</a>
@@ -95,10 +95,10 @@
                 @Html.DisplayFor(modelItem => item.WineInformation.Vintage)
             </td>
             <td>
-                @if(item.WineInformation.Type != null)
+                @if(item.WineInformation.Category != null)
                 {
-                    <a class="btn btn-light btn-sm" asp-action="Index" asp-route-filterText="@EnumHelper.GetDisplayName(item.WineInformation.Type)" role="button" title="@EnumHelper.GetDisplayDescription(item.WineInformation.Type)">
-                        @EnumHelper.GetDisplayName(item.WineInformation.Type)
+                    <a class="btn btn-light btn-sm" asp-action="Index" asp-route-filterText="@EnumHelper.GetDisplayName(item.WineInformation.Category)" role="button" title="Filter for wine category @EnumHelper.GetDisplayName(item.WineInformation.Category)">
+                        @EnumHelper.GetDisplayName(item.WineInformation.Category)
                     </a>
                 }
             </td>

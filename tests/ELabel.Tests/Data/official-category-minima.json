@@ -1,0 +1,17 @@
+{
+  "source": "Regulation (EU) No 1308/2013, Annex VII Part II, points (1) and (4) to (9), consolidated version CELEX 02013R1308-20260818",
+  "read": "2026-12-21 on eur-lex.europa.eu, English version: the words of each point that set the strength; 'via' names the category whose minimum a point takes where it sets none of its own",
+  "minima": [
+    { "category": "Wine", "zone": "AOrB", "protectedIndication": false, "minimum": 8.5, "text": "an actual alcoholic strength of not less than 8,5 % volume provided that the wine derives exclusively from grapes harvested in wine-growing zones A and B" },
+    { "category": "Wine", "zone": "C", "protectedIndication": false, "minimum": 9, "text": "and of not less than 9 % volume in other wine-growing zones" },
+    { "category": "Wine", "zone": "AOrB", "protectedIndication": true, "minimum": 4.5, "text": "where it has a protected designation of origin or a protected geographical indication, whether or not following application of the processes specified in Section B of Part I of Annex VIII, an actual alcoholic strength of not less than 4,5 % volume" },
+    { "category": "Wine", "zone": "C", "protectedIndication": true, "minimum": 4.5, "text": "where it has a protected designation of origin or a protected geographical indication, whether or not following application of the processes specified in Section B of Part I of Annex VIII, an actual alcoholic strength of not less than 4,5 % volume" },
+    { "category": "SparklingWine", "zone": null, "protectedIndication": false, "minimum": 8.5, "text": "for which the total alcoholic strength of the cuvées intended for their preparation shall not be less than 8,5 % volume" },
+    { "category": "QualitySparklingWine", "zone": null, "protectedIndication": false, "minimum": 9, "text": "for which the total alcoholic strength of the cuvées intended for their preparation shall not be less than 9 % volume" },
+    { "category": "QualityAromaticSparklingWine", "zone": null, "protectedIndication": false, "minimum": 6, "text": "of which the actual alcoholic strength may not be less than 6 % volume" },
+    { "category": "AeratedSparklingWine", "zone": "AOrB", "protectedIndication": false, "minimum": 8.5, "via": "Wine", "text": "is obtained from wine without a protected designation of origin or a protected geographical indication" },
+    { "category": "AeratedSparklingWine", "zone": "C", "protectedIndication": true, "minimum": 9, "via": "Wine", "text": "is obtained from wine without a protected designation of origin or a protected geographical indication" },
+    { "category": "SemiSparklingWine", "zone": null, "protectedIndication": false, "minimum": 7, "text": "has an actual alcoholic strength of not less than 7 % volume" },
+    { "category": "AeratedSemiSparklingWine", "zone": null, "protectedIndication": false, "minimum": 7, "text": "has an actual alcoholic strength of not less than 7 % volume and a total alcoholic strength of not less than 9 % volume" }
+  ]
+}

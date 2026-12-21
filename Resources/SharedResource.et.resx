@@ -106,25 +106,25 @@
 		<value>Avatud lähtekoodiga lahendus elektroonilistele märgistele</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange wine" xml:space="preserve">
-		<value>Oranž vein</value>
-		<comment>WineType</comment>
+	<data name="Orange" xml:space="preserve">
+		<value>Oranž</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Lehte ei leitud</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red wine" xml:space="preserve">
-		<value>Punane vein</value>
-		<comment>WineType</comment>
+	<data name="Red" xml:space="preserve">
+		<value>Punane</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Vastutustundlik tarbimine</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Rosé wine" xml:space="preserve">
-		<value>Roosa vein</value>
-		<comment>WineType</comment>
+	<data name="Rosé" xml:space="preserve">
+		<value>Roosa</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Valige keel</value>
@@ -162,8 +162,8 @@
 		<value>Veebisisu juurdepääsetavussuunised (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White wine" xml:space="preserve">
-		<value>Valge vein</value>
-		<comment>WineType</comment>
+	<data name="White" xml:space="preserve">
+		<value>Valge</value>
+		<comment>WineColour</comment>
 	</data>
 </root>

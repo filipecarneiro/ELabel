@@ -106,25 +106,25 @@
 		<value>Atvirojo kodo sprendimas elektroninėms etiketėms</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange wine" xml:space="preserve">
-		<value>Oranžinis vynas</value>
-		<comment>WineType</comment>
+	<data name="Orange" xml:space="preserve">
+		<value>Oranžinis</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Puslapis nerastas</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red wine" xml:space="preserve">
-		<value>Raudonasis vynas</value>
-		<comment>WineType</comment>
+	<data name="Red" xml:space="preserve">
+		<value>Raudonasis</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Atsakingas vartojimas</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Rosé wine" xml:space="preserve">
-		<value>Rožinis vynas</value>
-		<comment>WineType</comment>
+	<data name="Rosé" xml:space="preserve">
+		<value>Rožinis</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Pasirinkite kalbą</value>
@@ -162,8 +162,8 @@
 		<value>Žiniatinklio turinio prieinamumo gairės (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White wine" xml:space="preserve">
-		<value>Baltasis vynas</value>
-		<comment>WineType</comment>
+	<data name="White" xml:space="preserve">
+		<value>Baltasis</value>
+		<comment>WineColour</comment>
 	</data>
 </root>

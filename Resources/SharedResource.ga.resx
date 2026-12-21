@@ -106,25 +106,25 @@
 		<value>Réiteach foinse oscailte do lipéid leictreonacha</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange wine" xml:space="preserve">
-		<value>Fíon oráiste</value>
-		<comment>WineType</comment>
+	<data name="Orange" xml:space="preserve">
+		<value>Oráiste</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Níor aimsíodh an leathanach</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red wine" xml:space="preserve">
-		<value>Fíon dearg</value>
-		<comment>WineType</comment>
+	<data name="Red" xml:space="preserve">
+		<value>Dearg</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Tomhaltas freagrach</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Rosé wine" xml:space="preserve">
-		<value>Fíon rosé</value>
-		<comment>WineType</comment>
+	<data name="Rosé" xml:space="preserve">
+		<value>Rosé</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Roghnaigh teanga</value>
@@ -162,8 +162,8 @@
 		<value>Treoirlínte maidir le hInrochtaineacht Ábhair ar an nGréasán (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White wine" xml:space="preserve">
-		<value>Fíon bán</value>
-		<comment>WineType</comment>
+	<data name="White" xml:space="preserve">
+		<value>Bán</value>
+		<comment>WineColour</comment>
 	</data>
 </root>

@@ -106,25 +106,25 @@
 		<value>Soluzione open source per etichette elettroniche</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange wine" xml:space="preserve">
-		<value>Vino orange</value>
-		<comment>WineType</comment>
+	<data name="Orange" xml:space="preserve">
+		<value>Orange</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Pagina non trovata</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red wine" xml:space="preserve">
-		<value>Vino rosso</value>
-		<comment>WineType</comment>
+	<data name="Red" xml:space="preserve">
+		<value>Rosso</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Consumo responsabile</value>
 		<comment>Responsible Consumption</comment>
 	</data>
-	<data name="Rosé wine" xml:space="preserve">
-		<value>Vino rosato</value>
-		<comment>WineType</comment>
+	<data name="Rosé" xml:space="preserve">
+		<value>Rosato</value>
+		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Seleziona la lingua</value>
@@ -162,8 +162,8 @@
 		<value>Linee guida per l'accessibilità dei contenuti web (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White wine" xml:space="preserve">
-		<value>Vino bianco</value>
-		<comment>WineType</comment>
+	<data name="White" xml:space="preserve">
+		<value>Bianco</value>
+		<comment>WineColour</comment>
 	</data>
 </root>

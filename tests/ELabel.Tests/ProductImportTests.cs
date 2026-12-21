@@ -92,9 +92,41 @@ namespace ELabel.Tests
             Assert.Equal(["Row 2 (' '): The name is required."], ProductController.ValidateImportedProducts([row]));
         }
 
-        private static ProductExcelDto Row(string? sku)
+        [Fact]
+        public void An_old_excel_file_gives_its_type_column_to_the_rows_without_a_category()
+        {
+            List<ProductExcelDto> products = [Row("OLD-WHITE"), Row("OLD-SPARKLING"), Row("NEW", WineCategory.QualitySparklingWine), Row("UNTYPED")];
+            List<IDictionary<string, object?>> cells =
+            [
+                new Dictionary<string, object?> { ["Type"] = "White" },
+                new Dictionary<string, object?> { ["Type"] = "sparkling" },
+                new Dictionary<string, object?> { ["Type"] = "Red" },
+                new Dictionary<string, object?> { ["Type"] = null },
+            ];
+
+            List<string> errors = ProductController.ApplyLegacyWineTypes(products, cells);
+
+            Assert.Empty(errors);
+            Assert.Equal((WineCategory.Wine, WineColour.White), (products[0].WineInformation.Category!.Value, products[0].WineInformation.Colour!.Value));
+            Assert.Equal(WineCategory.SparklingWine, products[1].WineInformation.Category);
+            Assert.Null(products[1].WineInformation.Colour);
+            Assert.Equal(WineCategory.QualitySparklingWine, products[2].WineInformation.Category);
+            Assert.Null(products[2].WineInformation.Colour);
+            Assert.Null(products[3].WineInformation.Category);
+        }
+
+        [Fact]
+        public void An_old_type_the_app_never_had_is_reported_with_its_row()
+        {
+            List<string> errors = ProductController.ApplyLegacyWineTypes([Row("ODD")], [new Dictionary<string, object?> { ["Type"] = "Purple" }]);
+
+            Assert.Equal("Row 2 ('Row'): the type 'Purple' is not one of White, Red, Rose, Sparkling, Fortified, Orange.", Assert.Single(errors));
+        }
+
+        private static ProductExcelDto Row(string? sku, WineCategory? category = null)
         {
             Product product = TestDatabase.NewProduct("Row", 2025, sku);
+            product.WineInformation.Category = category;
 
             return new ProductExcelDto
             {
