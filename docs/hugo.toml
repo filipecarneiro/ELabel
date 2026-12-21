@@ -81,3 +81,7 @@ listTagFilter = false
   title = "Open E-Label - GitHub project"
   [cascade.target]
     path = "/readme"
+
+# The README carries raw HTML (icon and flags); without this Hugo drops it from the page.
+[markup.goldmark.renderer]
+  unsafe = true
