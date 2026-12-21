@@ -38,12 +38,13 @@ namespace ELabel.Tests
 
         [Theory]
         [MemberData(nameof(Terms))]
-        public void Every_language_offers_the_same_forms_of_a_term(string term)
+        public void Every_language_offers_the_same_numbers_of_a_term(string term)
         {
+            // Cases are a language's own: a language without them declines nothing.
             IReadOnlyDictionary<string, GlossaryEntry> languages = Embedded.Terms[term].Languages;
-            string[] english = [.. languages["en"].Forms.Keys.Select(form => form.Key).Order()];
+            GrammaticalNumber[] english = [.. languages["en"].Forms.Keys.Select(form => form.Number).Distinct().Order()];
 
-            Assert.All(languages, language => Assert.Equal(english, language.Value.Forms.Keys.Select(form => form.Key).Order()));
+            Assert.All(languages, language => Assert.Equal(english, language.Value.Forms.Keys.Select(form => form.Number).Distinct().Order()));
         }
 
         [Fact]
@@ -117,7 +118,7 @@ namespace ELabel.Tests
             """, "verified")]
         [InlineData("""
             "Salt": {"source": "s", "languages": {"pt": {"official": "invariable", "forms": {"invariable": "sal", "plural": "sais"}}}}
-            """, "invariable term has no other forms")]
+            """, "invariable term has no other number")]
         [InlineData("""
             "Salt": {"source": "s", "languages": {"pt": {"official": "invariable", "forms": {"invariable": "sal"}, "note": ""}}}
             """, "note is blank")]
@@ -126,6 +127,16 @@ namespace ELabel.Tests
             InvalidDataException refused = Assert.Throws<InvalidDataException>(() => Load(term));
 
             Assert.Contains(reason, refused.Message);
+        }
+
+        [Fact]
+        public void An_invariable_term_may_decline_in_case()
+        {
+            Glossary glossary = Load("""
+                "salt": {"source": "s", "languages": {"pl": {"official": "invariable", "forms": {"invariable": "sól", "genitive.invariable": "soli"}}}}
+                """);
+
+            Assert.Equal("soli", glossary.Find("salt", "pl", new GlossaryForm(GrammaticalNumber.Invariable, "genitive")));
         }
 
         private static Glossary Load(string term)

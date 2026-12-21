@@ -43,13 +43,22 @@ namespace ELabel.Tests
         }
 
         [Fact]
-        public void A_nutrient_has_one_form()
+        public void A_nutrient_declines_only_in_the_case_the_statement_of_article_34_5_governs()
         {
             Glossary glossary = Glossary.LoadEmbedded();
 
-            Assert.All(RowsOfTerm.Keys, term =>
-                Assert.All(glossary.Terms[term].Languages.Values, entry => Assert.Equal(GlossaryForm.Invariable, Assert.Single(entry.Forms).Key)));
+            Assert.All(RowsOfTerm.Keys, term => Assert.All(glossary.Terms[term].Languages, language =>
+            {
+                GlossaryForm[] expected = NegligibleStatement.GapCase.TryGetValue(language.Key, out string? gapCase) && Is34_5Nutrient(term)
+                    ? [GlossaryForm.Invariable, new GlossaryForm(GrammaticalNumber.Invariable, gapCase)]
+                    : [GlossaryForm.Invariable];
+
+                Assert.Equal(GlossaryForm.Invariable, language.Value.Official);
+                Assert.Equal(expected.Select(form => form.Key).Order(), language.Value.Forms.Keys.Select(form => form.Key).Order());
+            }));
         }
+
+        private static bool Is34_5Nutrient(string term) => term is "fat" or "saturates" or "carbohydrate" or "sugars" or "protein" or "salt";
 
         // The layout dash and the colon or comma that end a row are typography of the Annex table, not words.
         private static string Clean(string row) => row.Trim().TrimStart('—').Trim().TrimEnd(',', ';', ':').Trim();

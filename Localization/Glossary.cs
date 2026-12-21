@@ -6,7 +6,8 @@ namespace ELabel.Localization
 {
     /// <summary>
     /// Terms and statements of the label as the law words them, in each language with their grammatical forms.
-    /// A view may join them only where no word needs declining: by a translated conjunction, sharing a last word, or before a colon.
+    /// A view may join them only where no word needs declining (by a translated conjunction, sharing a last word, or before a colon),
+    /// or in the gap a statement of the act leaves, with each term in the case that gap governs.
     /// </summary>
     public interface IGlossary
     {
@@ -133,8 +134,8 @@ namespace ELabel.Localization
                     throw new InvalidDataException($"its official form '{official}' is missing");
                 if (forms.Values.Any(string.IsNullOrWhiteSpace))
                     throw new InvalidDataException("a form is blank");
-                if (official.Number == GrammaticalNumber.Invariable && forms.Count > 1)
-                    throw new InvalidDataException("an invariable term has no other forms");
+                if (official.Number == GrammaticalNumber.Invariable && forms.Keys.Any(form => form.Number != GrammaticalNumber.Invariable))
+                    throw new InvalidDataException("an invariable term has no other number");
                 if (file.Note is not null && string.IsNullOrWhiteSpace(file.Note))
                     throw new InvalidDataException("the note is blank");
 

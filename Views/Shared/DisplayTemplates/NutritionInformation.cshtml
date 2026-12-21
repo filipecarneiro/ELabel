@@ -120,5 +120,5 @@
 
 @if (negligible.Count > 0)
 {
-    <p class="first-letter-upper">@Nutrient("contains negligible amounts of"): @string.Join(", ", negligible.Select(Nutrient)).</p>
+    <p class="first-letter-upper">@ELabel.Localization.NegligibleStatement.Compose(Glossary, negligible, language)</p>
 }

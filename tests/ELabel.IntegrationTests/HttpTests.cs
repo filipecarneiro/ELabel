@@ -332,8 +332,9 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
-        [InlineData("pt", "Contém quantidades negligenciáveis de: lípidos, saturados, proteínas, sal.")]
-        [InlineData("en", "Contains negligible amounts of: fat, saturates, protein, salt.")]
+        [InlineData("pt", "Contém quantidades negligenciáveis de lípidos, saturados, proteínas, sal.")]
+        [InlineData("en", "Contains negligible amounts of fat, saturates, protein, salt.")]
+        [InlineData("pl", "Zawiera znikome ilości tłuszczu, kwasów tłuszczowych nasyconych, białka, soli.")]
         public async Task Negligible_nutrients_leave_the_table_for_the_statement_of_article_34_5(string language, string statement)
         {
             await AddProductAsync("HTTP-NEGLIGIBLE-29", nutrition: new NutritionInformation { Energy = new Energy(70f), CarbohydrateTotal = 2.6f, CarbohydrateSugar = 0.6f, Protein = 0.1f, Salt = 0.01f });

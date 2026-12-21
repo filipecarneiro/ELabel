@@ -24,22 +24,46 @@ namespace ELabel.Tests
             Assert.Empty(NegligibleNutrients.GlossaryTerms(above));
         }
 
+        private static readonly Glossary Embedded = Glossary.LoadEmbedded();
+
+        private static readonly string[] AllNutrients = ["fat", "saturates", "carbohydrate", "sugars", "protein", "salt"];
+
         [Fact]
-        public void Every_language_leads_with_the_statement_of_article_34_5()
+        public void Every_language_gives_the_statement_of_article_34_5_with_its_gap()
         {
             string path = Path.Combine(PipelineTests.RepositoryRoot(), "tests", "ELabel.Tests", "Data", "official-negligible-amounts.json");
             JsonElement fixture = JsonDocument.Parse(File.ReadAllText(path)).RootElement;
             Dictionary<string, string> quotes = fixture.GetProperty("quote").Deserialize<Dictionary<string, string>>()!;
-            Dictionary<string, string> leads = fixture.GetProperty("lead").Deserialize<Dictionary<string, string>>()!;
-            GlossaryTerm entry = Glossary.LoadEmbedded().Terms["contains negligible amounts of"];
+            GlossaryTerm entry = Embedded.Terms[NegligibleStatement.Term];
 
             Assert.Equal(24, entry.Languages.Count);
             Assert.All(entry.Languages, language =>
             {
-                Assert.Equal(leads[language.Key], language.Value.OfficialText);
-                Assert.Equal(!quotes[language.Key].StartsWith(leads[language.Key], StringComparison.Ordinal), language.Value.Note is not null);
+                Assert.Equal(quotes[language.Key], language.Value.OfficialText);
+                Assert.Contains("…", language.Value.OfficialText);
+                Assert.Null(language.Value.Note);
             });
-            Assert.Equal(["ga", "hu", "lt"], entry.Languages.Where(language => language.Value.Note is not null).Select(language => language.Key).Order());
+        }
+
+        [Fact]
+        public void Every_language_whose_gap_declines_holds_each_nutrient_in_that_case()
+        {
+            Assert.All(NegligibleStatement.GapCase, gap => Assert.All(AllNutrients, nutrient =>
+                Assert.NotNull(Embedded.Find(nutrient, gap.Key, new GlossaryForm(GrammaticalNumber.Invariable, gap.Value)))));
+        }
+
+        [Theory]
+        [InlineData("en", new[] { "fat", "salt" }, "Contains negligible amounts of fat, salt.")]
+        [InlineData("lt", new[] { "fat", "salt" }, "Sudėtyje yra labai mažas riebalų, druskos kiekis.")]
+        [InlineData("hu", new[] { "fat", "salt" }, "Elhanyagolható mennyiségű zsírt, sót tartalmaz.")]
+        [InlineData("fi", new[] { "saturates", "sugars" }, "sisältää vähäisiä määriä tyydyttynyttä rasvaa, sokereita.")]
+        [InlineData("el", new[] { "protein" }, "Περιέχει αμελητέες ποσότητες των πρωτεϊνών.")]
+        [InlineData("ro", new[] { "fat" }, "Conține cantități neglijabile de grăsimi.")]
+        [InlineData("fr", new[] { "saturates", "salt" }, "Contient des quantités négligeables d’acides gras saturés, sel.")]
+        [InlineData("fr", new[] { "fat" }, "Contient des quantités négligeables de matières grasses.")]
+        public void The_label_fills_the_gap_with_the_nutrients_in_the_case_it_governs(string language, string[] nutrients, string statement)
+        {
+            Assert.Equal(statement, NegligibleStatement.Compose(Embedded, nutrients, language));
         }
     }
 }
