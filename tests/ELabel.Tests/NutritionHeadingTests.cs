@@ -35,11 +35,20 @@ namespace ELabel.Tests
             GlossaryTerm entry = Glossary.LoadEmbedded().Terms["per 100 ml"];
 
             Assert.Equal(24, entry.Languages.Count);
-            Assert.All(entry.Languages, language =>
+            Assert.All(entry.Languages.Where(language => language.Key != "fi"), language =>
             {
                 Assert.Equal(phrases[language.Key], language.Value.OfficialText);
                 Assert.Equal(!titles[language.Key].Contains(phrases[language.Key], StringComparison.Ordinal), language.Value.Note is not null);
             });
+        }
+
+        [Fact]
+        public void Finnish_abbreviates_the_unit_the_title_of_article_32_writes_in_full()
+        {
+            GlossaryEntry finnish = Glossary.LoadEmbedded().Terms["per 100 ml"].Languages["fi"];
+
+            Assert.Equal("100 ml:aa kohti", finnish.OfficialText);
+            Assert.Contains("100:aa millilitraa kohti", finnish.Note);
         }
     }
 }

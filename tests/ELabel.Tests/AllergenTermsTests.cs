@@ -51,6 +51,7 @@ namespace ELabel.Tests
         [InlineData("Milk casein", "de", "Kasein aus Milch")]
         [InlineData(" milk protein ", "sk", "mliečna bielkovina")]
         [InlineData("Egg", "fi", "kananmunaa")]
+        [InlineData("Sulphites", "fi", "sulfiitteja")]
         public void An_ingredient_named_as_the_annex_takes_its_official_name(string ingredientName, string language, string official)
         {
             Assert.Equal(official, Embedded.FindIngredientName(ingredientName, language));
