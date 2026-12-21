@@ -6,5 +6,6 @@ namespace ELabel.Models
         public string? Logo { get; set; }
         public string? Website { get; set; }
         public IngredientListForCategoryFormat IngredientListFormat { get; set; } = IngredientListForCategoryFormat.Parentheses;
+        public NegligibleNutrientsFormat NegligibleNutrients { get; set; } = NegligibleNutrientsFormat.Table;
     }
 }

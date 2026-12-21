@@ -11,7 +11,21 @@ namespace ELabel.Tests
         {
             NutritionInformation wine = new() { FatTotal = 0f, FatSaturates = 0f, CarbohydrateTotal = 2.6f, CarbohydrateSugar = 0.6f, Protein = 0.1f, Salt = 0.01f };
 
-            Assert.Equal(["fat", "saturates", "protein", "salt"], NegligibleNutrients.GlossaryTerms(wine));
+            Assert.Equal(["fat", "saturates", "protein", "salt"], NegligibleNutrients.GlossaryTerms(wine, NegligibleNutrientsFormat.Statement));
+        }
+
+        [Fact]
+        public void A_producer_who_keeps_the_table_replaces_no_nutrient()
+        {
+            NutritionInformation wine = new() { FatTotal = 0f, FatSaturates = 0f, CarbohydrateTotal = 0.1f, CarbohydrateSugar = 0.1f, Protein = 0f, Salt = 0f };
+
+            Assert.Empty(NegligibleNutrients.GlossaryTerms(wine, NegligibleNutrientsFormat.Table));
+        }
+
+        [Fact]
+        public void The_full_table_is_the_default()
+        {
+            Assert.Equal(NegligibleNutrientsFormat.Table, new Producer().NegligibleNutrients);
         }
 
         [Fact]
@@ -20,8 +34,8 @@ namespace ELabel.Tests
             NutritionInformation atTolerance = new() { FatTotal = 0.5f, FatSaturates = 0.1f, CarbohydrateTotal = 0.5f, CarbohydrateSugar = 0.5f, Protein = 0.5f, Salt = 0.0125f };
             NutritionInformation above = new() { FatTotal = 0.6f, FatSaturates = 0.2f, CarbohydrateTotal = 0.6f, CarbohydrateSugar = 0.6f, Protein = 0.6f, Salt = 0.02f };
 
-            Assert.Equal(6, NegligibleNutrients.GlossaryTerms(atTolerance).Count);
-            Assert.Empty(NegligibleNutrients.GlossaryTerms(above));
+            Assert.Equal(6, NegligibleNutrients.GlossaryTerms(atTolerance, NegligibleNutrientsFormat.Statement).Count);
+            Assert.Empty(NegligibleNutrients.GlossaryTerms(above, NegligibleNutrientsFormat.Statement));
         }
 
         private static readonly Glossary Embedded = Glossary.LoadEmbedded();

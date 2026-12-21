@@ -1,5 +1,6 @@
 using ELabel.Data;
 using ELabel.Models;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
@@ -340,11 +341,24 @@ namespace ELabel.IntegrationTests
             await AddProductAsync("HTTP-NEGLIGIBLE-29", nutrition: new NutritionInformation { Energy = new Energy(70f), CarbohydrateTotal = 2.6f, CarbohydrateSugar = 0.6f, Protein = 0.1f, Salt = 0.01f });
             HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-NEGLIGIBLE-29");
             request.Headers.AcceptLanguage.ParseAdd(language);
+            HttpClient client = _factory.WithWebHostBuilder(host => host.UseSetting("Producer:NegligibleNutrients", nameof(NegligibleNutrientsFormat.Statement)))
+                .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
 
-            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+            string page = System.Net.WebUtility.HtmlDecode(await (await client.SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
             Assert.Contains($"<p class=\"first-letter-upper\">{statement}</p>", page);
             Assert.Equal(2, System.Text.RegularExpressions.Regex.Matches(page, "<th scope=\"row\"").Count - 1);
+        }
+
+        [Fact]
+        public async Task Negligible_nutrients_keep_their_rows_unless_the_producer_chooses_the_statement()
+        {
+            await AddProductAsync("HTTP-NEGLIGIBLE-30", nutrition: new NutritionInformation { Energy = new Energy(70f), CarbohydrateTotal = 2.6f, CarbohydrateSugar = 0.6f, Protein = 0.1f, Salt = 0.01f });
+
+            string page = System.Net.WebUtility.HtmlDecode(await NewClient().GetStringAsync("/l/HTTP-NEGLIGIBLE-30", Token));
+
+            Assert.Equal(7, System.Text.RegularExpressions.Regex.Matches(page, "<th scope=\"row\"").Count);
+            Assert.DoesNotContain("Contains negligible amounts of", page);
         }
 
         [Fact]

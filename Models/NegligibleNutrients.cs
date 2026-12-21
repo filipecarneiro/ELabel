@@ -14,10 +14,14 @@ namespace ELabel.Models
         public const float Salt = 0.0125f;
 
         /// <summary>
-        /// The glossary terms of the negligible nutrients, in the order of Annex XV, judged per 100 ml.
+        /// The glossary terms of the negligible nutrients the statement replaces, in the order of Annex XV, judged per 100 ml;
+        /// none when the producer keeps the full table.
         /// </summary>
-        public static IReadOnlyList<string> GlossaryTerms(NutritionInformation per100Millilitres)
+        public static IReadOnlyList<string> GlossaryTerms(NutritionInformation per100Millilitres, NegligibleNutrientsFormat format)
         {
+            if (format == NegligibleNutrientsFormat.Table)
+                return [];
+
             (string Term, float Value, float Tolerance)[] nutrients =
             [
                 ("fat", per100Millilitres.FatTotal, Fat),
