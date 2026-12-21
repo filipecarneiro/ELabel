@@ -216,9 +216,7 @@ namespace ELabel.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            string name = label.Label.Logistics?.Sku ?? label.Label.Id.ToString();
-
-            return File(labelPdf.Render(label, language), "application/pdf", $"{name}-{language.Name}.pdf");
+            return File(labelPdf.Render(label, language), "application/pdf", LabelPdf.FileName(label.Label, language));
         }
 
         // GET: Product/Create

@@ -51,7 +51,7 @@ We believe that technology to provide non-commercial nutrition information to be
 - **Electronic Labeling**: Replacing traditional paper labels with electronic labels, promoting sustainability and reducing waste.
 - **Multilingual Support**: Ensuring labels can be displayed in multiple languages to accommodate diverse consumers within the EU.
 - **Regulatory Compliance**: Adhering to EU regulations regarding wine labeling, providing a platform that streamlines compliance for wineries.
-- **PDF/A export**: The product page of the admin downloads the label as an A4 PDF/A-2B in the language chosen, worded and laid out as the public page, for filing with a certification body such as the CVRVV.
+- **PDF/A export**: The product page of the admin downloads the label as an A4 PDF/A-2U in the language chosen, worded and laid out as the public page, for filing with a certification body such as the CVRVV.
 
 ## 📖 EU Regulations
 

@@ -85,6 +85,8 @@ namespace ELabel.IntegrationTests
             HttpResponseMessage response = await client.GetAsync($"/Admin/Product/Details/{product.Id}", Token);
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            string page = await response.Content.ReadAsStringAsync(Token);
+            Assert.Equal(24, Regex.Count(page, $"href=\"/Admin/Product/Pdf/{product.Id}\\?culture=[a-z]{{2}}\""));
         }
 
         [Fact]
@@ -98,10 +100,11 @@ namespace ELabel.IntegrationTests
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             Assert.Equal("application/pdf", response.Content.Headers.ContentType?.MediaType);
-            Assert.Equal("HTTP-PDF-38-pt.pdf", response.Content.Headers.ContentDisposition?.FileNameStar ?? response.Content.Headers.ContentDisposition?.FileName);
+            Assert.Equal("open-e-label-http-pdf-38-pt.pdf", response.Content.Headers.ContentDisposition?.FileNameStar ?? response.Content.Headers.ContentDisposition?.FileName);
             string pdf = System.Text.Encoding.Latin1.GetString(await response.Content.ReadAsByteArrayAsync(Token));
             Assert.StartsWith("%PDF-", pdf);
             Assert.Contains("<pdfaid:part>2</pdfaid:part>", pdf);
+            Assert.Contains("<pdfaid:conformance>U</pdfaid:conformance>", pdf);
         }
 
         [Theory]

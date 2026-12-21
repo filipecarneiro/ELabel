@@ -14,7 +14,7 @@ using Image = ELabel.Models.Image;
 namespace ELabel.Labels
 {
     /// <summary>
-    /// The public label page as an A4 PDF/A-2B, laid out and worded as the page prints, for the operator to file with a certification body.
+    /// The public label page as an A4 PDF/A-2U, laid out and worded as the page prints, for the operator to file with a certification body.
     /// </summary>
     public sealed class LabelPdf(
         IGlossary glossary,
@@ -37,6 +37,15 @@ namespace ELabel.Labels
         private const string Rule = "#C8C9CA";
         private const string TableRule = "#DEE2E6";
 
+        public const string Software = "Open E-Label";
+
+        /// <summary>The download name: the software, then the product (its SKU, else its id), then the culture, in lower case with hyphens for spaces.</summary>
+        public static string FileName(LabelDto label, CultureInfo culture)
+        {
+            string name = $"{Software}-{label.Logistics?.Sku ?? label.Id.ToString()}-{culture.Name}";
+            return string.Join('-', name.ToLowerInvariant().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)) + ".pdf";
+        }
+
         /// <summary>Renders the label in that culture; the admin, where it is called, runs in the invariant culture.</summary>
         public byte[] Render(LabelRead read, CultureInfo culture)
         {
@@ -52,6 +61,13 @@ namespace ELabel.Labels
                 CultureInfo.CurrentUICulture = previousUi;
             }
         }
+
+        private string Subject(CultureInfo culture, string language) =>
+            $"{TextCase.UpperFirst(glossary.GetOfficial("ingredients", language), culture)} · {TextCase.UpperFirst(glossary.GetOfficial("nutrition declaration", language), culture)}";
+
+        internal static string Keywords(LabelDto label) =>
+            string.Join(", ", new[] { label.Brand, label.WineInformation?.Appellation, label.Logistics?.Sku, label.Logistics?.Ean?.ToString(CultureInfo.InvariantCulture) }
+                .Where(keyword => !string.IsNullOrWhiteSpace(keyword)));
 
         private byte[] Render(LabelRead read)
         {
@@ -71,11 +87,14 @@ namespace ELabel.Labels
                 .WithMetadata(new DocumentMetadata
                 {
                     Title = label.Title ?? label.Name,
-                    Author = label.FoodBusinessOperator?.Name ?? producer.Value.Name,
+                    Author = string.IsNullOrWhiteSpace(producer.Value.Name) ? label.FoodBusinessOperator?.Name : producer.Value.Name,
+                    Subject = Subject(culture, language),
+                    Keywords = Keywords(label),
                     Language = culture.Name,
-                    Creator = "Open E-Label",
+                    Creator = Software,
+                    Producer = Software,
                 })
-                .WithSettings(new DocumentSettings { PDFA_Conformance = PDFA_Conformance.PDFA_2B })
+                .WithSettings(new DocumentSettings { PDFA_Conformance = PDFA_Conformance.PDFA_2U })
                 .GeneratePdf();
 
             logger.LogInformation("Rendered the PDF label of {ProductId} in {Language}: {Bytes} bytes", label.Id, language, pdf.Length);
@@ -367,7 +386,7 @@ namespace ELabel.Labels
                   .DefaultTextStyle(style => style.FontColor(Secondary).FontSize(14 * Px)).AlignCenter().Text(text =>
                   {
                       text.Span($"{localizer["Electronic label provided by"]} ");
-                      text.Hyperlink("Open E-Label", "https://github.com/filipecarneiro/ELabel#readme");
+                      text.Hyperlink(Software, "https://github.com/filipecarneiro/ELabel#readme");
                       text.Span(".  ");
                       text.Hyperlink(localizer["Web Accessibility Guidelines"], "https://www.w3.org/TR/WCAG22/");
                       text.Span(".");

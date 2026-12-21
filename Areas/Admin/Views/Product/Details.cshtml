@@ -21,19 +21,16 @@
     <h4>PDF/A</h4>
     <hr />
 
-    <form class="row g-2 align-items-center" method="get" asp-action="Pdf" asp-route-id="@Model?.Id">
-        <div class="col-auto">
-            <select name="culture" class="form-select" aria-label="Language of the PDF">
-                @foreach (System.Globalization.CultureInfo culture in LocalizationOptions.Value.SupportedUICultures!.OrderBy(c => c.NativeName, StringComparer.Create(System.Globalization.CultureInfo.InvariantCulture, true)))
-                {
-                    <option value="@culture.Name" selected="@(culture.Name == System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)">@System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(culture.NativeName)</option>
-                }
-            </select>
-        </div>
-        <div class="col-auto">
-            <button type="submit" class="btn btn-outline-primary">Download PDF/A</button>
-        </div>
-    </form>
+    <div class="dropdown">
+        <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Download PDF/A</button>
+        @* 24 languages overflow a short window: the menu scrolls. *@
+        <ul class="dropdown-menu overflow-auto" style="max-height: 50vh">
+            @foreach (System.Globalization.CultureInfo culture in LocalizationOptions.Value.SupportedUICultures!.OrderBy(c => c.NativeName, StringComparer.Create(System.Globalization.CultureInfo.InvariantCulture, true)))
+            {
+                <li><a class="dropdown-item" asp-action="Pdf" asp-route-id="@Model?.Id" asp-route-culture="@culture.Name" lang="@culture.Name">@System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(culture.NativeName)</a></li>
+            }
+        </ul>
+    </div>
 </div>
 
 <partial name="_AuditableEntityPartial" />

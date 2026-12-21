@@ -81,6 +81,7 @@ namespace ELabel.ImageTests
             string content = System.Text.Encoding.Latin1.GetString(await pdf.Content.ReadAsByteArrayAsync(Token));
             Assert.StartsWith("%PDF-", content);
             Assert.Contains("<pdfaid:part>2</pdfaid:part>", content);
+            Assert.Contains("<pdfaid:conformance>U</pdfaid:conformance>", content);
         }
 
         [Fact]
