@@ -1,4 +1,5 @@
 using ELabel.Data;
+using ELabel.Middleware;
 using ELabel.Models;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
@@ -171,6 +172,46 @@ namespace ELabel.IntegrationTests
 
             Assert.Contains("aria-label=\"Selecionar tema\"", page);
             Assert.Contains("aria-label=\"Selecionar a língua\"", page);
+        }
+
+        [Theory]
+        [InlineData("/l/HTTP-HEADERS-42")]
+        [InlineData("/css/label.min.css")]
+        public async Task A_public_response_sends_each_security_header_once(string path)
+        {
+            await AddProductAsync("HTTP-HEADERS-42");
+
+            HttpResponseMessage response = await NewClient().GetAsync(path, Token);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal(SecurityHeadersExtensions.PublicContentSecurityPolicy, response.Headers.GetValues("Content-Security-Policy").Single());
+            Assert.Contains("frame-ancestors 'none'", response.Headers.GetValues("Content-Security-Policy").Single());
+            Assert.Equal("DENY", response.Headers.GetValues("X-Frame-Options").Single());
+            Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
+            Assert.Equal("strict-origin-when-cross-origin", response.Headers.GetValues("Referrer-Policy").Single());
+            Assert.Equal(SecurityHeadersExtensions.PermissionsPolicy, response.Headers.GetValues("Permissions-Policy").Single());
+            Assert.False(response.Headers.Contains("Strict-Transport-Security"));
+        }
+
+        [Fact]
+        public async Task The_label_page_no_longer_repeats_its_policy_in_a_meta_tag()
+        {
+            await AddProductAsync("HTTP-HEADERS-42");
+
+            string page = await NewClient().GetStringAsync("/l/HTTP-HEADERS-42", Token);
+
+            Assert.DoesNotContain("http-equiv='Content-Security-Policy'", page);
+        }
+
+        [Fact]
+        public async Task The_admin_login_gets_the_security_headers_but_no_content_security_policy()
+        {
+            HttpResponseMessage response = await NewClient().GetAsync(LoginPath, Token);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.False(response.Headers.Contains("Content-Security-Policy"));
+            Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
+            Assert.Equal("DENY", response.Headers.GetValues("X-Frame-Options").Single());
         }
 
         [Fact]
@@ -410,8 +451,7 @@ namespace ELabel.IntegrationTests
             await AddProductAsync("HTTP-NEGLIGIBLE-29", nutrition: new NutritionInformation { Energy = new Energy(70f), CarbohydrateTotal = 2.6f, CarbohydrateSugar = 0.6f, Protein = 0.1f, Salt = 0.01f });
             HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-NEGLIGIBLE-29");
             request.Headers.AcceptLanguage.ParseAdd(language);
-            HttpClient client = _factory.WithWebHostBuilder(host => host.UseSetting("Producer:NegligibleNutrients", nameof(NegligibleNutrientsFormat.Statement)))
-                .CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+            HttpClient client = _factory.NewClient(_factory.WithWebHostBuilder(host => host.UseSetting("Producer:NegligibleNutrients", nameof(NegligibleNutrientsFormat.Statement))));
 
             string page = System.Net.WebUtility.HtmlDecode(await (await client.SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
@@ -520,7 +560,7 @@ namespace ELabel.IntegrationTests
             Assert.Contains("site administrator", page);
         }
 
-        private HttpClient NewClient() => _factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
+        private HttpClient NewClient() => _factory.NewClient();
 
         private static async Task<HttpResponseMessage> PostLoginAsync(HttpClient client, string userName, string password, string? returnUrl = null)
         {

@@ -145,6 +145,7 @@ app.UseStatusCodePagesWithReExecute("/Home/Error/{0}");
 
 // TLS ends at the reverse proxy, which owns the HTTPS redirect and Strict-Transport-Security.
 app.UseForwardedHeaders();
+app.UseSecurityHeaders();
 
 var cacheMaxAgeOneWeek = (60 * 60 * 24 * 7).ToString();
 app.UseStaticFiles(new StaticFileOptions

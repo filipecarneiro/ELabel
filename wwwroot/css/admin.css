@@ -34,3 +34,8 @@ a {
 .clickable {
     cursor: pointer;
 }
+
+/* 24 languages overflow a short window: the menu scrolls. */
+.language-menu {
+    max-height: 50vh;
+}

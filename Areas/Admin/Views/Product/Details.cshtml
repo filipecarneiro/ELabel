@@ -23,8 +23,7 @@
 
     <div class="dropdown">
         <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Download PDF/A</button>
-        @* 24 languages overflow a short window: the menu scrolls. *@
-        <ul class="dropdown-menu overflow-auto" style="max-height: 50vh">
+        <ul class="dropdown-menu overflow-auto language-menu">
             @foreach (System.Globalization.CultureInfo culture in LocalizationOptions.Value.SupportedUICultures!.OrderBy(c => c.NativeName, StringComparer.Create(System.Globalization.CultureInfo.InvariantCulture, true)))
             {
                 <li><a class="dropdown-item" asp-action="Pdf" asp-route-id="@Model?.Id" asp-route-culture="@culture.Name" lang="@culture.Name">@System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(culture.NativeName)</a></li>
