@@ -74,10 +74,6 @@
 		<value>Certifikovaný vegetarián od V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
-	<data name="Contains negligible amounts of" xml:space="preserve">
-		<value>Obsahuje zanedbatelné množství</value>
-		<comment>REGULATION (EU) No 1169/2011 Article 34 Section 5:&#13; https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId242</comment>
-	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
 		<value>Během těhotenství a kojení nepijte</value>
 		<comment>Responsible Consumption</comment>
