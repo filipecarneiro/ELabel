@@ -244,7 +244,34 @@ namespace ELabel.IntegrationTests
             Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
             Assert.Equal("strict-origin-when-cross-origin", response.Headers.GetValues("Referrer-Policy").Single());
             Assert.Equal(SecurityHeadersExtensions.PermissionsPolicy, response.Headers.GetValues("Permissions-Policy").Single());
+            Assert.Equal("same-origin", response.Headers.GetValues("Cross-Origin-Opener-Policy").Single());
+            Assert.Contains("require-trusted-types-for 'script'", response.Headers.GetValues("Content-Security-Policy").Single());
             Assert.False(response.Headers.Contains("Strict-Transport-Security"));
+        }
+
+        [Fact]
+        public async Task A_versioned_static_file_is_cached_for_a_year_and_an_unversioned_one_for_a_week()
+        {
+            HttpClient client = NewClient();
+
+            HttpResponseMessage versioned = await client.GetAsync("/css/label.min.css?v=1", Token);
+            HttpResponseMessage unversioned = await client.GetAsync("/img/icons.svg", Token);
+
+            Assert.Equal(StaticFileCaching.Versioned, versioned.Headers.GetValues("Cache-Control").Single());
+            Assert.Equal(StaticFileCaching.Unversioned, unversioned.Headers.GetValues("Cache-Control").Single());
+        }
+
+        [Fact]
+        public async Task The_label_loads_the_small_icon_sprite_and_its_signs_by_versioned_urls()
+        {
+            await AddProductAsync("HTTP-ICONS-42", certifications: new Certifications { Organic = true });
+
+            string page = await NewClient().GetStringAsync("/l/HTTP-ICONS-42", Token);
+
+            Assert.DoesNotContain("bootstrap-icons.svg", page);
+            Assert.Matches("""<use id="themeIcon" href="/img/icons\.svg\?v=[^"#]+#circle-half" />""", page);
+            Assert.Matches(@"src=""/img/certification-organic\.svg\?v=[^""]+""", page);
+            Assert.DoesNotMatch(@"src=""/img/[a-z-]+\.svg""", page);
         }
 
         [Fact]
@@ -266,6 +293,7 @@ namespace ELabel.IntegrationTests
             Assert.False(response.Headers.Contains("Content-Security-Policy"));
             Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
             Assert.Equal("DENY", response.Headers.GetValues("X-Frame-Options").Single());
+            Assert.Equal("same-origin", response.Headers.GetValues("Cross-Origin-Opener-Policy").Single());
         }
 
         [Fact]

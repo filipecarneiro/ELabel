@@ -16,7 +16,7 @@
                         <img class="sign img-fluid m-3"
                              width="74.63" height="50"
                              loading="lazy"
-                             src="~/img/certification-organic.svg"
+                             src="~/img/certification-organic.svg" asp-append-version="true"
                              alt="@ELabel.Localization.TextCase.UpperFirst(organic, System.Globalization.CultureInfo.CurrentCulture)"
                         >
                     </button>
@@ -32,7 +32,7 @@
                         <img class="sign img-fluid m-3"
                              width="42.49" height="50"
                              loading="lazy"
-                             src="~/img/certification-v-label-vegetarian.svg"
+                             src="~/img/certification-v-label-vegetarian.svg" asp-append-version="true"
                              alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegetarian").FirstOrDefault()?.Description ?? "Certifications"]">
                     </button>
                     <figcaption id="certification-v-label-vegetarian" popover="hint" class="figure-caption sign-caption" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegetarian").FirstOrDefault()?.Description ?? "Certifications"]</figcaption>
@@ -47,7 +47,7 @@
                         <img class="sign img-fluid m-3"
                              width="37.67" height="50"
                              loading="lazy"
-                             src="~/img/certification-v-label-vegan.svg"
+                             src="~/img/certification-v-label-vegan.svg" asp-append-version="true"
                              alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegan").FirstOrDefault()?.Description ?? "Certifications"]">
                     </button>
                     <figcaption id="certification-v-label-vegan" popover="hint" class="figure-caption sign-caption" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegan").FirstOrDefault()?.Description ?? "Certifications"]</figcaption>

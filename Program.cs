@@ -147,14 +147,9 @@ app.UseStatusCodePagesWithReExecute("/Home/Error/{0}");
 app.UseForwardedHeaders();
 app.UseSecurityHeaders();
 
-var cacheMaxAgeOneWeek = (60 * 60 * 24 * 7).ToString();
 app.UseStaticFiles(new StaticFileOptions
 {
-    OnPrepareResponse = ctx =>
-    {
-        ctx.Context.Response.Headers.Append(
-             "Cache-Control", $"public, max-age={cacheMaxAgeOneWeek}");
-    }
+    OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl = StaticFileCaching.CacheControlFor(ctx.Context.Request)
 });
 
 app.UseRouting();

@@ -3,7 +3,7 @@
 @* Hidden until theme.js shows it, as only the script can apply a choice. System is the default. *@
 <button type="button" id="themeButton" class="btn btn-sm btn-outline-secondary d-none" popovertarget="themeMenu" title="@Localizer["Select theme"]">
     <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-        <use id="themeIcon" href="/lib/bootstrap-icons/bootstrap-icons.svg#circle-half" />
+        <use id="themeIcon" href="@Url.Icon("circle-half")" />
     </svg>
     <span class="visually-hidden">@Localizer["Select theme"] (<span id="themeName">@Localizer["System"]</span>)</span>
 </button>
@@ -12,7 +12,7 @@
     <input type="radio" class="btn-check" name="theme" id="themeLight" value="light" autocomplete="off">
     <label for="themeLight" data-icon="brightness-high-fill">
         <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-            <use href="/lib/bootstrap-icons/bootstrap-icons.svg#brightness-high-fill" />
+            <use href="@Url.Icon("brightness-high-fill")" />
         </svg>
         <span>@Localizer["Light"]</span>
     </label>
@@ -20,7 +20,7 @@
     <input type="radio" class="btn-check" name="theme" id="themeDark" value="dark" autocomplete="off">
     <label for="themeDark" data-icon="moon-stars-fill">
         <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-            <use href="/lib/bootstrap-icons/bootstrap-icons.svg#moon-stars-fill" />
+            <use href="@Url.Icon("moon-stars-fill")" />
         </svg>
         <span>@Localizer["Dark"]</span>
     </label>
@@ -28,7 +28,7 @@
     <input type="radio" class="btn-check" name="theme" id="themeAuto" value="auto" autocomplete="off" checked>
     <label for="themeAuto" data-icon="circle-half">
         <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-            <use href="/lib/bootstrap-icons/bootstrap-icons.svg#circle-half" />
+            <use href="@Url.Icon("circle-half")" />
         </svg>
         <span>@Localizer["System"]</span>
     </label>

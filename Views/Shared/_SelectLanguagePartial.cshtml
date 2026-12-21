@@ -12,7 +12,7 @@
 @* A GET to this page with ?culture=, which the query string culture provider reads; label.js submits it without the button. *@
 <form id="formLanguage" class="d-flex align-items-center" action="@Context.Request.PathBase@Context.Request.Path" method="get">
     <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-        <use xlink:href="/lib/bootstrap-icons/bootstrap-icons.svg#translate" />
+        <use href="@Url.Icon("translate")" />
     </svg>
     <select id="selectLanguage" name="culture" class="ms-2 pointer" title="@Localizer["Select language"]" aria-label="@Localizer["Select language"]">
         @foreach (CultureInfo culture in LocOptions.Value.SupportedUICultures!)
