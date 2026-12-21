@@ -5,8 +5,8 @@ using System.Text.Json.Serialization;
 namespace ELabel.Localization
 {
     /// <summary>
-    /// Base terms of the label, such as ingredient categories, in each language with their grammatical forms.
-    /// Whole sentences stay in SharedResource.resx; a term is never composed into a sentence.
+    /// Terms and statements of the label as the law words them, in each language with their grammatical forms.
+    /// A view may join them only where no word needs declining: by a translated conjunction or before a colon.
     /// </summary>
     public interface IGlossary
     {
