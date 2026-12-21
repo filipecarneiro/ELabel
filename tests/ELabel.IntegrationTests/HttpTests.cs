@@ -179,14 +179,16 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
-        public async Task A_label_without_brand_or_appellation_writes_no_empty_heading()
+        public async Task A_label_without_brand_or_appellation_writes_no_empty_line_and_keeps_the_heading_order()
         {
             await AddProductAsync("HTTP-NO-BRAND-45");
 
             string page = await NewClient().GetStringAsync("/l/HTTP-NO-BRAND-45", Token);
 
-            Assert.DoesNotContain("<h2", page);
+            Assert.DoesNotContain("<p class=\"fs-1", page);
             Assert.DoesNotContain("<p class=\"fs-3\"></p>", page);
+            Assert.DoesNotContain("<h3", page);
+            Assert.Matches("<h1[^>]*>[^<]*</h1>(?:(?!<h[3-6]).)*<h2", System.Text.RegularExpressions.Regex.Replace(page, "\\s+", " "));
         }
 
         [Fact]
@@ -196,7 +198,7 @@ namespace ELabel.IntegrationTests
 
             string page = await NewClient().GetStringAsync("/l/HTTP-BRAND-46", Token);
 
-            Assert.Contains("<h2 class=\"fs-1\">Quinta Integra", page);
+            Assert.Contains("<p class=\"fs-1 fw-medium lh-sm mb-2\">Quinta Integra", page);
             Assert.Contains("<p class=\"fs-3\">Vinho Verde DOC</p>", page);
         }
 
@@ -458,7 +460,7 @@ namespace ELabel.IntegrationTests
 
             string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
-            Assert.Contains($"<h3 class=\"fs-4 first-letter-upper\">{indication}</h3>", page);
+            Assert.Contains($"<h2 class=\"fs-4 first-letter-upper\">{indication}</h2>", page);
         }
 
         [Theory]
@@ -490,7 +492,7 @@ namespace ELabel.IntegrationTests
 
             string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
-            Assert.Contains($"<h3 class=\"first-letter-upper\">{heading}</h3>", page);
+            Assert.Contains($"<h2 class=\"h3 first-letter-upper\">{heading}</h2>", page);
             Assert.Contains($"<th scope=\"col\" class=\"text-end fw-normal\">{caption}</th>", page);
             Assert.DoesNotContain("(100 ml)", page);
         }
@@ -550,7 +552,7 @@ namespace ELabel.IntegrationTests
 
             string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
-            Assert.Contains($"<h3 class=\"first-letter-upper\">{heading}</h3>", page);
+            Assert.Contains($"<h2 class=\"h3 first-letter-upper\">{heading}</h2>", page);
         }
 
         [Theory]

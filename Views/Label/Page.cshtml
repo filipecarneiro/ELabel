@@ -14,7 +14,7 @@
     <h1 class="fs-1 text-uppercase">@Model.Title</h1>
     @if (!String.IsNullOrWhiteSpace(Model.Brand))
     {
-        <h2 class="fs-1">@Model.Brand</h2>
+        <p class="fs-1 fw-medium lh-sm mb-2">@Model.Brand</p>
     }
     @if (!String.IsNullOrWhiteSpace(Model.WineInformation?.Appellation))
     {
@@ -82,7 +82,7 @@
 @if (Model.ProductIngredients is not null && Model.ProductIngredients.Count > 0)
 {
     <div class="pb-3">
-        <h3 class="first-letter-upper">@Glossary.GetOfficial("ingredients", CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h3>
+        <h2 class="h3 first-letter-upper">@Glossary.GetOfficial("ingredients", CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h2>
         <div class="ps-2">
 
             @Html.DisplayFor(model => model.ProductIngredients, "IngredientList")
@@ -101,7 +101,7 @@
 @if (Model.NutritionInformation is not null && Model.NutritionInformation.Energy is not null)
 {
     <div class="pb-3">
-        <h3 class="first-letter-upper">@Glossary.GetOfficial("nutrition declaration", CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h3>
+        <h2 class="h3 first-letter-upper">@Glossary.GetOfficial("nutrition declaration", CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h2>
         <div>
 
         @Html.DisplayFor(model => model.NutritionInformation)
@@ -114,7 +114,7 @@
 @if (Model.ResponsibleConsumption is not null && Model.ResponsibleConsumption.HasAny())
 {
     <div class="pb-3">
-        <h3>@Localizer["Responsible Consumption"]</h3>
+        <h2 class="h3">@Localizer["Responsible Consumption"]</h2>
         <div>
 
             @Html.DisplayFor(model => model.ResponsibleConsumption)
@@ -127,7 +127,7 @@
 @if (Model.Certifications is not null && Model.Certifications.HasAny())
 {
     <div class="pb-3">
-        <h3>@Localizer["Certifications"]</h3>
+        <h2 class="h3">@Localizer["Certifications"]</h2>
         <div>
 
             @Html.DisplayFor(model => model.Certifications)
@@ -143,7 +143,7 @@
 
             @if (OperatorTerms.GlossaryTerm(Model.FoodBusinessOperator.Type) is string indication)
             {
-                <h3 class="fs-4 first-letter-upper">@Glossary.GetOfficial(indication, CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h3>
+                <h2 class="fs-4 first-letter-upper">@Glossary.GetOfficial(indication, CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h2>
             }
 
             <p>
