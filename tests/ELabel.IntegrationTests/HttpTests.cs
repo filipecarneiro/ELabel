@@ -179,6 +179,28 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
+        public async Task A_label_without_brand_or_appellation_writes_no_empty_heading()
+        {
+            await AddProductAsync("HTTP-NO-BRAND-45");
+
+            string page = await NewClient().GetStringAsync("/l/HTTP-NO-BRAND-45", Token);
+
+            Assert.DoesNotContain("<h2", page);
+            Assert.DoesNotContain("<p class=\"fs-3\"></p>", page);
+        }
+
+        [Fact]
+        public async Task A_label_with_brand_and_appellation_writes_them_under_the_title()
+        {
+            await AddProductAsync("HTTP-BRAND-46", wine: new WineInformation { Appellation = "Vinho Verde DOC" }, brand: "Quinta Integração");
+
+            string page = await NewClient().GetStringAsync("/l/HTTP-BRAND-46", Token);
+
+            Assert.Contains("<h2 class=\"fs-1\">Quinta Integra", page);
+            Assert.Contains("<p class=\"fs-3\">Vinho Verde DOC</p>", page);
+        }
+
+        [Fact]
         public async Task The_language_form_gets_the_same_page_with_the_chosen_culture()
         {
             await AddProductAsync("HTTP-LANGUAGE-43");
@@ -631,7 +653,7 @@ namespace ELabel.IntegrationTests
             await context.SaveChangesAsync(Token);
         }
 
-        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, NutritionInformation? nutrition = null, ulong? ean = null, Certifications? certifications = null, string? country = null)
+        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, NutritionInformation? nutrition = null, ulong? ean = null, Certifications? certifications = null, string? country = null, string? brand = null)
         {
             using IServiceScope scope = _factory.Services.CreateScope();
             ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -643,6 +665,7 @@ namespace ELabel.IntegrationTests
             {
                 Id = Guid.NewGuid(),
                 Name = $"Integration Reserva {sku}",
+                Brand = brand,
                 Kind = ProductKind.Wine,
                 Volume = 0.75f,
                 WineInformation = wine ?? new WineInformation(),

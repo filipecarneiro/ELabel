@@ -12,8 +12,14 @@
 
 <div class="text-center py-3">
     <h1 class="fs-1 text-uppercase">@Model.Title</h1>
-    <h2 class="fs-1">@Model.Brand</h2>
-    <p class="fs-3">@Model.WineInformation?.Appellation</p>
+    @if (!String.IsNullOrWhiteSpace(Model.Brand))
+    {
+        <h2 class="fs-1">@Model.Brand</h2>
+    }
+    @if (!String.IsNullOrWhiteSpace(Model.WineInformation?.Appellation))
+    {
+        <p class="fs-3">@Model.WineInformation.Appellation</p>
+    }
 </div>
 
 @if (Model.Images != null && Model.Images.Count > 0)
