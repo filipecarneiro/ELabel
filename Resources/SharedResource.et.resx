@@ -59,7 +59,7 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
 	<data name="Admin Dashboard" xml:space="preserve">
-		<value>Administreerimise armatuurlaud</value>
+		<value>Halduspaneel</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Certifications" xml:space="preserve">
@@ -67,11 +67,11 @@
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Sertifitseeritud vegan V-Labeli järgi</value>
+		<value>V-Labeli poolt sertifitseeritud vegantoode</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>V-Labeli poolt sertifitseeritud taimetoitlane</value>
+		<value>V-Labeli poolt sertifitseeritud taimetoode</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -79,15 +79,15 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when below legal drinking age" xml:space="preserve">
-		<value>Ärge jooge, kui olete noorem kui seaduslik joomine</value>
+		<value>Ärge jooge, kui olete alkoholi tarvitamiseks seadusega lubatud vanusest noorem</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when driving a car, motorbike or operating machinery" xml:space="preserve">
-		<value>Ärge jooge auto, mootorratta või masinatega sõites</value>
+		<value>Ärge jooge auto või mootorratta juhtimisel ega masinate käsitsemisel</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
-		<value>Elektrooniline märgis, mille on esitanud:</value>
+		<value>Elektroonilise märgise pakub</value>
 		<comment>Footer</comment>
 	</data>
 	<data name="Enrichment substance" xml:space="preserve">
@@ -95,11 +95,11 @@
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Home Page" xml:space="preserve">
-		<value>Koduleht</value>
+		<value>Avaleht</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Avatud E-sildi projekt GitHub</value>
+		<value>Projekt Open E-Label GitHubis</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>See silt pole saadaval. Kahju sellest.</value>
+		<value>See märgis ei ole saadaval. Vabandame.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

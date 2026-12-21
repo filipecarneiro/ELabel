@@ -59,7 +59,7 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
 	<data name="Admin Dashboard" xml:space="preserve">
-		<value>Panneau Administrateur</value>
+		<value>Tableau de bord d’administration</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Certifications" xml:space="preserve">
@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Ouvrir le projet E-Label sur GitHub</value>
+		<value>Le projet Open E-Label sur GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Ce libellé n'est pas disponible. Désolé pour ça.</value>
+		<value>Cette étiquette n’est pas disponible. Nous en sommes désolés.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

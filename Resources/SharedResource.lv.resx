@@ -63,15 +63,15 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Certifications" xml:space="preserve">
-		<value>Sertifikāciju</value>
+		<value>Sertifikāti</value>
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Sertificēts vegāns ar V-Label</value>
+		<value>V-Label sertificēts kā vegānisks</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>Sertificēts veģetārietis ar V-Label</value>
+		<value>V-Label sertificēts kā veģetārs</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -79,7 +79,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when below legal drinking age" xml:space="preserve">
-		<value>Nedzeriet, ja neesat sasniedzis atļauto dzeršanas vecumu</value>
+		<value>Nedzeriet, ja neesat sasniedzis likumā noteikto alkohola lietošanas vecumu</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when driving a car, motorbike or operating machinery" xml:space="preserve">
@@ -87,7 +87,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
-		<value>Elektronisko etiķeti, ko nodrošina</value>
+		<value>Elektronisko etiķeti nodrošina</value>
 		<comment>Footer</comment>
 	</data>
 	<data name="Enrichment substance" xml:space="preserve">
@@ -95,11 +95,11 @@
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Home Page" xml:space="preserve">
-		<value>Mājas lapā</value>
+		<value>Sākumlapa</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Atveriet E-Label projektu vietnē GitHub</value>
+		<value>Open E-Label projekts vietnē GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -107,7 +107,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Orange wine" xml:space="preserve">
-		<value>Apelsīnu vīns</value>
+		<value>Oranžais vīns</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Šī etiķete nav pieejama. Atvainojiet par to.</value>
+		<value>Šī etiķete nav pieejama. Atvainojamies.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

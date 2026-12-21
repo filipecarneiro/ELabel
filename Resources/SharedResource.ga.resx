@@ -71,7 +71,7 @@
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>Deimhnithe vegetarian ag V-Lipéad</value>
+		<value>Feoilséantach deimhnithe ag V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -83,7 +83,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when driving a car, motorbike or operating machinery" xml:space="preserve">
-		<value>Ná hól agus tú ag tiomáint gluaisteáin, gluaisrothair nó innealra oibriúcháin</value>
+		<value>Ná hól agus tú ag tiomáint gluaisteáin nó gluaisrothair nó ag oibriú innealra</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Oscail tionscadal E-Label ar GitHub</value>
+		<value>Tionscadal Open E-Label ar GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -119,11 +119,11 @@
 		<comment>WineType</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
-		<value>Tomhaltas Freagrach</value>
+		<value>Tomhaltas freagrach</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Rosé wine" xml:space="preserve">
-		<value>Fíon Rosé</value>
+		<value>Fíon rosé</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Níl an lipéad seo ar fáil. Tá brón orm faoi sin.</value>
+		<value>Níl an lipéad seo ar fáil. Tá brón orainn.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

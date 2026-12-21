@@ -200,7 +200,8 @@
     <meta property="og:image" content="@Model.ShareImageUrl">
     @{
         string language = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
-        string description = string.Format(CultureInfo.CurrentCulture, Localizer["{0} and {1}"].Value, Glossary.GetOfficial("ingredients", language), Glossary.GetOfficial("nutrition declaration", language));
+        @* A comma needs no translation; the conjunction of Irish is English, kept for the operator indications 2019/33 lacks in Irish. *@
+        string description = $"{Glossary.GetOfficial("ingredients", language)}, {Glossary.GetOfficial("nutrition declaration", language)}";
     }
     <meta property="og:description" content="@TextCase.UpperFirst(description, CultureInfo.CurrentCulture).">
 }

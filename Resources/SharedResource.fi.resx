@@ -59,7 +59,7 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
 	<data name="Admin Dashboard" xml:space="preserve">
-		<value>Hallintahallintapaneeli</value>
+		<value>Hallintapaneeli</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Certifications" xml:space="preserve">
@@ -67,11 +67,11 @@
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>V-Labelin sertifioima vegaani</value>
+		<value>V-Labelin vegaaniseksi sertifioima</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>V-Labelin sertifioitu kasvissyöjä</value>
+		<value>V-Labelin kasvissyöjille sopivaksi sertifioima</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -87,7 +87,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
-		<value>Sähköinen etiketti tarjoaa</value>
+		<value>Sähköisen etiketin tarjoaa</value>
 		<comment>Footer</comment>
 	</data>
 	<data name="Enrichment substance" xml:space="preserve">
@@ -95,15 +95,15 @@
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Home Page" xml:space="preserve">
-		<value>Kotisivu</value>
+		<value>Etusivu</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Avaa E-Label-projekti GitHubissa</value>
+		<value>Open E-Label -projekti GitHubissa</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
-		<value>Avoimen lähdekoodin ratkaisu elektronisille tarroille</value>
+		<value>Avoimen lähdekoodin ratkaisu sähköisille etiketeille</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Orange wine" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Tämä tunniste ei ole saatavilla. Anteeksi tuosta.</value>
+		<value>Tämä etiketti ei ole saatavilla. Pahoittelemme.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

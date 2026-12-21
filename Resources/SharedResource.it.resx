@@ -59,15 +59,15 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
 	<data name="Admin Dashboard" xml:space="preserve">
-		<value>Pannello di amministrazione </value>
+		<value>Pannello di amministrazione</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Certifications" xml:space="preserve">
-		<value>Certificazione</value>
+		<value>Certificazioni</value>
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Certificato Vegano da V-Label</value>
+		<value>Certificato vegano da V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
@@ -79,7 +79,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when below legal drinking age" xml:space="preserve">
-		<value>Non bere quando hai meno dell'età legale per bere</value>
+		<value>Non bere se non hai l’età legale per bere</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when driving a car, motorbike or operating machinery" xml:space="preserve">
@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Aprire il progetto E-Label su GitHub</value>
+		<value>Il progetto Open E-Label su GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -107,11 +107,11 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Orange wine" xml:space="preserve">
-		<value>Vino all'arancia</value>
+		<value>Vino orange</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
-		<value>pagina non trovata</value>
+		<value>Pagina non trovata</value>
 		<comment>404 page title</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
@@ -123,7 +123,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Rosé wine" xml:space="preserve">
-		<value>Vini rosé</value>
+		<value>Vino rosato</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Questa etichetta non è disponibile. Mi dispiace per questo.</value>
+		<value>Questa etichetta non è disponibile. Ci dispiace.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">
@@ -147,7 +147,7 @@
 		<comment>Footer message</comment>
 	</data>
 	<data name="White wine" xml:space="preserve">
-		<value>Vini bianco</value>
+		<value>Vino bianco</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="{0} and {1}" xml:space="preserve">

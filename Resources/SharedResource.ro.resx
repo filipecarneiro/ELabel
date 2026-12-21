@@ -59,11 +59,11 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
 	<data name="Admin Dashboard" xml:space="preserve">
-		<value>Tabloul de bord administrativ</value>
+		<value>Panou de administrare</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Certifications" xml:space="preserve">
-		<value>Certificari</value>
+		<value>Certificări</value>
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
@@ -95,11 +95,11 @@
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Home Page" xml:space="preserve">
-		<value>Pagina principala</value>
+		<value>Pagina principală</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Deschideți proiectul E-Label pe GitHub</value>
+		<value>Proiectul Open E-Label pe GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Această etichetă nu este disponibilă. Îmi pare rău pentru asta.</value>
+		<value>Această etichetă nu este disponibilă. Ne pare rău.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">
@@ -147,7 +147,7 @@
 		<comment>Footer message</comment>
 	</data>
 	<data name="White wine" xml:space="preserve">
-		<value>vin alb</value>
+		<value>Vin alb</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="{0} and {1}" xml:space="preserve">

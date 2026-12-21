@@ -59,7 +59,7 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
 	<data name="Admin Dashboard" xml:space="preserve">
-		<value>Administratie Dashboard</value>
+		<value>Beheerdashboard</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Certifications" xml:space="preserve">
@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Open het E-Label-project op GitHub</value>
+		<value>Het Open E-Label-project op GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -115,7 +115,7 @@
 		<comment>404 page title</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
-		<value>rode wijn</value>
+		<value>Rode wijn</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
@@ -123,7 +123,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Rosé wine" xml:space="preserve">
-		<value>Rosé wijn</value>
+		<value>Roséwijn</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Dit label is niet beschikbaar. Sorry daarvoor.</value>
+		<value>Dit etiket is niet beschikbaar. Excuses.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">
@@ -147,7 +147,7 @@
 		<comment>Footer message</comment>
 	</data>
 	<data name="White wine" xml:space="preserve">
-		<value>witte wijn</value>
+		<value>Witte wijn</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="{0} and {1}" xml:space="preserve">

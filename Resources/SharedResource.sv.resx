@@ -67,11 +67,11 @@
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Certifierad vegan av V-Label</value>
+		<value>Certifierad som vegansk av V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>Certifierad vegetarian av V-Label</value>
+		<value>Certifierad som vegetarisk av V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -79,7 +79,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when below legal drinking age" xml:space="preserve">
-		<value>Drick inte när du är under laglig ålder för alkohol</value>
+		<value>Drick inte om du är under den lagliga åldersgränsen för alkohol</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when driving a car, motorbike or operating machinery" xml:space="preserve">
@@ -87,7 +87,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
-		<value>Elektronisk etikett tillhandahålls av</value>
+		<value>Elektronisk etikett tillhandahållen av</value>
 		<comment>Footer</comment>
 	</data>
 	<data name="Enrichment substance" xml:space="preserve">
@@ -95,11 +95,11 @@
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Home Page" xml:space="preserve">
-		<value>Hemsida</value>
+		<value>Startsida</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Öppna E-Label-projektet på GitHub</value>
+		<value>Open E-Label-projektet på GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -107,11 +107,11 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Orange wine" xml:space="preserve">
-		<value>Orange vin</value>
+		<value>Orangevin</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
-		<value>sidan hittas inte</value>
+		<value>Sidan hittades inte</value>
 		<comment>404 page title</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Den här etiketten är inte tillgänglig. Förlåt för det.</value>
+		<value>Den här etiketten är inte tillgänglig. Vi ber om ursäkt.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

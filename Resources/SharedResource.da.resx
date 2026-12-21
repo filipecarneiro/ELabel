@@ -71,7 +71,7 @@
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>Certificeret vegetar af V-Label</value>
+		<value>Certificeret vegetarisk af V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -95,11 +95,11 @@
 		<comment>IngredientCategory</comment>
 	</data>
 	<data name="Home Page" xml:space="preserve">
-		<value>Hjemmeside</value>
+		<value>Forside</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Åbn E-Label-projekt på GitHub</value>
+		<value>Open E-Label-projektet på GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -107,7 +107,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Orange wine" xml:space="preserve">
-		<value>Orange vin</value>
+		<value>Orangevin</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
@@ -115,7 +115,7 @@
 		<comment>404 page title</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
-		<value>rødvin</value>
+		<value>Rødvin</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Denne etiket er ikke tilgængelig. Det er jeg ked af.</value>
+		<value>Denne etiket er ikke tilgængelig. Det beklager vi.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">
@@ -143,11 +143,11 @@
 		<comment>Footer message</comment>
 	</data>
 	<data name="Web Content Accessibility Guidelines (WCAG) 2.2" xml:space="preserve">
-		<value>Web Content Accessibility Guidelines (WCAG) 2.2</value>
+		<value>Retningslinjer for tilgængeligt webindhold (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="White wine" xml:space="preserve">
-		<value>hvidvin</value>
+		<value>Hvidvin</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="{0} and {1}" xml:space="preserve">

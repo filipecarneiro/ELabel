@@ -67,11 +67,11 @@
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Zertifiziert vegan durch V-Label</value>
+		<value>Von V-Label als vegan zertifiziert</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>Zertifizierter Vegetarier durch V-Label</value>
+		<value>Von V-Label als vegetarisch zertifiziert</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Öffnen Sie das E-Label-Projekt auf GitHub</value>
+		<value>Das Projekt Open E-Label auf GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -107,7 +107,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Orange wine" xml:space="preserve">
-		<value>Orange Wein</value>
+		<value>Orangewein</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Dieses Label ist nicht verfügbar. Das tut mir leid.</value>
+		<value>Dieses Etikett ist nicht verfügbar. Das tut uns leid.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

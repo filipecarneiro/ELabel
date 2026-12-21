@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>E-Label projekt megnyitása a GitHub</value>
+		<value>Az Open E-Label projekt a GitHubon</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -107,7 +107,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Orange wine" xml:space="preserve">
-		<value>Narancs bor</value>
+		<value>Narancsbor</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
@@ -115,7 +115,7 @@
 		<comment>404 page title</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
-		<value>vörösbor</value>
+		<value>Vörösbor</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Ez a címke nem érhető el. Sajnálom az esetet.</value>
+		<value>Ez a címke nem érhető el. Sajnáljuk.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

@@ -205,8 +205,9 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
-        [InlineData("pt", "Ingredientes e declaração nutricional.")]
-        [InlineData("de", "Zutaten und Nährwertdeklaration.")]
+        [InlineData("pt", "Ingredientes, declaração nutricional.")]
+        [InlineData("de", "Zutaten, Nährwertdeklaration.")]
+        [InlineData("ga", "Comhábhair, dearbhú cothúcháin.")]
         public async Task The_share_description_names_the_sections_as_the_law_does(string language, string description)
         {
             await AddProductAsync("HTTP-SHARE-28");

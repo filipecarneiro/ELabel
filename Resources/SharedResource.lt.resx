@@ -67,11 +67,11 @@
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Sertifikuotas veganas pagal "V-Label"</value>
+		<value>„V-Label“ sertifikuotas kaip veganiškas</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>Sertifikuotas vegetaras pagal "V-Label"</value>
+		<value>„V-Label“ sertifikuotas kaip vegetariškas</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -79,7 +79,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when below legal drinking age" xml:space="preserve">
-		<value>Negerkite, kai jaunesnis nei teisėtas alkoholio vartojimo amžius</value>
+		<value>Negerkite, jei nesate sulaukę teisėto alkoholio vartojimo amžiaus</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when driving a car, motorbike or operating machinery" xml:space="preserve">
@@ -87,7 +87,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
-		<value>Pateikta elektroninė etiketė</value>
+		<value>Elektroninę etiketę teikia</value>
 		<comment>Footer</comment>
 	</data>
 	<data name="Enrichment substance" xml:space="preserve">
@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Atidarykite „E-Label“ projektą „GitHub“.</value>
+		<value>„Open E-Label“ projektas „GitHub“ svetainėje</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -107,7 +107,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Orange wine" xml:space="preserve">
-		<value>Apelsinų vynas</value>
+		<value>Oranžinis vynas</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Ši etiketė nepasiekiama. Atsiprašau dėl to.</value>
+		<value>Ši etiketė nepasiekiama. Atsiprašome.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">
@@ -147,7 +147,7 @@
 		<comment>Footer message</comment>
 	</data>
 	<data name="White wine" xml:space="preserve">
-		<value>baltas vynas</value>
+		<value>Baltasis vynas</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="{0} and {1}" xml:space="preserve">

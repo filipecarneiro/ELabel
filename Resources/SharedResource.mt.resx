@@ -75,7 +75,7 @@
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
-		<value>Tixrobx waqt it- tqala u t- treddigħ</value>
+		<value>Tixrobx waqt it-tqala u t-treddigħ</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when below legal drinking age" xml:space="preserve">
@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Iftaħ il-proġett E-Label fuq GitHub</value>
+		<value>Il-proġett Open E-Label fuq GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -119,11 +119,11 @@
 		<comment>WineType</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
-		<value>Konsum Responsabbli</value>
+		<value>Konsum responsabbli</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Rosé wine" xml:space="preserve">
-		<value>Inbid Rosé</value>
+		<value>Inbid rosé</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">

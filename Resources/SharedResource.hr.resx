@@ -63,15 +63,15 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Certifications" xml:space="preserve">
-		<value>Certifikate</value>
+		<value>Certifikati</value>
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Veganski certificirani od V-Label</value>
+		<value>Veganski certificirano od strane V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>Certificirani vegetarijanac po V-etiketi</value>
+		<value>Vegetarijanski certificirano od strane V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -79,15 +79,15 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when below legal drinking age" xml:space="preserve">
-		<value>Nemojte piti kada je ispod zakonske dobi za piće</value>
+		<value>Ne pijte ako ste mlađi od zakonski dopuštene dobi za konzumaciju alkohola</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when driving a car, motorbike or operating machinery" xml:space="preserve">
-		<value>Ne pijte dok vozite automobil, motocikl ili upravljajte strojevima</value>
+		<value>Ne pijte dok vozite automobil ili motocikl ili upravljate strojevima</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
-		<value>Elektronička naljepnica koju pruža</value>
+		<value>Elektroničku etiketu pruža</value>
 		<comment>Footer</comment>
 	</data>
 	<data name="Enrichment substance" xml:space="preserve">
@@ -99,11 +99,11 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Otvori projekt E-Label na GitHub</value>
+		<value>Projekt Open E-Label na GitHubu</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
-		<value>Rješenje otvorenog koda za elektroničke naljepnice</value>
+		<value>Rješenje otvorenog koda za elektroničke etikete</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Orange wine" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Ova oznaka nije dostupna. Žao mi je zbog toga.</value>
+		<value>Ova etiketa nije dostupna. Žao nam je.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

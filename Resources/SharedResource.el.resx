@@ -67,11 +67,11 @@
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Πιστοποιημένο Vegan από την V-Label</value>
+		<value>Πιστοποιημένο ως vegan από τη V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>Πιστοποιημένος χορτοφάγος από την V-Label</value>
+		<value>Πιστοποιημένο ως χορτοφαγικό από τη V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Ανοίξτε το έργο E-Label στο GitHub</value>
+		<value>Το έργο Open E-Label στο GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -131,11 +131,11 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="Select theme" xml:space="preserve">
-		<value>Επέλεξε θέμα</value>
+		<value>Επιλέξτε θέμα</value>
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Αυτή η ετικέτα δεν είναι διαθέσιμη. Συγνώμη για αυτό.</value>
+		<value>Αυτή η ετικέτα δεν είναι διαθέσιμη. Λυπούμαστε.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

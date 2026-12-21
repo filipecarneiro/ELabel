@@ -59,7 +59,7 @@
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
 	<data name="Admin Dashboard" xml:space="preserve">
-		<value>Riadiaci panel správy</value>
+		<value>Panel správy</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Certifications" xml:space="preserve">
@@ -67,11 +67,11 @@
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Certifikovaný vegan od V-Label</value>
+		<value>Certifikované ako vegánske organizáciou V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>Certifikovaný vegetarián od V-Label</value>
+		<value>Certifikované ako vegetariánske organizáciou V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -87,7 +87,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
-		<value>Elektronický štítok poskytuje</value>
+		<value>Elektronickú etiketu poskytuje</value>
 		<comment>Footer</comment>
 	</data>
 	<data name="Enrichment substance" xml:space="preserve">
@@ -99,11 +99,11 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Otvorte projekt E-Label na GitHub</value>
+		<value>Projekt Open E-Label na GitHube</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
-		<value>Open source riešenie pre elektronické štítky</value>
+		<value>Open source riešenie pre elektronické etikety</value>
 		<comment>Home</comment>
 	</data>
 	<data name="Orange wine" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Tento štítok nie je k dispozícii. Ospravedlňujeme sa za to.</value>
+		<value>Táto etiketa nie je k dispozícii. Ospravedlňujeme sa.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

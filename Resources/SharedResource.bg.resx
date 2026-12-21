@@ -67,11 +67,11 @@
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Сертифициран веган от V-Label</value>
+		<value>Сертифицирано като веганско от V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>Сертифициран вегетарианец от V-Label</value>
+		<value>Сертифицирано като вегетарианско от V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -83,7 +83,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when driving a car, motorbike or operating machinery" xml:space="preserve">
-		<value>Не употребявайте алкохол, когато шофирате автомобил, мотоциклет или работите с машини.</value>
+		<value>Не употребявайте алкохол, когато шофирате автомобил, мотоциклет или работите с машини</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Отворен проект E-Label в GitHub</value>
+		<value>Проектът Open E-Label в GitHub</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -107,7 +107,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Orange wine" xml:space="preserve">
-		<value>Пенливо вино</value>
+		<value>Оранжево вино</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
@@ -115,7 +115,7 @@
 		<comment>404 page title</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
-		<value>Бяло вино</value>
+		<value>Червено вино</value>
 		<comment>WineType</comment>
 	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Този етикет не е наличен. Съжалявам за това.</value>
+		<value>Този етикет не е наличен. Съжаляваме.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">

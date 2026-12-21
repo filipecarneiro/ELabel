@@ -67,7 +67,7 @@
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Certificiran vegan s strani V-Label</value>
+		<value>Certificirano kot vegansko s strani V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
@@ -83,7 +83,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when driving a car, motorbike or operating machinery" xml:space="preserve">
-		<value>Ne pijte med vožnjo avtomobila, motorja ali strojev</value>
+		<value>Ne pijte med vožnjo avtomobila ali motornega kolesa ali med upravljanjem strojev</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Electronic label provided by" xml:space="preserve">
@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Odprite projekt E-Label na GitHub</value>
+		<value>Projekt Open E-Label na GitHubu</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -135,11 +135,11 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Ta oznaka ni na voljo. Oprostite za to.</value>
+		<value>Ta etiketa ni na voljo. Opravičujemo se.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">
-		<value>Smernice za spletne dostopnosti</value>
+		<value>Smernice za dostopnost spleta</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Web Content Accessibility Guidelines (WCAG) 2.2" xml:space="preserve">

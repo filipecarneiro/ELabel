@@ -67,11 +67,11 @@
 		<comment>Certifications</comment>
 	</data>
 	<data name="Certified Vegan by V-Label" xml:space="preserve">
-		<value>Certyfikowany wegański przez V-Label</value>
+		<value>Certyfikat wegański V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
-		<value>Certyfikowany wegetarianin przez V-Label</value>
+		<value>Certyfikat wegetariański V-Label</value>
 		<comment>https://www.v-label.com/</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
@@ -79,7 +79,7 @@
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when below legal drinking age" xml:space="preserve">
-		<value>Nie pij, gdy nie osiągnąłeś wieku uprawniającego do spożywania alkoholu</value>
+		<value>Nie pij przed osiągnięciem wieku uprawniającego do spożywania alkoholu</value>
 		<comment>Responsible Consumption</comment>
 	</data>
 	<data name="Don't drink when driving a car, motorbike or operating machinery" xml:space="preserve">
@@ -99,7 +99,7 @@
 		<comment>Home</comment>
 	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
-		<value>Otwórz projekt E-Label na GitHub</value>
+		<value>Projekt Open E-Label na GitHubie</value>
 		<comment>Footer message</comment>
 	</data>
 	<data name="Open-source solution for electronic labels" xml:space="preserve">
@@ -111,7 +111,7 @@
 		<comment>WineType</comment>
 	</data>
 	<data name="Page not found" xml:space="preserve">
-		<value>Strona nie znaleziona</value>
+		<value>Nie znaleziono strony</value>
 		<comment>404 page title</comment>
 	</data>
 	<data name="Red wine" xml:space="preserve">
@@ -135,7 +135,7 @@
 		<comment>Header message</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
-		<value>Ta etykieta jest niedostępna. Przepraszam za to.</value>
+		<value>Ta etykieta jest niedostępna. Przepraszamy.</value>
 		<comment>404 page content</comment>
 	</data>
 	<data name="Web Accessibility Guidelines" xml:space="preserve">
