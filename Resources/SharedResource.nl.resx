@@ -134,6 +134,22 @@
 		<value>Selecteer thema</value>
 		<comment>Header message</comment>
 	</data>
+	<data name="Light" xml:space="preserve">
+		<value>Licht</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Dark" xml:space="preserve">
+		<value>Donker</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="System" xml:space="preserve">
+		<value>Systeem</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Apply" xml:space="preserve">
+		<value>Toepassen</value>
+		<comment>Language form button</comment>
+	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Dit etiket is niet beschikbaar. Excuses.</value>
 		<comment>404 page content</comment>

@@ -134,6 +134,22 @@
 		<value>Seleccione el tema</value>
 		<comment>Header message</comment>
 	</data>
+	<data name="Light" xml:space="preserve">
+		<value>Claro</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Dark" xml:space="preserve">
+		<value>Oscuro</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="System" xml:space="preserve">
+		<value>Sistema</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Apply" xml:space="preserve">
+		<value>Aplicar</value>
+		<comment>Language form button</comment>
+	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Esta etiqueta no está disponible. Lo sentimos.</value>
 		<comment>404 page content</comment>

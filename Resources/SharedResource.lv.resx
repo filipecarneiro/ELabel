@@ -134,6 +134,22 @@
 		<value>Izvēlieties tēmu</value>
 		<comment>Header message</comment>
 	</data>
+	<data name="Light" xml:space="preserve">
+		<value>Gaišs</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Dark" xml:space="preserve">
+		<value>Tumšs</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="System" xml:space="preserve">
+		<value>Sistēmas</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Apply" xml:space="preserve">
+		<value>Lietot</value>
+		<comment>Language form button</comment>
+	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Šī etiķete nav pieejama. Atvainojamies.</value>
 		<comment>404 page content</comment>

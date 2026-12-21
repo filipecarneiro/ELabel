@@ -134,6 +134,22 @@
 		<value>Selectați tema</value>
 		<comment>Header message</comment>
 	</data>
+	<data name="Light" xml:space="preserve">
+		<value>Luminoasă</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Dark" xml:space="preserve">
+		<value>Întunecată</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="System" xml:space="preserve">
+		<value>Sistem</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Apply" xml:space="preserve">
+		<value>Aplică</value>
+		<comment>Language form button</comment>
+	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Această etichetă nu este disponibilă. Ne pare rău.</value>
 		<comment>404 page content</comment>

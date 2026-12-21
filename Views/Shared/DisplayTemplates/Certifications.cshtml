@@ -7,44 +7,50 @@
 }
 
 <div class="text-center mx-5">
-    <div class="row align-items-start position-relative">
+    <div class="row align-items-start">
         @if(Model.Organic)
         {
             <div class="col">
-                <figure class="figure css-tooltip" tabindex="0">
-                    <img class="sign img-fluid m-3"
-                         width="74.63" height="50"
-                         loading="lazy"
-                         src="~/img/certification-organic.svg"
-                         alt="@ELabel.Localization.TextCase.UpperFirst(organic, System.Globalization.CultureInfo.CurrentCulture)"
-                    >
-                    <figcaption class="figure-caption css-tooltip-text first-letter-upper" aria-hidden="true">@organic</figcaption>
+                <figure class="figure">
+                    <button type="button" class="sign-invoker" interestfor="certification-organic">
+                        <img class="sign img-fluid m-3"
+                             width="74.63" height="50"
+                             loading="lazy"
+                             src="~/img/certification-organic.svg"
+                             alt="@ELabel.Localization.TextCase.UpperFirst(organic, System.Globalization.CultureInfo.CurrentCulture)"
+                        >
+                    </button>
+                    <figcaption id="certification-organic" popover="hint" class="figure-caption sign-caption first-letter-upper" aria-hidden="true">@organic</figcaption>
                 </figure>
             </div>
         }
         @if (Model.Vegetarian)
         {
             <div class="col">
-                <figure class="figure css-tooltip" tabindex="0">
-                    <img class="sign img-fluid m-3"
-                         width="42.49" height="50"
-                         loading="lazy"
-                         src="~/img/certification-v-label-vegetarian.svg"
-                         alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegetarian").FirstOrDefault()?.Description ?? "Certifications"]">
-                    <figcaption class="figure-caption css-tooltip-text" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegetarian").FirstOrDefault()?.Description ?? "Certifications"]</figcaption>
+                <figure class="figure">
+                    <button type="button" class="sign-invoker" interestfor="certification-v-label-vegetarian">
+                        <img class="sign img-fluid m-3"
+                             width="42.49" height="50"
+                             loading="lazy"
+                             src="~/img/certification-v-label-vegetarian.svg"
+                             alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegetarian").FirstOrDefault()?.Description ?? "Certifications"]">
+                    </button>
+                    <figcaption id="certification-v-label-vegetarian" popover="hint" class="figure-caption sign-caption" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegetarian").FirstOrDefault()?.Description ?? "Certifications"]</figcaption>
                 </figure>
             </div>
         }
         @if (Model.Vegan)
         {
             <div class="col">
-                <figure class="figure css-tooltip" tabindex="0">
-                    <img class="sign img-fluid m-3"
-                         width="37.67" height="50"
-                         loading="lazy"
-                         src="~/img/certification-v-label-vegan.svg"
-                         alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegan").FirstOrDefault()?.Description ?? "Certifications"]">
-                    <figcaption class="figure-caption css-tooltip-text" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegan").FirstOrDefault()?.Description ?? "Certifications"]</figcaption>
+                <figure class="figure">
+                    <button type="button" class="sign-invoker" interestfor="certification-v-label-vegan">
+                        <img class="sign img-fluid m-3"
+                             width="37.67" height="50"
+                             loading="lazy"
+                             src="~/img/certification-v-label-vegan.svg"
+                             alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegan").FirstOrDefault()?.Description ?? "Certifications"]">
+                    </button>
+                    <figcaption id="certification-v-label-vegan" popover="hint" class="figure-caption sign-caption" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vegan").FirstOrDefault()?.Description ?? "Certifications"]</figcaption>
                 </figure>
             </div>
         }

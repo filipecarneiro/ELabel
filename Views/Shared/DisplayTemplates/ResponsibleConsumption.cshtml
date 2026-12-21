@@ -2,46 +2,52 @@
 @inject IHtmlLocalizer<SharedResource> Localizer
 
 <div class="text-center mx-5">
-    <div class="row align-items-start position-relative">
+    <div class="row align-items-start">
         @if (Model.WarningDrinkingDuringPregnancy)
         {
             <div class="col">
-                <figure class="figure css-tooltip" tabindex="0">
-                    <img class="sign img-fluid m-3"
-                         width="50" height="50"
-                         loading="lazy"
-                         src="~/img/warning-drinking-during-pregnancy.svg"
-                         alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingDuringPregnancy").FirstOrDefault()?.Description ?? "Responsible Consumption"]"
-                    >
-                    <figcaption class="figure-caption css-tooltip-text" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingDuringPregnancy").FirstOrDefault()?.Description ?? "Responsible Consumption"]</figcaption>
+                <figure class="figure">
+                    <button type="button" class="sign-invoker" interestfor="warning-drinking-during-pregnancy">
+                        <img class="sign img-fluid m-3"
+                             width="50" height="50"
+                             loading="lazy"
+                             src="~/img/warning-drinking-during-pregnancy.svg"
+                             alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingDuringPregnancy").FirstOrDefault()?.Description ?? "Responsible Consumption"]"
+                        >
+                    </button>
+                    <figcaption id="warning-drinking-during-pregnancy" popover="hint" class="figure-caption sign-caption" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingDuringPregnancy").FirstOrDefault()?.Description ?? "Responsible Consumption"]</figcaption>
                 </figure>
             </div>
         }
         @if (Model.WarningDrinkingBelowLegalAge)
         {
             <div class="col">
-                <figure class="figure css-tooltip" tabindex="0">
-                    <img class="sign img-fluid m-3"
-                         width="50" height="50"
-                         loading="lazy"
-                         src="~/img/warning-drinking-below-legal-age.svg"
-                         alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingBelowLegalAge").FirstOrDefault()?.Description ?? "Responsible Consumption"]"
-                     >
-                    <figcaption class="figure-caption css-tooltip-text" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingBelowLegalAge").FirstOrDefault()?.Description ?? "Responsible Consumption"]</figcaption>
+                <figure class="figure">
+                    <button type="button" class="sign-invoker" interestfor="warning-drinking-below-legal-age">
+                        <img class="sign img-fluid m-3"
+                             width="50" height="50"
+                             loading="lazy"
+                             src="~/img/warning-drinking-below-legal-age.svg"
+                             alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingBelowLegalAge").FirstOrDefault()?.Description ?? "Responsible Consumption"]"
+                         >
+                    </button>
+                    <figcaption id="warning-drinking-below-legal-age" popover="hint" class="figure-caption sign-caption" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingBelowLegalAge").FirstOrDefault()?.Description ?? "Responsible Consumption"]</figcaption>
                 </figure>
             </div>
         }
         @if (Model.WarningDrinkingWhenDriving)
         {
             <div class="col">
-                <figure class="figure css-tooltip" tabindex="0">
-                    <img class="sign img-fluid m-3"
-                         width="50" height="50"
-                         loading="lazy"
-                         src="~/img/warning-drinking-when-driving.svg"
-                         alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingWhenDriving").FirstOrDefault()?.Description ?? "Responsible Consumption"]"
-                    >
-                    <figcaption class="figure-caption css-tooltip-text" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingWhenDriving").FirstOrDefault()?.Description ?? "Responsible Consumption"]</figcaption>
+                <figure class="figure">
+                    <button type="button" class="sign-invoker" interestfor="warning-drinking-when-driving">
+                        <img class="sign img-fluid m-3"
+                             width="50" height="50"
+                             loading="lazy"
+                             src="~/img/warning-drinking-when-driving.svg"
+                             alt="@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingWhenDriving").FirstOrDefault()?.Description ?? "Responsible Consumption"]"
+                        >
+                    </button>
+                    <figcaption id="warning-drinking-when-driving" popover="hint" class="figure-caption sign-caption" aria-hidden="true">@Localizer[ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WarningDrinkingWhenDriving").FirstOrDefault()?.Description ?? "Responsible Consumption"]</figcaption>
                 </figure>
             </div>
         }

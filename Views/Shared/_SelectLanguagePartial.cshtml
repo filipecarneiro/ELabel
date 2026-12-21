@@ -1,7 +1,4 @@
 @using Microsoft.AspNetCore.Builder
-@using Microsoft.AspNetCore.Http.Features
-@using Microsoft.AspNetCore.Localization
-@using Microsoft.AspNetCore.Mvc.Localization
 @using Microsoft.Extensions.Options
 @using System.Globalization
 
@@ -9,27 +6,20 @@
 @inject IOptions<RequestLocalizationOptions> LocOptions
 
 @{
-    IRequestCultureFeature requestCulture = Context.Features.Get<IRequestCultureFeature>()!;
-
-    IList<SelectListItem> cultureItems = LocOptions.Value.SupportedUICultures!
-                                                         .Select(c => new SelectListItem { Value = c.TwoLetterISOLanguageName, Text = StringHelper.FirstCharToUpper(c.NativeName) })
-                                                         .ToList();
-
-    string urlPath = string.IsNullOrEmpty(Context.Request.Path) ? "~/" : $"~{Context.Request.Path.Value}";
+    string current = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 }
 
-<div>
-    <form id="formLanguage" asp-controller="Home" asp-action="SetLanguage" asp-route-urlPath="@urlPath" asp-antiforgery="false" method="post">
-        <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-            <use xlink:href="/lib/bootstrap-icons/bootstrap-icons.svg#translate" />
-        </svg>
-        <select id="selectlanguage"
-                name="culture"
-                class="ms-2 pointer"
-                title="@Localizer["Select language"]"
-                aria-label="@Localizer["Select language"]"
-                asp-for="@requestCulture.RequestCulture.UICulture.TwoLetterISOLanguageName"
-                asp-items="cultureItems">
-        </select>
-    </form>
-</div>
+@* A GET to this page with ?culture=, which the query string culture provider reads; label.js submits it without the button. *@
+<form id="formLanguage" class="d-flex align-items-center" action="@Context.Request.PathBase@Context.Request.Path" method="get">
+    <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+        <use xlink:href="/lib/bootstrap-icons/bootstrap-icons.svg#translate" />
+    </svg>
+    <select id="selectLanguage" name="culture" class="ms-2 pointer" title="@Localizer["Select language"]" aria-label="@Localizer["Select language"]">
+        @foreach (CultureInfo culture in LocOptions.Value.SupportedUICultures!)
+        {
+            string language = culture.TwoLetterISOLanguageName;
+            <option value="@language" lang="@language" selected="@(language == current)">@StringHelper.FirstCharToUpper(culture.NativeName)</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-sm btn-outline-secondary ms-2">@Localizer["Apply"]</button>
+</form>

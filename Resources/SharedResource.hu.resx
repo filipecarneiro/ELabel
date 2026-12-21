@@ -134,6 +134,22 @@
 		<value>Téma kiválasztása</value>
 		<comment>Header message</comment>
 	</data>
+	<data name="Light" xml:space="preserve">
+		<value>Világos</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Dark" xml:space="preserve">
+		<value>Sötét</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="System" xml:space="preserve">
+		<value>Rendszer</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Apply" xml:space="preserve">
+		<value>Alkalmaz</value>
+		<comment>Language form button</comment>
+	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Ez a címke nem érhető el. Sajnáljuk.</value>
 		<comment>404 page content</comment>

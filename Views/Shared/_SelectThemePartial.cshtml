@@ -1,15 +1,35 @@
 @inject IHtmlLocalizer<SharedResource> Localizer
 
-<div class="d-inline-flex align-items-center">
-    <svg id="btnDarkTheme" class="bi pointer" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-        <use xlink:href="/lib/bootstrap-icons/bootstrap-icons.svg#moon-stars-fill" />
+@* Hidden until theme.js shows it, as only the script can apply a choice. System is the default. *@
+<button type="button" id="themeButton" class="btn btn-sm btn-outline-secondary d-none" popovertarget="themeMenu" title="@Localizer["Select theme"]">
+    <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+        <use id="themeIcon" href="/lib/bootstrap-icons/bootstrap-icons.svg#circle-half" />
     </svg>
+    <span class="visually-hidden">@Localizer["Select theme"] (<span id="themeName">@Localizer["System"]</span>)</span>
+</button>
 
-    <div class="form-check form-switch form-check-inline m-0 ms-2">
-        <input id="checkSwitchTheme" class="form-check-input pointer" type="checkbox" role="switch" title="@Localizer["Select theme"]" aria-label="@Localizer["Select theme"]">
-    </div>
+<div id="themeMenu" popover class="theme-menu" role="radiogroup" aria-label="@Localizer["Select theme"]">
+    <input type="radio" class="btn-check" name="theme" id="themeLight" value="light" autocomplete="off">
+    <label for="themeLight" data-icon="brightness-high-fill">
+        <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+            <use href="/lib/bootstrap-icons/bootstrap-icons.svg#brightness-high-fill" />
+        </svg>
+        <span>@Localizer["Light"]</span>
+    </label>
 
-    <svg id="btnLightTheme" class="bi pointer" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
-        <use xlink:href="/lib/bootstrap-icons/bootstrap-icons.svg#brightness-high-fill" />
-    </svg>
+    <input type="radio" class="btn-check" name="theme" id="themeDark" value="dark" autocomplete="off">
+    <label for="themeDark" data-icon="moon-stars-fill">
+        <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+            <use href="/lib/bootstrap-icons/bootstrap-icons.svg#moon-stars-fill" />
+        </svg>
+        <span>@Localizer["Dark"]</span>
+    </label>
+
+    <input type="radio" class="btn-check" name="theme" id="themeAuto" value="auto" autocomplete="off" checked>
+    <label for="themeAuto" data-icon="circle-half">
+        <svg class="bi" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+            <use href="/lib/bootstrap-icons/bootstrap-icons.svg#circle-half" />
+        </svg>
+        <span>@Localizer["System"]</span>
+    </label>
 </div>

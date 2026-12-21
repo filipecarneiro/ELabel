@@ -9257,49 +9257,67 @@ a {
   cursor: pointer;
 }
 
-.css-tooltip {
-  display: block;
+.sign-invoker {
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
 }
 
-.css-tooltip .css-tooltip-text {
-  display: none;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto;
+.sign-caption {
+  inset: auto;
+  margin: 0 0 0.25rem;
+  max-width: min(20rem, calc(100vw - 1rem));
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 6px;
   background-color: #495057;
   color: #f8f9fa;
   text-align: center;
-  border-radius: 6px;
-  padding: 5px 10px;
-  position: absolute;
-  z-index: 1;
-  bottom: 100%;
-  left: 0;
-  right: 0;
+  position-area: top;
+  position-try-fallbacks: flip-block;
+  transition: opacity 0.3s;
 }
 
-.css-tooltip:hover .css-tooltip-text,
-.css-tooltip:focus-visible .css-tooltip-text {
-  display: block;
-  animation: css-tooltip-fade 1s;
-}
-
-.css-tooltip-dismissed .css-tooltip .css-tooltip-text {
-  display: none;
-}
-
-@keyframes css-tooltip-fade {
-  from {
+@starting-style {
+  .sign-caption:popover-open {
     opacity: 0;
   }
-  to {
-    opacity: 1;
-  }
 }
+
+.theme-menu {
+  inset: auto;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  position-area: bottom span-right;
+  position-try-fallbacks: flip-block;
+}
+
+.theme-menu label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 1rem;
+  cursor: pointer;
+}
+
+.theme-menu label:hover,
+.theme-menu .btn-check:checked + label {
+  background-color: var(--bs-secondary-bg);
+}
+
+.theme-menu .btn-check:focus-visible + label {
+  outline: 2px solid var(--bs-focus-ring-color);
+  outline-offset: -2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .css-tooltip .css-tooltip-text {
-    animation: none;
+  .sign-caption {
+    transition: none;
   }
 }
 

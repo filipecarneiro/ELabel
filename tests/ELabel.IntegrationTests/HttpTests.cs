@@ -172,6 +172,36 @@ namespace ELabel.IntegrationTests
 
             Assert.Contains("aria-label=\"Selecionar tema\"", page);
             Assert.Contains("aria-label=\"Selecionar a língua\"", page);
+            Assert.Contains("<span class=\"visually-hidden\">Selecionar tema (<span id=\"themeName\">Sistema</span>)</span>", page);
+            Assert.Contains("<span>Claro</span>", page);
+            Assert.Contains("<span>Escuro</span>", page);
+            Assert.Contains("id=\"themeAuto\" value=\"auto\" autocomplete=\"off\" checked", page);
+        }
+
+        [Fact]
+        public async Task The_language_form_gets_the_same_page_with_the_chosen_culture()
+        {
+            await AddProductAsync("HTTP-LANGUAGE-43");
+
+            string page = await NewClient().GetStringAsync("/l/HTTP-LANGUAGE-43?culture=pt", Token);
+
+            Assert.Contains("<form id=\"formLanguage\" class=\"d-flex align-items-center\" action=\"/l/HTTP-LANGUAGE-43\" method=\"get\">", page);
+            Assert.Contains("<option value=\"pt\" lang=\"pt\" selected=\"selected\">", page);
+            Assert.Contains("<option value=\"el\" lang=\"el\">", page);
+            Assert.Contains(">Aplicar</button>", page);
+        }
+
+        [Fact]
+        public async Task The_theme_script_runs_in_the_head_before_the_page_is_drawn()
+        {
+            await AddProductAsync("HTTP-THEME-44");
+
+            string page = await NewClient().GetStringAsync("/l/HTTP-THEME-44", Token);
+
+            int head = page.IndexOf("</head>", StringComparison.Ordinal);
+            Assert.InRange(page.IndexOf("/js/theme.js", StringComparison.Ordinal), 0, head);
+            Assert.True(page.IndexOf("/js/label.js", StringComparison.Ordinal) > head);
+            Assert.DoesNotContain("data-bs-theme", page);
         }
 
         [Theory]
@@ -333,7 +363,8 @@ namespace ELabel.IntegrationTests
 
             string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
-            Assert.Contains($"<figcaption class=\"figure-caption css-tooltip-text first-letter-upper\" aria-hidden=\"true\">{term}</figcaption>", page);
+            Assert.Contains("interestfor=\"certification-organic\"", page);
+            Assert.Contains($"<figcaption id=\"certification-organic\" popover=\"hint\" class=\"figure-caption sign-caption first-letter-upper\" aria-hidden=\"true\">{term}</figcaption>", page);
             Assert.Contains($"alt=\"{alt}\"", page);
         }
 

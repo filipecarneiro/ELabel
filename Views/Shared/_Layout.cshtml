@@ -1,6 +1,6 @@
 @inject IHtmlLocalizer<SharedResource> Localizer
 <!DOCTYPE html>
-<html lang="@System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName" data-bs-theme="auto">
+<html lang="@System.Globalization.CultureInfo.CurrentCulture.TwoLetterISOLanguageName">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,7 @@
     <link rel="icon" type="image/png" href="~/favicon.png">
     <link rel="stylesheet" href="~/css/label.min.css" asp-append-version="true">
     <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true">
+    <script src="~/js/theme.js" asp-append-version="true"></script>
     @await RenderSectionAsync("MetaTags", required: false)
 </head>
 <body class="d-flex flex-column min-vh-100">
@@ -38,6 +39,6 @@
             <small><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener" class="text-reset text-decoration-none" title="@Localizer["Web Content Accessibility Guidelines (WCAG) 2.2"]">@Localizer["Web Accessibility Guidelines"]</a>.</small>
         </div>
     </footer>
-    <script src="~/js/label.es5.min.js" asp-append-version="true"></script>
+    <script src="~/js/label.js" asp-append-version="true"></script>
 </body>
 </html>

@@ -134,6 +134,22 @@
 		<value>Επιλέξτε θέμα</value>
 		<comment>Header message</comment>
 	</data>
+	<data name="Light" xml:space="preserve">
+		<value>Φωτεινό</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Dark" xml:space="preserve">
+		<value>Σκοτεινό</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="System" xml:space="preserve">
+		<value>Συστήματος</value>
+		<comment>Theme option</comment>
+	</data>
+	<data name="Apply" xml:space="preserve">
+		<value>Εφαρμογή</value>
+		<comment>Language form button</comment>
+	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Αυτή η ετικέτα δεν είναι διαθέσιμη. Λυπούμαστε.</value>
 		<comment>404 page content</comment>

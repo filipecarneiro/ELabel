@@ -67,14 +67,5 @@ namespace ELabel.Controllers
 
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier, StatusCode = id });
         }
-
-        [HttpPost]
-        public IActionResult SetLanguage(string culture, string urlPath)
-        {
-            // Use a query string to set the CultureInfo
-            string returnUrl = $"{urlPath}?culture={culture}";
-
-            return LocalRedirect(returnUrl);
-        }
     }
 }
