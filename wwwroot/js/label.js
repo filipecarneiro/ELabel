@@ -67,3 +67,18 @@ document.addEventListener('DOMContentLoaded', function () {
     }
  }
 })();
+
+// Signs: Escape hides the caption shown on hover or focus until the pointer or the focus leaves (WCAG 1.4.13).
+document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+        document.body.classList.add('css-tooltip-dismissed');
+    }
+});
+document.addEventListener('focusout', function () {
+    document.body.classList.remove('css-tooltip-dismissed');
+});
+document.addEventListener('mouseout', function (event) {
+    if (event.target.closest && event.target.closest('.css-tooltip')) {
+        document.body.classList.remove('css-tooltip-dismissed');
+    }
+});

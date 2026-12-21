@@ -9258,32 +9258,49 @@ a {
 }
 
 .css-tooltip {
-  position: relative;
   display: block;
   cursor: pointer;
 }
 
 .css-tooltip .css-tooltip-text {
-  visibility: hidden;
-  width: 200px;
+  display: none;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   background-color: #495057;
   color: #f8f9fa;
   text-align: center;
   border-radius: 6px;
-  padding: 5px 0;
+  padding: 5px 10px;
   position: absolute;
   z-index: 1;
   bottom: 100%;
-  left: 50%;
-  margin-left: -100px;
-  /* Fade in tooltip - takes 1 second to go from 0% to 100% opac: */
-  opacity: 0;
-  transition: opacity 1s;
+  left: 0;
+  right: 0;
 }
 
-.css-tooltip:hover .css-tooltip-text {
-  visibility: visible;
-  opacity: 1;
+.css-tooltip:hover .css-tooltip-text,
+.css-tooltip:focus-visible .css-tooltip-text {
+  display: block;
+  animation: css-tooltip-fade 1s;
+}
+
+.css-tooltip-dismissed .css-tooltip .css-tooltip-text {
+  display: none;
+}
+
+@keyframes css-tooltip-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .css-tooltip .css-tooltip-text {
+    animation: none;
+  }
 }
 
 .sign {

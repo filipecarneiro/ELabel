@@ -163,6 +163,17 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
+        public async Task The_theme_and_language_controls_are_named_in_the_label_language()
+        {
+            await AddProductAsync("HTTP-CONTROLS-41");
+
+            string page = await NewClient().GetStringAsync("/l/HTTP-CONTROLS-41?culture=pt", Token);
+
+            Assert.Contains("aria-label=\"Selecionar tema\"", page);
+            Assert.Contains("aria-label=\"Selecionar a língua\"", page);
+        }
+
+        [Fact]
         public async Task A_label_shares_its_own_address()
         {
             await AddProductAsync("HTTP-SHARE-24");
@@ -281,7 +292,7 @@ namespace ELabel.IntegrationTests
 
             string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
-            Assert.Contains($"<figcaption class=\"figure-caption css-tooltip-text first-letter-upper\">{term}</figcaption>", page);
+            Assert.Contains($"<figcaption class=\"figure-caption css-tooltip-text first-letter-upper\" aria-hidden=\"true\">{term}</figcaption>", page);
             Assert.Contains($"alt=\"{alt}\"", page);
         }
 
