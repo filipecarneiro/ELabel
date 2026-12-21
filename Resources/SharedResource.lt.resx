@@ -150,8 +150,4 @@
 		<value>Baltasis vynas</value>
 		<comment>WineType</comment>
 	</data>
-	<data name="{0} and {1}" xml:space="preserve">
-		<value>{0} ir {1}</value>
-		<comment>Joins two indications of Article 46 of Delegated Regulation (EU) 2019/33 for one operator, as its paragraph 5 allows.</comment>
-	</data>
 </root>

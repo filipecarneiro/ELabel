@@ -6,7 +6,7 @@ namespace ELabel.Localization
 {
     /// <summary>
     /// Terms and statements of the label as the law words them, in each language with their grammatical forms.
-    /// A view may join them only where no word needs declining (by a translated conjunction, sharing a last word, or before a colon),
+    /// A view may join them only where no word needs declining (before a colon),
     /// or in the gap a statement of the act leaves, with each term in the case that gap governs.
     /// </summary>
     public interface IGlossary

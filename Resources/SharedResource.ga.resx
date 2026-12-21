@@ -150,8 +150,4 @@
 		<value>Fíon bán</value>
 		<comment>WineType</comment>
 	</data>
-	<data name="{0} and {1}" xml:space="preserve">
-		<value>{0} and {1}</value>
-		<comment>Joins two indications of Article 46 of Delegated Regulation (EU) 2019/33 for one operator, as its paragraph 5 allows. English, as the indications it joins are English: 2019/33 has no Irish version.</comment>
-	</data>
 </root>

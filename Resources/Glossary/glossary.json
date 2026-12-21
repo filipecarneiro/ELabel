@@ -12,6 +12,7 @@
     "reg-2019-33-art-48a": "Delegated Regulation (EU) 2019/33, Article 48a(1), (2) and (7), consolidated version CELEX 02019R0033-20250118",
     "reg-2019-934-annex-ii-a": "Delegated Regulation (EU) 2019/934, Annex II, Section A, point 2, first indent, consolidated version CELEX 02019R0934-20241229",
     "reg-2019-33-art-46": "Delegated Regulation (EU) 2019/33, Article 46(2) to (4), consolidated version CELEX 02019R0033-20250118; the placeholder for the name and a trailing colon are left out",
+    "reg-2019-33-art-46-5": "Delegated Regulation (EU) 2019/33, Article 46(5), which lets the indications for one person be grouped without wording the group; the indications of Article 46(2) are joined with the language's conjunction, a last word both end with written once",
     "reg-2019-33-art-48a-6": "Delegated Regulation (EU) 2019/33, Article 48a(6), consolidated version CELEX 02019R0033-20250118",
     "reg-1169-2011-art-18-1": "Regulation (EU) No 1169/2011, Article 18(1), consolidated version CELEX 02011R1169-20250401",
     "reg-1169-2011-ch-iv-3": "Regulation (EU) No 1169/2011, title of Chapter IV Section 3 and title of Article 32, consolidated version CELEX 02011R1169-20250401",
@@ -2194,6 +2195,35 @@
         "sl": {"official": "invariable", "forms": {"invariable": "uvaža"}},
         "es": {"official": "invariable", "forms": {"invariable": "importado por"}},
         "sv": {"official": "invariable", "forms": {"invariable": "importerat av"}}
+      }
+    },
+    "produced and bottled by": {
+      "source": "reg-2019-33-art-46-5",
+      "languages": {
+        "bg": {"official": "invariable", "forms": {"invariable": "произведено и бутилирано от"}},
+        "hr": {"official": "invariable", "forms": {"invariable": "proizvodi i puni"}, "note": "The two indications of 2019/33 differ in tense ('proizveo', past; 'puni', present); the group is reworded in the present"},
+        "cs": {"official": "invariable", "forms": {"invariable": "vyrobeno a plněno v"}},
+        "da": {"official": "invariable", "forms": {"invariable": "produceret og aftappet af"}},
+        "nl": {"official": "invariable", "forms": {"invariable": "geproduceerd en gebotteld door"}},
+        "en": {"official": "invariable", "forms": {"invariable": "produced and bottled by"}},
+        "et": {"official": "invariable", "forms": {"invariable": "tootnud ja villitud"}},
+        "fi": {"official": "invariable", "forms": {"invariable": "tuottanut ja pullottanut"}},
+        "fr": {"official": "invariable", "forms": {"invariable": "produit et mis en bouteille par"}},
+        "de": {"official": "invariable", "forms": {"invariable": "hergestellt und abgefüllt von"}},
+        "el": {"official": "invariable", "forms": {"invariable": "παράγεται και εμφιαλώνεται από"}, "note": "The two indications of 2019/33 differ in grammar ('παράγεται από', a verb; 'εμφιάλωση από', a noun); the group is reworded with two verbs"},
+        "hu": {"official": "invariable", "forms": {"invariable": "termelte és palackozta"}},
+        "ga": {"official": "invariable", "forms": {"invariable": "produced and bottled by"}, "note": "2019/33 has no Irish version; the English term is used, English being an official language of Ireland"},
+        "it": {"official": "invariable", "forms": {"invariable": "prodotto e imbottigliato da"}},
+        "lv": {"official": "invariable", "forms": {"invariable": "ražojis un pudelēs iepildījis"}},
+        "lt": {"official": "invariable", "forms": {"invariable": "pagamino ir išpilstė"}},
+        "mt": {"official": "invariable", "forms": {"invariable": "prodott u ibbottiljat minn"}},
+        "pl": {"official": "invariable", "forms": {"invariable": "wyprodukowane i butelkowane przez"}},
+        "pt": {"official": "invariable", "forms": {"invariable": "produzido e engarrafado por"}},
+        "ro": {"official": "invariable", "forms": {"invariable": "produs și îmbuteliat de"}},
+        "sk": {"official": "invariable", "forms": {"invariable": "vyrába a do fliaš plní"}},
+        "sl": {"official": "invariable", "forms": {"invariable": "proizvaja in polni"}},
+        "es": {"official": "invariable", "forms": {"invariable": "producido y embotellado por"}},
+        "sv": {"official": "invariable", "forms": {"invariable": "producerat och tappat av"}}
       }
     },
     "bottled in a protective atmosphere": {

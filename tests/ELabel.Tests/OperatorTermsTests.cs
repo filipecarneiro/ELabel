@@ -39,14 +39,11 @@ namespace ELabel.Tests
         }
 
         [Fact]
-        public void Every_operator_type_but_none_names_indications_the_glossary_holds()
+        public void Every_operator_type_but_none_names_an_indication_of_article_46()
         {
-            Assert.Empty(OperatorTerms.GlossaryTerms(FoodBusinessOperatorType.None));
+            Assert.Null(OperatorTerms.GlossaryTerm(FoodBusinessOperatorType.None));
             Assert.All(Enum.GetValues<FoodBusinessOperatorType>().Where(type => type != FoodBusinessOperatorType.None), type =>
-            {
-                Assert.NotEmpty(OperatorTerms.GlossaryTerms(type));
-                Assert.All(OperatorTerms.GlossaryTerms(type), term => Assert.Equal(Source, Embedded.Terms[term].Source));
-            });
+                Assert.StartsWith(Source, Embedded.Terms[OperatorTerms.GlossaryTerm(type)!].Source));
         }
 
         [Theory]
@@ -56,25 +53,35 @@ namespace ELabel.Tests
         [InlineData(FoodBusinessOperatorType.Vendor, "sv", "sålt av")]
         public void An_operator_takes_the_indication_of_its_paragraph(FoodBusinessOperatorType type, string language, string official)
         {
-            Assert.Equal(official, Embedded.GetOfficial(OperatorTerms.GlossaryTerms(type).Single(), language));
+            Assert.Equal(official, Embedded.GetOfficial(OperatorTerms.GlossaryTerm(type)!, language));
         }
 
         [Theory]
-        [InlineData("en", "produced", "bottled by")]
-        [InlineData("cs", "vyrobeno", "plněno v")]
-        [InlineData("fi", "tuottanut", "pullottanut")]
-        [InlineData("sk", "vyrába", "do fliaš plní")]
-        public void A_producer_who_bottles_shares_the_last_word_both_indications_end_with(string language, string first, string second)
+        [InlineData("en", "produced and bottled by")]
+        [InlineData("pt", "produzido e engarrafado por")]
+        [InlineData("cs", "vyrobeno a plněno v")]
+        [InlineData("fi", "tuottanut ja pullottanut")]
+        [InlineData("sk", "vyrába a do fliaš plní")]
+        public void A_producer_who_bottles_joins_both_indications_writing_a_shared_last_word_once(string language, string grouped)
         {
-            string[] indications = [.. OperatorTerms.GlossaryTerms(FoodBusinessOperatorType.ProducerAndBottler).Select(term => Embedded.GetOfficial(term, language))];
+            Assert.Equal(grouped, Embedded.GetOfficial(OperatorTerms.GlossaryTerm(FoodBusinessOperatorType.ProducerAndBottler)!, language));
+        }
 
-            Assert.Equal([first, second], OperatorTerms.ShareLastWord(indications));
+        [Theory]
+        [InlineData("el", "παράγεται και εμφιαλώνεται από")]
+        [InlineData("hr", "proizvodi i puni")]
+        public void Indications_that_differ_in_grammar_are_reworded_as_a_group_awaiting_review(string language, string grouped)
+        {
+            GlossaryEntry entry = Embedded.Terms["produced and bottled by"].Languages[language];
+
+            Assert.Equal(grouped, entry.OfficialText);
+            Assert.NotNull(entry.Note);
         }
 
         [Fact]
-        public void One_indication_is_left_as_it_is()
+        public void Only_greek_croatian_and_irish_depart_from_joining_both_indications()
         {
-            Assert.Equal(["bottled by"], OperatorTerms.ShareLastWord(["bottled by"]));
+            Assert.Equal(["el", "ga", "hr"], Embedded.Terms["produced and bottled by"].Languages.Where(language => language.Value.Note is not null).Select(language => language.Key).Order());
         }
 
         private static Article46 ReadArticle()

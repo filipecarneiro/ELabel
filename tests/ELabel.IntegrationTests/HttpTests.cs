@@ -243,6 +243,7 @@ namespace ELabel.IntegrationTests
         [InlineData("HTTP-PROVENANCE-32", "ZA", "de", "Angabe der Herkunft: Südafrika")]
         [InlineData("HTTP-PROVENANCE-33", "PT", "bg", "Обозначение на мястото на произход: Португалия")]
         [InlineData("HTTP-PROVENANCE-34", "XK", "en", "Indication of provenance: XK")]
+        [InlineData("HTTP-PROVENANCE-35", "ES", "fr", "Indication de la provenance\u00A0: Espagne")]
         public async Task The_country_of_origin_is_named_after_the_title_of_article_45(string sku, string country, string language, string provenance)
         {
             await AddProductAsync(sku, country: country);
@@ -285,6 +286,7 @@ namespace ELabel.IntegrationTests
         [InlineData("pt", FoodBusinessOperatorType.ProducerAndBottler, "produzido e engarrafado por")]
         [InlineData("de", FoodBusinessOperatorType.ProducerAndBottler, "hergestellt und abgefüllt von")]
         [InlineData("fi", FoodBusinessOperatorType.ProducerAndBottler, "tuottanut ja pullottanut")]
+        [InlineData("el", FoodBusinessOperatorType.ProducerAndBottler, "παράγεται και εμφιαλώνεται από")]
         [InlineData("en", FoodBusinessOperatorType.Importer, "imported by")]
         public async Task The_operator_is_introduced_as_article_46_words_it(string language, FoodBusinessOperatorType type, string indication)
         {

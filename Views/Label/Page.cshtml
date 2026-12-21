@@ -134,19 +134,9 @@
     <div class="pb-3">
         <div class="text-center text-body-secondary">
 
-            @if (Model.FoodBusinessOperator.Type != 0)
+            @if (OperatorTerms.GlossaryTerm(Model.FoodBusinessOperator.Type) is string indication)
             {
-                IReadOnlyList<string> indications = OperatorTerms.ShareLastWord(OperatorTerms.GlossaryTerms(Model.FoodBusinessOperator.Type)
-                    .Select(term => Glossary.GetOfficial(term, CultureInfo.CurrentCulture.TwoLetterISOLanguageName)).ToArray());
-                @* The law gives each indication, not their grouping, so only the conjunction is a translation. *@
-                @if (indications.Count == 2)
-                {
-                    <h3 class="fs-4 first-letter-upper">@Localizer["{0} and {1}", indications[0], indications[1]]</h3>
-                }
-                else
-                {
-                    <h3 class="fs-4 first-letter-upper">@indications[0]</h3>
-                }
+                <h3 class="fs-4 first-letter-upper">@Glossary.GetOfficial(indication, CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h3>
             }
 
             <p>
@@ -185,7 +175,7 @@
                 {
                     string language = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
                     @* Article 45 of 2019/33 names the particular; the country keeps its code when the authority table lacks it. *@
-                    <span class="d-block first-letter-upper">@Glossary.GetOfficial("indication of provenance", language): @(CountryNames.Find(Model.Logistics.Country, language) ?? Model.Logistics.Country)</span>
+                    <span class="d-block first-letter-upper">@Glossary.GetOfficial("indication of provenance", language)@ELabel.Localization.Punctuation.Colon(language)@(CountryNames.Find(Model.Logistics.Country, language) ?? Model.Logistics.Country)</span>
                 }
             </p>
 
