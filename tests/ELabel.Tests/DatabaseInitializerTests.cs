@@ -47,6 +47,30 @@ namespace ELabel.Tests
             Assert.StartsWith("Could not create the admin user", error.Message);
         }
 
+        [Fact]
+        public async Task A_start_deletes_every_other_user_and_role()
+        {
+            using ServiceProvider services = _database.CreateIdentityServices();
+            await EnsureAdminAsync(services, "first-Password1");
+            using (IServiceScope setup = services.CreateScope())
+            {
+                UserManager<IdentityUser> users = setup.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+                RoleManager<IdentityRole> roles = setup.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+                await roles.CreateAsync(new IdentityRole("Editor"));
+                IdentityUser other = new() { UserName = "Other" };
+                await users.CreateAsync(other, "other-Password1");
+                await users.AddToRoleAsync(other, "Editor");
+                await users.CreateAsync(new IdentityUser { UserName = "admin2" }, "other-Password1");
+            }
+
+            using (IServiceScope start = services.CreateScope())
+                await start.ServiceProvider.GetRequiredService<DatabaseInitializer>().RemoveOtherAccountsAsync();
+
+            using IServiceScope scope = services.CreateScope();
+            Assert.Equal([DatabaseInitializer.AdminName], scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>().Users.Select(user => user.UserName).ToList());
+            Assert.Equal([DatabaseInitializer.AdminName], scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>().Roles.Select(role => role.Name).ToList());
+        }
+
         private static async Task EnsureAdminAsync(ServiceProvider services, string password)
         {
             using IServiceScope scope = services.CreateScope();

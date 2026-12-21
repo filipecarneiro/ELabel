@@ -25,7 +25,9 @@ namespace ELabel.Middleware
                     services.GetRequiredService<ApplicationDbContext>().Database.Migrate();
 
                     string adminPassword = DatabaseInitializer.ReadAdminPassword(services.GetRequiredService<IConfiguration>());
-                    services.GetRequiredService<DatabaseInitializer>().EnsureAdminAsync(adminPassword).GetAwaiter().GetResult();
+                    DatabaseInitializer initializer = services.GetRequiredService<DatabaseInitializer>();
+                    initializer.EnsureAdminAsync(adminPassword).GetAwaiter().GetResult();
+                    initializer.RemoveOtherAccountsAsync().GetAwaiter().GetResult();
                 }
                 catch (Exception ex)
                 {
