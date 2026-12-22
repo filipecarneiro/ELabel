@@ -153,6 +153,10 @@ namespace ELabel.TagHelpers
                 return generator.GenerateTextArea(ViewContext, explorer, expression.Name, rows: 3, columns: 0, htmlAttributes: ControlAttributes("form-control"));
 
             Dictionary<string, object?> attributes = ControlAttributes("form-control");
+            // GeneratePassword never writes the posted value back, unlike a text box with a password type.
+            if (expression.Metadata.DataTypeName == nameof(DataType.Password))
+                return generator.GeneratePassword(ViewContext, explorer, expression.Name, value: null, htmlAttributes: attributes);
+
             attributes.TryAdd("type", InputType(type, expression.Metadata.DataTypeName));
             if (type == typeof(float) || type == typeof(double) || type == typeof(decimal))
                 attributes.TryAdd("inputmode", "decimal");

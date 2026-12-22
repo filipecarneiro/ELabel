@@ -2,20 +2,28 @@
 @model LogoutModel
 @{
     ViewData["Title"] = "Log out";
+    bool signedIn = User.Identity?.IsAuthenticated ?? false;
 }
 
-<header>
-    <h1>@ViewData["Title"]</h1>
-    @{
-        if (User.Identity?.IsAuthenticated ?? false)
-        {
-            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "Admin" })" method="post">
-                <button type="submit" class="nav-link btn btn-link text-dark">Click here to Logout</button>
-            </form>
-        }
-        else
-        {
-            <p>You have successfully logged out of the application.</p>
-        }
-    }
-</header>
+<div class="row justify-content-center py-md-5">
+    <div class="col-sm-9 col-md-6 col-lg-5 col-xl-4">
+        <section class="card shadow-sm text-center" aria-labelledby="logout-title">
+            <div class="card-body p-4 p-md-5">
+                <i class="bi @(signedIn ? "bi-box-arrow-right" : "bi-check-circle text-success") fs-1 d-block mb-3" aria-hidden="true"></i>
+                @if (signedIn)
+                {
+                    <h1 id="logout-title" class="h4">Log out of the admin?</h1>
+                    <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "Admin" })" method="post" class="mt-4">
+                        <button type="submit" class="w-100 btn btn-lg btn-primary">Log out</button>
+                    </form>
+                }
+                else
+                {
+                    <h1 id="logout-title" class="h4">You are logged out</h1>
+                    <p class="text-body-secondary">Sign in again to manage the products.</p>
+                    <a class="w-100 btn btn-lg btn-outline-primary mt-2" asp-area="Identity" asp-page="/Account/Login">Log in</a>
+                }
+            </div>
+        </section>
+    </div>
+</div>

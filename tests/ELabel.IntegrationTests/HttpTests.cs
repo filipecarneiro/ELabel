@@ -168,6 +168,20 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
+        public async Task A_failed_login_never_writes_the_password_back_into_the_page()
+        {
+            const string password = "Never-Echoed-Password1";
+
+            HttpResponseMessage response = await PostLoginAsync(NewClient(), "nobody-signs-in-here", password);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            string page = await response.Content.ReadAsStringAsync(Token);
+            Assert.Contains("Invalid login attempt", page);
+            Assert.DoesNotContain(password, page);
+            Assert.Matches("<input[^>]*type=\"password\"", page);
+        }
+
+        [Fact]
         public async Task Repeated_wrong_passwords_lock_the_account()
         {
             const string userName = "locked-user";
