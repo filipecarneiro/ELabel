@@ -97,8 +97,24 @@
             });
         }
 
+        // jQuery Validation checks a select only on click or blur, and a field whose condition just changed not at all.
+        function revalidate(event) {
+            var stale = conditional.concat(event.target).filter(function (field) {
+                return field.classList && field.classList.contains('input-validation-error');
+            });
+            if (stale.length) {
+                var validator = $(form).validate();
+                stale.forEach(function (field) {
+                    validator.element(field);
+                });
+            }
+        }
+
         form.addEventListener('input', update);
-        form.addEventListener('change', update);
+        form.addEventListener('change', function (event) {
+            update();
+            revalidate(event);
+        });
         update();
     });
 })(jQuery);
