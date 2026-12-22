@@ -93,6 +93,8 @@ namespace ELabel.IntegrationTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             string page = await response.Content.ReadAsStringAsync(Token);
             Assert.Equal(24, Regex.Count(page, $"href=\"/Admin/Product/Pdf/{product.Id}\\?culture=[a-z]{{2}}\""));
+            Assert.Single(Regex.Matches(page, $"href=\"/Admin/Product/Edit/{product.Id}\""));
+            Assert.DoesNotContain("class=\"dropdown-item\" href=\"/Admin/Product/Details/", page);
         }
 
         [Fact]
@@ -123,9 +125,63 @@ namespace ELabel.IntegrationTests
             Assert.Matches("<input[^>]*aria-describedby=\"Volume-help\"[^>]*id=\"Volume\"|<input[^>]*id=\"Volume\"[^>]*aria-describedby=\"Volume-help\"", page);
             Assert.Contains("id=\"Volume-help\"", page);
             Assert.Matches("id=\"Volume\"[^>]*>\\s*<span class=\"input-group-text\">l</span>", page);
-            Assert.Contains("data-section-nav=\"#form\"", page);
+            Match nav = Regex.Match(page, "<nav [^>]*id=\"section-nav\"[^>]*>(.*?)</nav>", RegexOptions.Singleline);
+            Assert.True(nav.Success);
+            Assert.Equal(9, Regex.Count(nav.Groups[1].Value, "<a class=\"nav-link text-nowrap\" href=\"#[a-z]+\">"));
+            Assert.Contains("href=\"#nutrition\">Nutrition information</a>", nav.Groups[1].Value);
             Assert.DoesNotMatch("<input(?=[^>]*id=\"NutritionInformation_labAnalysis_Alcohol\")[^>]*value=\"0\"", page);
             Assert.Matches("<button id=\"button-update-energy\"[^>]*disabled", page);
+            Assert.Matches("id=\"calculateEnergyModal\"[^>]*data-kcal-organic-acid=\"3\"", page);
+            Assert.Matches("<input(?=[^>]*id=\"NutritionInformation_labAnalysis_ResidualSugar\")[^>]*data-val=\"false\"", page);
+            Assert.Matches("<input(?=[^>]*id=\"NutritionInformation_PortionVolume\")[^>]*data-val-range-min=\"1\"", page);
+        }
+
+        [Fact]
+        public async Task An_action_says_what_it_did_on_the_next_page_only()
+        {
+            Product product = await AddProductAsync("HTTP-TOAST-43");
+            HttpClient client = NewClient();
+            await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+            string details = await client.GetStringAsync($"/Admin/Product/Details/{product.Id}", Token);
+            FormUrlEncodedContent form = new(new Dictionary<string, string> { ["__RequestVerificationToken"] = AntiforgeryToken().Match(details).Groups[1].Value });
+
+            HttpResponseMessage duplicate = await client.PostAsync($"/Admin/Product/Duplicate/{product.Id}", form, Token);
+
+            Assert.Equal(HttpStatusCode.Redirect, duplicate.StatusCode);
+            Uri copy = duplicate.Headers.Location!;
+            string next = await client.GetStringAsync(copy, Token);
+            Assert.Matches($"id=\"status-toast\"[^>]*role=\"status\".*Duplicated &#x27;{Regex.Escape(product.Name)}&#x27;", next.ReplaceLineEndings(" "));
+            Assert.DoesNotContain("status-toast", await client.GetStringAsync(copy, Token));
+
+            using IServiceScope scope = _factory.Services.CreateScope();
+            ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            Guid copyId = Guid.Parse(copy.OriginalString.Split('/').Last());
+            await context.Product.Where(p => p.Id == copyId).ExecuteDeleteAsync(Token);
+        }
+
+        [Fact]
+        public async Task The_ingredient_pages_show_its_e_number_its_translations_and_the_products_that_keep_it()
+        {
+            Product product = await AddProductAsync("HTTP-INGREDIENT-44");
+            Ingredient ingredient = new() { Id = Guid.NewGuid(), Name = "Integration emulsifier 44", Category = IngredientCategory.Stabiliser, ENumber = 471, Allergen = false, Custom = true, LocalizableStrings = new() { Portuguese = "Emulsionante 44" } };
+            using (IServiceScope scope = _factory.Services.CreateScope())
+            {
+                ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                context.Ingredient.Add(ingredient);
+                context.ProductIngredient.Add(new ProductIngredient { Id = Guid.NewGuid(), ProductId = product.Id, IngredientId = ingredient.Id });
+                await context.SaveChangesAsync(Token);
+            }
+            HttpClient client = NewClient();
+            await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            string details = await client.GetStringAsync($"/Admin/Ingredient/Details/{ingredient.Id}", Token);
+            string delete = await client.GetStringAsync($"/Admin/Ingredient/Delete/{ingredient.Id}", Token);
+
+            Assert.Matches("<dt[^>]*>E number</dt><dd[^>]*>E471</dd>", details);
+            Assert.Matches("<dt[^>]*>Translated</dt><dd[^>]*>1 of 24 languages</dd>", details);
+            Assert.Matches("<dt[^>]*>Portuguese</dt><dd[^>]*>Emulsionante 44</dd>", details);
+            Assert.DoesNotContain("Not set", details);
+            Assert.Contains($"href=\"/Admin/Product/Edit/{product.Id}#ingredients\">{product.Name}</a>", delete);
         }
 
         [Fact]

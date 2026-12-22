@@ -240,6 +240,7 @@ namespace ELabel.Areas.Admin.Controllers
                 _context.Add(product);
                 await _context.SaveChangesAsync();
 
+                TempData.SetStatus($"Created '{product.Name}'. Fill in the rest of its label.");
                 return RedirectToAction(nameof(Edit), new { id = product.Id });
             }
             return View(wineProductCreateDto);
@@ -332,6 +333,7 @@ namespace ELabel.Areas.Admin.Controllers
                         throw;
                     }
                 }
+                TempData.SetStatus($"Saved '{product.Name}'.");
                 return RedirectToAction(nameof(Index));
             }
 
@@ -369,6 +371,7 @@ namespace ELabel.Areas.Admin.Controllers
             _context.Add(newProduct);
             await _context.SaveChangesAsync();
 
+            TempData.SetStatus($"Duplicated '{product.Name}'. Give the copy its own SKU.");
             return RedirectToAction(nameof(Edit), new { id = newProduct.Id });
         }
 
@@ -404,6 +407,7 @@ namespace ELabel.Areas.Admin.Controllers
             if (product != null)
             {
                 _context.Product.Remove(product);
+                TempData.SetStatus($"Deleted '{product.Name}'.");
             }
 
             await _context.SaveChangesAsync();
@@ -518,7 +522,7 @@ namespace ELabel.Areas.Admin.Controllers
                 if (product.Volume != null && !volumeRange.IsValid(product.Volume))
                     results.Add(new ValidationResult(Product.VolumeRangeMessage));
 
-                foreach (object part in new object?[] { product.WineInformation, product.Logistics, product.FoodBusinessOperator, product.Portability }.OfType<object>())
+                foreach (object part in new object?[] { product.WineInformation, product.NutritionInformation, product.NutritionInformation?.Energy, product.Logistics, product.FoodBusinessOperator, product.Portability }.OfType<object>())
                     Validator.TryValidateObject(part, new ValidationContext(part), results, validateAllProperties: true);
 
                 errors.AddRange(results.Select(result => $"Row {row} ('{product.Name}'): {result.ErrorMessage}"));
@@ -821,6 +825,7 @@ namespace ELabel.Areas.Admin.Controllers
                 transaction.Commit();
             }
 
+            TempData.SetStatus($"Imported {importedProducts.Count()} products.");
             return RedirectToAction(nameof(Index));
         }
 
@@ -836,6 +841,7 @@ namespace ELabel.Areas.Admin.Controllers
 
             await _context.Image.Where(i => i.ProductId == id).ExecuteDeleteAsync();
 
+            TempData.SetStatus("Deleted the image.");
             return RedirectToAction(nameof(Details), new { id });
         }
 
@@ -955,6 +961,7 @@ namespace ELabel.Areas.Admin.Controllers
                 return View(imageFileUpload);
             }
 
+            TempData.SetStatus("Changed the image.");
             return RedirectToAction(nameof(Details), new { id });
         }
 

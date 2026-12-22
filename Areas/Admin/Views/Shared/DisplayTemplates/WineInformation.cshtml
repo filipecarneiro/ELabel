@@ -3,12 +3,7 @@
 <display-field asp-for="Category" />
 <display-field asp-for="Colour" />
 <display-field asp-for="Vintage" />
-<display-field asp-for="Alcohol">
-    @if (Model.Alcohol is float alcohol)
-    {
-        @($"{alcohol} % vol.")
-    }
-</display-field>
+<display-field asp-for="Alcohol" />
 <display-field asp-for="SugarContent" />
 <display-field asp-for="Appellation" />
 <display-field asp-for="Dealcoholisation" />

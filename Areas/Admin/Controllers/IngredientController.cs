@@ -146,6 +146,7 @@ namespace ELabel.Areas.Admin.Controllers
 
                 _context.Add(ingredient);
                 await _context.SaveChangesAsync();
+                TempData.SetStatus($"Created '{ingredient.Name}'.");
                 return RedirectToAction(nameof(Index));
             }
             return View(ingredientDto);
@@ -207,6 +208,7 @@ namespace ELabel.Areas.Admin.Controllers
                         throw;
                     }
                 }
+                TempData.SetStatus($"Saved '{ingredientDto.Name}'.");
                 return RedirectToAction(nameof(Index));
             }
             return View(ingredientDto);
@@ -246,7 +248,7 @@ namespace ELabel.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
-            List<string> usedBy = await _context.FindProductsUsingIngredientAsync(id);
+            List<ProductTitle> usedBy = await _context.FindProductsUsingIngredientAsync(id);
             if (usedBy.Count > 0)
             {
                 ModelState.AddModelError("CustomError", "This ingredient is still on the labels below. Remove it from those products first.");
@@ -256,6 +258,7 @@ namespace ELabel.Areas.Admin.Controllers
 
             _context.Ingredient.Remove(ingredient);
             await _context.SaveChangesAsync();
+            TempData.SetStatus($"Deleted '{ingredient.Name}'.");
             return RedirectToAction(nameof(Index));
         }
 
@@ -404,6 +407,7 @@ namespace ELabel.Areas.Admin.Controllers
                 transaction.Commit();
             }
 
+            TempData.SetStatus($"Imported {importedIngredients.Count()} ingredients.");
             return RedirectToAction(nameof(Index));
         }
     }

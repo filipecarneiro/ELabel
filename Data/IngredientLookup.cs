@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ELabel.Data
 {
+    public sealed record ProductTitle(Guid Id, string Title);
+
     public static class IngredientLookup
     {
         /// <summary>
@@ -16,13 +18,15 @@ namespace ELabel.Data
             return context.Ingredient.AnyAsync(i => i.Name == name && i.Category == category && i.Id != exceptIngredientId, cancellationToken);
         }
 
-        public static Task<List<string>> FindProductsUsingIngredientAsync(this ApplicationDbContext context, Guid ingredientId, CancellationToken cancellationToken = default)
+        public static async Task<List<ProductTitle>> FindProductsUsingIngredientAsync(this ApplicationDbContext context, Guid ingredientId, CancellationToken cancellationToken = default)
         {
-            return context.ProductIngredient
-                          .Where(pi => pi.IngredientId == ingredientId)
-                          .Select(pi => pi.Product!.Name + (pi.Product.WineInformation.Vintage == null ? "" : " " + pi.Product.WineInformation.Vintage))
-                          .OrderBy(title => title)
-                          .ToListAsync(cancellationToken);
+            var products = await context.ProductIngredient
+                                        .Where(pi => pi.IngredientId == ingredientId)
+                                        .Select(pi => new { pi.Product!.Id, Title = pi.Product.Name + (pi.Product.WineInformation.Vintage == null ? "" : " " + pi.Product.WineInformation.Vintage) })
+                                        .OrderBy(product => product.Title)
+                                        .ToListAsync(cancellationToken);
+
+            return products.ConvertAll(product => new ProductTitle(product.Id, product.Title));
         }
     }
 }

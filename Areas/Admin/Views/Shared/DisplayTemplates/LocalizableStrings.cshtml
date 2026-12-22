@@ -1,6 +1,12 @@
 @model LocalizableStrings
+@using Microsoft.AspNetCore.Mvc.ModelBinding
+@{
+    List<ModelMetadata> languages = ViewData.ModelMetadata.Properties.Where(p => p.ModelType == typeof(string)).ToList();
+    List<ModelMetadata> translated = languages.Where(p => !string.IsNullOrWhiteSpace(p.PropertyGetter!(Model) as string)).ToList();
+}
 
-@foreach (var language in ViewData.ModelMetadata.Properties.Where(p => p.ModelType == typeof(string)))
+<display-field label="Translated">@translated.Count of @languages.Count languages</display-field>
+@foreach (ModelMetadata language in translated)
 {
     <display-field property="@language.PropertyName" />
 }

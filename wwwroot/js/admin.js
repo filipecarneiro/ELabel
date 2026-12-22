@@ -29,24 +29,14 @@ document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (elemen
     bootstrap.Popover.getOrCreateInstance(element);
 });
 
-// The section navigation lists the cards of the form, so the page names each section once.
+// The section navigation, written by the server, follows the section in view.
 (function () {
-    var nav = document.querySelector('[data-section-nav]');
+    var nav = document.getElementById('section-nav');
     if (!nav) {
         return;
     }
 
-    var sections = document.querySelectorAll(nav.getAttribute('data-section-nav') + ' .admin-section[id]');
-    sections.forEach(function (section) {
-        var heading = section.querySelector('h2');
-        var link = document.createElement('a');
-        link.className = 'nav-link text-nowrap';
-        link.href = '#' + section.id;
-        link.textContent = heading ? heading.textContent : section.id;
-        nav.appendChild(link);
-    });
-
-    bootstrap.ScrollSpy.getOrCreateInstance(document.body, { target: '#' + nav.id, rootMargin: '0px 0px -60%' });
+    bootstrap.ScrollSpy.getOrCreateInstance(document.body, { target: '#section-nav', rootMargin: '0px 0px -60%' });
 
     // The pill bar of a narrow screen keeps the current section in view.
     document.body.addEventListener('activate.bs.scrollspy', function (event) {
@@ -104,11 +94,23 @@ document.querySelectorAll('[data-ingredients-url]').forEach(function (button) {
     });
 });
 
-// Energy from a lab analysis: alcohol (7 kcal/g, 7.9 g/l per % vol.), sugar and acidity (4 kcal/g), for the portion.
+// Energy from a lab analysis, for the portion; the factors come from EnergyConversion through the modal's data attributes.
 (function () {
     var modal = document.getElementById('calculateEnergyModal');
     var button = document.getElementById('button-update-energy');
     if (!modal || !button) {
+        return;
+    }
+
+    var factors = {
+        alcohol: Number(modal.dataset.kcalAlcohol),
+        carbohydrate: Number(modal.dataset.kcalCarbohydrate),
+        organicAcid: Number(modal.dataset.kcalOrganicAcid),
+        alcoholGramsPerPercent: Number(modal.dataset.alcoholGramsPerPercent),
+        kilojoulesPerKilocalorie: Number(modal.dataset.kjPerKcal)
+    };
+    if (Object.keys(factors).some(function (name) { return !(factors[name] > 0); })) {
+        console.error('The energy calculator is missing a conversion factor', factors);
         return;
     }
 
@@ -120,8 +122,10 @@ document.querySelectorAll('[data-ingredients-url]').forEach(function (button) {
     var result = null;
 
     // An empty analysis field counts as zero; a negative or unreadable one stops the calculation.
+    // These fields are never posted, so they take a comma or a point whatever the culture.
     function read(input) {
-        var value = input.value.trim() === '' ? 0 : readDecimal(input);
+        var text = input.value.trim();
+        var value = text === '' ? 0 : Number(text.replace(',', '.'));
         var valid = !isNaN(value) && value >= 0;
         input.classList.toggle('is-invalid', !valid);
         return valid ? value : NaN;
@@ -137,19 +141,24 @@ document.querySelectorAll('[data-ingredients-url]').forEach(function (button) {
         }
 
         var litres = portion / 1000;
-        var kilocalories = ceilTenth(litres * ((7.9 * alcohol * 7) + (sugar * 4) + (acidity * 4)));
+        var kilocalories = ceilTenth(litres * (
+            (factors.alcoholGramsPerPercent * alcohol * factors.alcohol)
+            + (sugar * factors.carbohydrate)
+            + (acidity * factors.organicAcid)));
         return {
             portion: portion,
             kilocalories: kilocalories,
             // Rounded as Energy.KilojouleValue rounds it on the server.
-            kilojoules: Math.round(4.184 * kilocalories * 10) / 10,
+            kilojoules: Math.round(factors.kilojoulesPerKilocalorie * kilocalories * 10) / 10,
             sugar: ceilTenth(litres * sugar)
         };
     }
 
     function show() {
         result = calculate();
-        field('energy-result-empty').hidden = result !== null;
+        var invalid = modal.querySelector('.is-invalid') !== null;
+        field('energy-result-invalid').hidden = !invalid;
+        field('energy-result-empty').hidden = result !== null || invalid;
         field('energy-result').hidden = result === null;
         button.disabled = result === null;
         if (result) {
@@ -209,4 +218,9 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
                 console.error('Copying the link failed', error);
             });
     });
+});
+
+// Says what the last action did; the server writes the toast only on the page after it.
+document.querySelectorAll('.toast').forEach(function (toast) {
+    bootstrap.Toast.getOrCreateInstance(toast).show();
 });

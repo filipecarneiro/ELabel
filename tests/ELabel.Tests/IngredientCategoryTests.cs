@@ -71,7 +71,7 @@ namespace ELabel.Tests
         public async Task A_new_ingredient_cannot_take_a_retired_category()
         {
             using ApplicationDbContext context = _database.CreateContext();
-            IngredientController controller = new(context, NullLogger<IngredientController>.Instance);
+            IngredientController controller = new IngredientController(context, NullLogger<IngredientController>.Instance).WithTempData();
 
             IActionResult result = await controller.Create(NewDto("Sucrose", IngredientCategory.EnrichmentSubstance));
 
@@ -85,7 +85,7 @@ namespace ELabel.Tests
         {
             Ingredient sucrose = await _database.AddIngredientAsync("Sucrose", IngredientCategory.EnrichmentSubstance);
             using ApplicationDbContext context = _database.CreateContext();
-            IngredientController controller = new(context, NullLogger<IngredientController>.Instance);
+            IngredientController controller = new IngredientController(context, NullLogger<IngredientController>.Instance).WithTempData();
 
             IngredientDto dto = NewDto("Sucrose (beet)", IngredientCategory.EnrichmentSubstance);
             dto.Id = sucrose.Id;

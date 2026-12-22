@@ -2,7 +2,7 @@
 
 @{
     ViewData["Title"] = "Delete";
-    List<string> usedBy = ViewBag.UsedBy as List<string> ?? new();
+    List<ELabel.Data.ProductTitle> usedBy = ViewBag.UsedBy as List<ELabel.Data.ProductTitle> ?? new();
 }
 
 <page-header title="@Model.Name" subtitle="Delete ingredient" />
@@ -13,9 +13,9 @@
         @Html.ValidationMessage("CustomError")
         <p class="mb-2">This ingredient cannot be deleted while these products list it:</p>
         <ul class="mb-0">
-            @foreach (string product in usedBy)
+            @foreach (ELabel.Data.ProductTitle product in usedBy)
             {
-                <li>@product</li>
+                <li><a class="alert-link" asp-controller="Product" asp-action="Edit" asp-route-id="@product.Id" asp-fragment="ingredients">@product.Title</a></li>
             }
         </ul>
     </div>

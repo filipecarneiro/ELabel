@@ -4,12 +4,7 @@
     <display-field asp-for="Name" />
     <display-field asp-for="Title" />
     <display-field asp-for="Brand" />
-    <display-field asp-for="Volume">
-        @if (Model.Volume is float volume)
-        {
-            @($"{volume} l")
-        }
-    </display-field>
+    <display-field asp-for="Volume" />
 </admin-section>
 
 <admin-section id="wine" title="Wine" layout="List">

@@ -166,9 +166,12 @@ namespace ELabel.TagHelpers
             return generator.GenerateTextBox(ViewContext, explorer, expression.Name, value, format: null, htmlAttributes: attributes);
         }
 
+        // Not ulong: it holds codes such as the EAN, whose digits a number input would round and let the wheel change.
+        private static readonly HashSet<Type> CountTypes = [typeof(byte), typeof(sbyte), typeof(short), typeof(ushort), typeof(int), typeof(uint), typeof(long)];
+
         internal static string InputType(Type type, string? dataTypeName) =>
             type == typeof(IFormFile) ? "file"
-            : type == typeof(int) || type == typeof(short) || type == typeof(long) ? "number"
+            : CountTypes.Contains(type) ? "number"
             : dataTypeName == nameof(DataType.Url) ? "url"
             : "text";
 

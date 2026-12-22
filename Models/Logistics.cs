@@ -8,12 +8,14 @@ namespace ELabel.Models
     [Display(Name = "Logistics")]
     public class Logistics
     {
+        public const string CountryCodeMessage = "Enter the two-letter ISO 3166-1 code in capitals, such as PT.";
+
         [Column("Country")]
         [Display(Name = "Country of origin", Description = "Enter the ISO 3166-1 two-letter country code.")]
-        [RegularExpression("^[A-Z]{2}$", ErrorMessage = "Please use, exactly, 2 capital letters (A-Z)")]
-        [StringLength(2)]
+        [RegularExpression("^[A-Z]{2}$", ErrorMessage = CountryCodeMessage)]
+        [StringLength(2, ErrorMessage = CountryCodeMessage)]
         [DataType(DataType.Text)]
-        [MaxLength(2)]
+        [MaxLength(2, ErrorMessage = CountryCodeMessage)]
         public string? Country { get; set; }
 
         [Column("Sku")]

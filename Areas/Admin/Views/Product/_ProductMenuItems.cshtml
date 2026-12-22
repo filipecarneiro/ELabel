@@ -1,8 +1,11 @@
 @model ELabel.ViewModels.WineProductDetailsDto
 
-@* The actions of a product, shared by the list's menu and the details page. *@
-<li><a class="dropdown-item" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
-<li><a class="dropdown-item" asp-action="Details" asp-route-id="@Model.Id"><i class="bi bi-card-text me-2" aria-hidden="true"></i>Details</a></li>
+@* The actions of a product, shared by the list's menu and the details page, which shows its own Edit button. *@
+@if (!string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "Details", StringComparison.OrdinalIgnoreCase))
+{
+    <li><a class="dropdown-item" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+    <li><a class="dropdown-item" asp-action="Details" asp-route-id="@Model.Id"><i class="bi bi-card-text me-2" aria-hidden="true"></i>Details</a></li>
+}
 <li><a class="dropdown-item" asp-action="Preview" asp-route-id="@Model.Id" target="_blank" rel="external"><i class="bi bi-eye me-2" aria-hidden="true"></i>Preview</a></li>
 <li>
     <form method="post" asp-action="Duplicate" asp-route-id="@Model.Id">

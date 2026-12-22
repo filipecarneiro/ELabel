@@ -1,6 +1,8 @@
 @model ELabel.Models.NutritionInformation
+@using System.Globalization
 @{
     LabAnalysis labAnalysis = new();
+    string Factor(float value) => value.ToString(CultureInfo.InvariantCulture);
 }
 
 <form-field asp-for="PortionVolume" class="col-md-4" unit="ml" />
@@ -19,7 +21,12 @@
 <form-field asp-for="Protein" class="col-6 col-md-4" unit="g" />
 <form-field asp-for="Salt" class="col-6 col-md-4" unit="g" />
 
-<div class="modal fade" id="calculateEnergyModal" tabindex="-1" aria-labelledby="calculateEnergyModalLabel" aria-hidden="true">
+<div class="modal fade" id="calculateEnergyModal" tabindex="-1" aria-labelledby="calculateEnergyModalLabel" aria-hidden="true"
+     data-kcal-alcohol="@Factor(EnergyConversion.KilocaloriesPerGramOfAlcohol)"
+     data-kcal-carbohydrate="@Factor(EnergyConversion.KilocaloriesPerGramOfCarbohydrate)"
+     data-kcal-organic-acid="@Factor(EnergyConversion.KilocaloriesPerGramOfOrganicAcid)"
+     data-alcohol-grams-per-percent="@Factor(EnergyConversion.GramsOfAlcoholPerLitrePerPercent)"
+     data-kj-per-kcal="@Factor(EnergyConversion.KilojoulesPerKilocalorie)">
     <div class="modal-dialog modal-fullscreen-sm-down">
         <div class="modal-content">
             <div class="modal-header">
@@ -27,12 +34,13 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body row g-3">
-                <form-field asp-for="@labAnalysis.Alcohol" unit="% vol." input-placeholder="0" />
-                <form-field asp-for="@labAnalysis.ResidualSugar" unit="g/dm³" input-placeholder="0" />
-                <form-field asp-for="@labAnalysis.TotalAcidity" unit="g/dm³" input-placeholder="0" />
+                <form-field asp-for="@labAnalysis.Alcohol" input-data-val="false" unit="% vol." input-placeholder="0" />
+                <form-field asp-for="@labAnalysis.ResidualSugar" input-data-val="false" unit="g/dm³" input-placeholder="0" />
+                <form-field asp-for="@labAnalysis.TotalAcidity" input-data-val="false" unit="g/dm³" input-placeholder="0" />
                 <div class="col-12">
                     <div class="bg-body-tertiary rounded p-3" aria-live="polite">
                         <div id="energy-result-empty" class="text-body-secondary small">Enter the analysis and a portion to see the energy.</div>
+                        <div id="energy-result-invalid" class="text-danger small" hidden>Each value must be a number of zero or more, such as 8.2 or 8,2.</div>
                         <dl id="energy-result" class="row mb-0 small" hidden>
                             <dt class="col-6 fw-normal text-body-secondary">Portion</dt>
                             <dd class="col-6 text-end mb-1"><span data-energy="portion"></span> ml</dd>

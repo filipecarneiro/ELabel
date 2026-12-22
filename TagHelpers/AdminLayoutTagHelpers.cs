@@ -39,10 +39,16 @@ namespace ELabel.TagHelpers
         [HtmlAttributeName("layout")]
         public SectionLayout Layout { get; set; } = SectionLayout.Form;
 
+        [ViewContext]
+        [HtmlAttributeNotBound]
+        public ViewContext ViewContext { get; set; } = null!;
+
         public override void Process(TagHelperContext context, TagHelperOutput output)
         {
             string? id = output.Attributes["id"]?.Value?.ToString();
             string? description = Description ?? DescriptionFor?.Metadata.Description;
+            if (id is not null)
+                SectionNavTagHelper.Register(ViewContext.HttpContext, id, Title);
 
             output.TagName = "section";
             output.TagMode = TagMode.StartTagAndEndTag;
@@ -85,6 +91,57 @@ namespace ELabel.TagHelpers
                 _ => "",
             });
             output.PostContent.AppendHtml("</div>");
+        }
+    }
+
+    /// <summary>
+    /// The page's navigation to its sections, one link for each admin-section with an id.
+    /// </summary>
+    [HtmlTargetElement("section-nav", TagStructure = TagStructure.WithoutEndTag)]
+    public sealed class SectionNavTagHelper : TagHelper
+    {
+        private static readonly object SectionsKey = new();
+
+        [ViewContext]
+        [HtmlAttributeNotBound]
+        public ViewContext ViewContext { get; set; } = null!;
+
+        internal static void Register(HttpContext httpContext, string id, string title)
+        {
+            if (httpContext.Items[SectionsKey] is not List<(string Id, string Title)> sections)
+                httpContext.Items[SectionsKey] = sections = [];
+            sections.Add((id, title));
+        }
+
+        public override void Process(TagHelperContext context, TagHelperOutput output)
+        {
+            output.TagName = "nav";
+            output.TagMode = TagMode.StartTagAndEndTag;
+            output.Attributes.SetAttribute("id", "section-nav");
+            output.Attributes.SetAttribute("aria-label", "Sections");
+            output.AddClass("nav", HtmlEncoder.Default);
+            output.AddClass("nav-pills", HtmlEncoder.Default);
+            output.AddClass("flex-nowrap", HtmlEncoder.Default);
+            output.AddClass("flex-lg-column", HtmlEncoder.Default);
+            output.AddClass("overflow-x-auto", HtmlEncoder.Default);
+            output.AddClass("small", HtmlEncoder.Default);
+            // The sections come after the navigation in the page, so the links are written when the page is, once all have registered.
+            output.Content.SetHtmlContent(new Links(ViewContext.HttpContext));
+        }
+
+        private sealed class Links(HttpContext httpContext) : IHtmlContent
+        {
+            public void WriteTo(TextWriter writer, HtmlEncoder encoder)
+            {
+                foreach ((string id, string title) in httpContext.Items[SectionsKey] as List<(string Id, string Title)> ?? [])
+                {
+                    TagBuilder link = new("a");
+                    link.AddCssClass("nav-link text-nowrap");
+                    link.Attributes["href"] = "#" + id;
+                    link.InnerHtml.Append(title);
+                    link.WriteTo(writer, encoder);
+                }
+            }
         }
     }
 
@@ -149,7 +206,10 @@ namespace ELabel.TagHelpers
             }
 
             // Not Html.Display(name): it reads ViewData first, so a property called Title showed the page title.
-            return new StringHtmlContent(expression.ModelExplorer.GetSimpleDisplayText());
+            string? format = expression.Metadata.DisplayFormatString;
+            return new StringHtmlContent(format is null
+                ? expression.ModelExplorer.GetSimpleDisplayText()
+                : string.Format(System.Globalization.CultureInfo.CurrentCulture, format, model));
         }
     }
 

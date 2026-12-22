@@ -41,10 +41,12 @@ namespace ELabel.Models
 
         [Display(Name = "Kilocalories", Description = "Energy (kcal)")]
         [DisplayFormat(DataFormatString = "{0:G} kcal")]
+        [Range(0d, double.MaxValue, ErrorMessage = NutritionInformation.NotNegativeMessage)]
         public float Kilocalorie { get; set; }
 
         [Display(Name = "Kilojoules", Description = "Energy (kJ)")]
         [DisplayFormat(DataFormatString = "{0:G} kJ")]
+        [Range(0d, double.MaxValue, ErrorMessage = NutritionInformation.NotNegativeMessage)]
         public float? Kilojoule { get; set; }
 
 
@@ -58,7 +60,7 @@ namespace ELabel.Models
                 if (Kilojoule != null)
                     return Kilojoule.Value;
 
-                return MathF.Round(4.184f * Kilocalorie, 1);
+                return MathF.Round(EnergyConversion.KilojoulesPerKilocalorie * Kilocalorie, 1);
             }
         }
     }
@@ -66,8 +68,15 @@ namespace ELabel.Models
     [Owned]
     public class NutritionInformation
     {
+        // From a sip to a litre; zero would divide the per-100 ml column by nothing, a negative one flips every sign.
+        public const string MinPortion = "1";
+        public const string MaxPortion = "1000";
+        public const string PortionRangeMessage = "The portion must be between 1 and 1000 ml.";
+        public const string NotNegativeMessage = "{0} cannot be negative.";
+
         [Display(Name = "Portion", Description = "Volume of a portion (ml)")]
         [DisplayFormat(DataFormatString = "{0:G} ml")]
+        [Range(typeof(float), MinPortion, MaxPortion, ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true, ErrorMessage = PortionRangeMessage)]
         public float PortionVolume { get; set; } = 100f;
 
         [Display(Name = "Energy", Description = "Energy (kcal/kJ)")]
@@ -75,26 +84,32 @@ namespace ELabel.Models
 
         [Display(Name = "Fat", Description = "Fat (g)")]
         [DisplayFormat(DataFormatString = "{0:G} g")]
+        [Range(0d, double.MaxValue, ErrorMessage = NutritionInformation.NotNegativeMessage)]
         public float FatTotal { get; set; } = 0;
 
         [Display(Name = "Saturates", Description = "Saturated fat (g)")]
         [DisplayFormat(DataFormatString = "{0:G} g")]
+        [Range(0d, double.MaxValue, ErrorMessage = NutritionInformation.NotNegativeMessage)]
         public float FatSaturates { get; set; } = 0;
 
         [Display(Name = "Carbohydrate", Description = "Carbohydrate (g)")]
         [DisplayFormat(DataFormatString = "{0:G} g")]
+        [Range(0d, double.MaxValue, ErrorMessage = NutritionInformation.NotNegativeMessage)]
         public float CarbohydrateTotal { get; set; } = 0;
 
         [Display(Name = "Sugar", Description = "Sugar carbohydrate (g)")]
         [DisplayFormat(DataFormatString = "{0:G} g")]
+        [Range(0d, double.MaxValue, ErrorMessage = NutritionInformation.NotNegativeMessage)]
         public float CarbohydrateSugar { get; set; } = 0;
 
         [Display(Name = "Protein", Description = "Protein (g)")]
         [DisplayFormat(DataFormatString = "{0:G} g")]
+        [Range(0d, double.MaxValue, ErrorMessage = NutritionInformation.NotNegativeMessage)]
         public float Protein { get; set; } = 0;
 
         [Display(Name = "Salt", Description = "Salt (g)")]
         [DisplayFormat(DataFormatString = "{0:G} g")]
+        [Range(0d, double.MaxValue, ErrorMessage = NutritionInformation.NotNegativeMessage)]
         public float Salt { get; set; } = 0;
 
         /// <summary>

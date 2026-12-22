@@ -36,7 +36,7 @@ namespace ELabel.Tests
 
             using ApplicationDbContext context = _database.CreateContext();
 
-            Assert.Equal(["LIV", "Singular 2025"], await context.FindProductsUsingIngredientAsync(sulphites.Id, Token));
+            Assert.Equal([new ProductTitle(liv.Id, "LIV"), new ProductTitle(singular.Id, "Singular 2025")], await context.FindProductsUsingIngredientAsync(sulphites.Id, Token));
         }
 
         [Fact]

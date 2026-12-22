@@ -87,7 +87,7 @@ namespace ELabel.Tests
         {
             using (ApplicationDbContext context = _database.CreateContext())
             {
-                IngredientController controller = new(context, NullLogger<IngredientController>.Instance);
+                IngredientController controller = new IngredientController(context, NullLogger<IngredientController>.Instance).WithTempData();
 
                 await controller.Create(new IngredientDto
                 {
