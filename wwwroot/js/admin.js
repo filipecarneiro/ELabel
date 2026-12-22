@@ -103,11 +103,13 @@ document.querySelectorAll('[data-ingredients-url]').forEach(function (button) {
     }
 
     var factors = {
-        alcohol: Number(modal.dataset.kcalAlcohol),
-        carbohydrate: Number(modal.dataset.kcalCarbohydrate),
-        organicAcid: Number(modal.dataset.kcalOrganicAcid),
-        alcoholGramsPerPercent: Number(modal.dataset.alcoholGramsPerPercent),
-        kilojoulesPerKilocalorie: Number(modal.dataset.kjPerKcal)
+        kcalAlcohol: Number(modal.dataset.kcalAlcohol),
+        kcalCarbohydrate: Number(modal.dataset.kcalCarbohydrate),
+        kcalOrganicAcid: Number(modal.dataset.kcalOrganicAcid),
+        kjAlcohol: Number(modal.dataset.kjAlcohol),
+        kjCarbohydrate: Number(modal.dataset.kjCarbohydrate),
+        kjOrganicAcid: Number(modal.dataset.kjOrganicAcid),
+        alcoholGramsPerPercent: Number(modal.dataset.alcoholGramsPerPercent)
     };
     if (Object.keys(factors).some(function (name) { return !(factors[name] > 0); })) {
         console.error('The energy calculator is missing a conversion factor', factors);
@@ -141,15 +143,15 @@ document.querySelectorAll('[data-ingredients-url]').forEach(function (button) {
         }
 
         var litres = portion / 1000;
-        var kilocalories = ceilTenth(litres * (
-            (factors.alcoholGramsPerPercent * alcohol * factors.alcohol)
-            + (sugar * factors.carbohydrate)
-            + (acidity * factors.organicAcid)));
+        var alcoholGrams = factors.alcoholGramsPerPercent * alcohol;
+        // Annex XIV gives each nutrient its own kJ factor, so kJ are not kcal times 4.184.
+        var energy = function (alcoholFactor, carbohydrateFactor, organicAcidFactor) {
+            return ceilTenth(litres * ((alcoholGrams * alcoholFactor) + (sugar * carbohydrateFactor) + (acidity * organicAcidFactor)));
+        };
         return {
             portion: portion,
-            kilocalories: kilocalories,
-            // Rounded as Energy.KilojouleValue rounds it on the server.
-            kilojoules: Math.round(factors.kilojoulesPerKilocalorie * kilocalories * 10) / 10,
+            kilocalories: energy(factors.kcalAlcohol, factors.kcalCarbohydrate, factors.kcalOrganicAcid),
+            kilojoules: energy(factors.kjAlcohol, factors.kjCarbohydrate, factors.kjOrganicAcid),
             sugar: ceilTenth(litres * sugar)
         };
     }
@@ -183,10 +185,8 @@ document.querySelectorAll('[data-ingredients-url]').forEach(function (button) {
         if (!result) {
             return;
         }
-        var kilojoules = field('NutritionInformation_Energy_Kilojoule');
         writeDecimal(field('NutritionInformation_Energy_Kilocalorie'), result.kilocalories);
-        kilojoules.value = '';
-        kilojoules.placeholder = formatDecimal(result.kilojoules);
+        writeDecimal(field('NutritionInformation_Energy_Kilojoule'), result.kilojoules);
         writeDecimal(field('NutritionInformation_CarbohydrateSugar'), result.sugar);
     });
 })();

@@ -131,7 +131,7 @@ namespace ELabel.IntegrationTests
             Assert.Contains("href=\"#nutrition\">Nutrition information</a>", nav.Groups[1].Value);
             Assert.DoesNotMatch("<input(?=[^>]*id=\"NutritionInformation_labAnalysis_Alcohol\")[^>]*value=\"0\"", page);
             Assert.Matches("<button id=\"button-update-energy\"[^>]*disabled", page);
-            Assert.Matches("id=\"calculateEnergyModal\"[^>]*data-kcal-organic-acid=\"3\"", page);
+            Assert.Matches("id=\"calculateEnergyModal\"[^>]*data-kcal-organic-acid=\"3\"[^>]*data-kj-organic-acid=\"13\"", page);
             Assert.Matches("<input(?=[^>]*id=\"NutritionInformation_labAnalysis_ResidualSugar\")[^>]*data-val=\"false\"", page);
             Assert.Matches("<input(?=[^>]*id=\"NutritionInformation_PortionVolume\")[^>]*data-val-range-min=\"1\"", page);
         }

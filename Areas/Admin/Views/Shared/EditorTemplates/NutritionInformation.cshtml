@@ -26,7 +26,9 @@
      data-kcal-carbohydrate="@Factor(EnergyConversion.KilocaloriesPerGramOfCarbohydrate)"
      data-kcal-organic-acid="@Factor(EnergyConversion.KilocaloriesPerGramOfOrganicAcid)"
      data-alcohol-grams-per-percent="@Factor(EnergyConversion.GramsOfAlcoholPerLitrePerPercent)"
-     data-kj-per-kcal="@Factor(EnergyConversion.KilojoulesPerKilocalorie)">
+     data-kj-alcohol="@Factor(EnergyConversion.KilojoulesPerGramOfAlcohol)"
+     data-kj-carbohydrate="@Factor(EnergyConversion.KilojoulesPerGramOfCarbohydrate)"
+     data-kj-organic-acid="@Factor(EnergyConversion.KilojoulesPerGramOfOrganicAcid)">
     <div class="modal-dialog modal-fullscreen-sm-down">
         <div class="modal-content">
             <div class="modal-header">
@@ -50,7 +52,7 @@
                             <dd class="col-6 text-end mb-0 fw-semibold"><span data-energy="sugar"></span> g</dd>
                         </dl>
                     </div>
-                    <p class="form-text mb-0">Applying replaces the kilocalories and the sugar, and clears the kilojoules so they follow the kilocalories.</p>
+                    <p class="form-text mb-0">Applying replaces the kilocalories, the kilojoules and the sugar.</p>
                 </div>
             </div>
             <div class="modal-footer">

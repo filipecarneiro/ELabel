@@ -10,6 +10,9 @@ namespace ELabel.Tests
         [InlineData(EnergyConversion.KilocaloriesPerGramOfAlcohol, 7f)]
         [InlineData(EnergyConversion.KilocaloriesPerGramOfCarbohydrate, 4f)]
         [InlineData(EnergyConversion.KilocaloriesPerGramOfOrganicAcid, 3f)]
+        [InlineData(EnergyConversion.KilojoulesPerGramOfAlcohol, 29f)]
+        [InlineData(EnergyConversion.KilojoulesPerGramOfCarbohydrate, 17f)]
+        [InlineData(EnergyConversion.KilojoulesPerGramOfOrganicAcid, 13f)]
         public void Each_factor_is_the_one_annex_xiv_gives(float factor, float annexXiv)
         {
             Assert.Equal(annexXiv, factor);
@@ -26,6 +29,19 @@ namespace ELabel.Tests
                 + (6 * EnergyConversion.KilocaloriesPerGramOfOrganicAcid));
 
             Assert.Equal(68.96f, kilocalories, 0.001f);
+        }
+
+        [Fact]
+        public void The_same_wine_in_kilojoules_takes_the_kilojoule_factors_not_4_184_times_its_kilocalories()
+        {
+            float litres = 0.1f;
+            float kilojoules = litres * (
+                (EnergyConversion.GramsOfAlcoholPerLitrePerPercent * 12 * EnergyConversion.KilojoulesPerGramOfAlcohol)
+                + (2 * EnergyConversion.KilojoulesPerGramOfCarbohydrate)
+                + (6 * EnergyConversion.KilojoulesPerGramOfOrganicAcid));
+
+            Assert.Equal(286.12f, kilojoules, 0.001f);
+            Assert.NotEqual(MathF.Round(68.96f * EnergyConversion.KilojoulesPerKilocalorie, 1), MathF.Round(kilojoules, 1));
         }
 
         [Fact]
