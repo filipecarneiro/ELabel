@@ -24,6 +24,7 @@ namespace ELabel.Mappings
                 WineInformation = product.WineInformation,
                 ProductIngredients = product.ProductIngredients.Select(productIngredient => productIngredient.ToDto()).ToList(),
                 PackagingGases = product.PackagingGases,
+                AdditionalInformation = product.AdditionalInformation,
                 NutritionInformation = product.NutritionInformation,
                 ResponsibleConsumption = product.ResponsibleConsumption,
                 Certifications = product.Certifications,
@@ -48,6 +49,7 @@ namespace ELabel.Mappings
                 WineInformation = product.WineInformation,
                 ProductIngredients = product.ProductIngredients.Select(productIngredient => productIngredient.ToDto()).ToList(),
                 PackagingGases = product.PackagingGases,
+                AdditionalInformation = product.AdditionalInformation,
                 NutritionInformation = product.NutritionInformation,
                 ResponsibleConsumption = product.ResponsibleConsumption,
                 Certifications = product.Certifications,
@@ -69,6 +71,7 @@ namespace ELabel.Mappings
                 Volume = product.Volume,
                 WineInformation = product.WineInformation,
                 PackagingGases = product.PackagingGases,
+                AdditionalInformation = product.AdditionalInformation,
                 NutritionInformation = product.NutritionInformation,
                 ResponsibleConsumption = product.ResponsibleConsumption,
                 Certifications = product.Certifications,
@@ -93,10 +96,11 @@ namespace ELabel.Mappings
             product.Volume = editDto.Volume;
             product.WineInformation = editDto.WineInformation;
             product.PackagingGases = editDto.PackagingGases;
+            product.AdditionalInformation = editDto.AdditionalInformation;
             product.NutritionInformation = editDto.NutritionInformation;
             product.ResponsibleConsumption = editDto.ResponsibleConsumption;
             product.Certifications = editDto.Certifications;
-            product.FoodBusinessOperator = editDto.FoodBusinessOperator;
+            product.FoodBusinessOperator = editDto.FoodBusinessOperator.WithoutUnusedBottler();
             product.PackagingOperator = editDto.PackagingOperator;
             product.Logistics = editDto.Logistics;
             product.Portability = editDto.Portability;
@@ -145,6 +149,7 @@ namespace ELabel.Mappings
                 WineInformation = product.WineInformation,
                 IngredientIdList = product.ProductIngredients.OrderBy(productIngredient => productIngredient.Order).Select(productIngredient => productIngredient.IngredientId).ToList(),
                 PackagingGases = product.PackagingGases,
+                AdditionalInformation = product.AdditionalInformation,
                 NutritionInformation = product.NutritionInformation,
                 ResponsibleConsumption = product.ResponsibleConsumption,
                 Certifications = product.Certifications,
@@ -174,10 +179,11 @@ namespace ELabel.Mappings
                 Volume = excelDto.Volume,
                 WineInformation = excelDto.WineInformation,
                 PackagingGases = excelDto.PackagingGases,
+                AdditionalInformation = excelDto.AdditionalInformation,
                 NutritionInformation = excelDto.NutritionInformation,
                 ResponsibleConsumption = excelDto.ResponsibleConsumption,
                 Certifications = excelDto.Certifications,
-                FoodBusinessOperator = excelDto.FoodBusinessOperator,
+                FoodBusinessOperator = excelDto.FoodBusinessOperator.WithoutUnusedBottler(),
                 PackagingOperator = excelDto.PackagingOperator,
                 Logistics = excelDto.Logistics,
                 Portability = excelDto.Portability

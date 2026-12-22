@@ -30,6 +30,14 @@ namespace ELabel.Models
         [MaxLength(100)]
         public string? Name { get; set; }
 
+        [Column("PackagingOperatorTradeName")]
+        [Ganss.Excel.Column("PackagingOperatorTradeName")]
+        [Display(Name = "Registered trade name or trademark", Description = "Required of an importer beside its name (Article 18(3) of Regulation (EU) 2025/40); a manufacturer may give it instead of its name.")]
+        [StringLength(100)]
+        [DataType(DataType.Text)]
+        [MaxLength(100)]
+        public string? TradeName { get; set; }
+
         [Column("PackagingOperatorAddress")]
         [Ganss.Excel.Column("PackagingOperatorAddress")]
         [Display(Name = "Postal address", Description = "A single postal address where the manufacturer or importer can be contacted.")]
@@ -40,7 +48,7 @@ namespace ELabel.Models
 
         [Column("PackagingOperatorContact")]
         [Ganss.Excel.Column("PackagingOperatorContact")]
-        [Display(Name = "Contact", Description = "Email, website or phone number, where available.")]
+        [Display(Name = "Contact", Description = "Email or website, the electronic means of communication to give where available.")]
         [StringLength(100)]
         [DataType(DataType.Text)]
         [MaxLength(100)]
@@ -49,10 +57,10 @@ namespace ELabel.Models
         /// <summary>What the label shows: the food business operator's details when the two are the same company.</summary>
         public PackagingOperator Resolve(FoodBusinessOperator? foodBusinessOperator) =>
             SameAsOperator
-                ? new PackagingOperator { Role = Role, SameAsOperator = true, Name = foodBusinessOperator?.Name, Address = foodBusinessOperator?.Address, Contact = foodBusinessOperator?.Contact }
+                ? new PackagingOperator { Role = Role, SameAsOperator = true, Name = foodBusinessOperator?.Name, TradeName = TradeName, Address = foodBusinessOperator?.Address, Contact = foodBusinessOperator?.Contact }
                 : DeepCopy();
 
-        public bool IsShown() => Role != PackagingOperatorRole.None && (!string.IsNullOrWhiteSpace(Name) || !string.IsNullOrWhiteSpace(Address));
+        public bool IsShown() => Role != PackagingOperatorRole.None && (!string.IsNullOrWhiteSpace(Name) || !string.IsNullOrWhiteSpace(TradeName) || !string.IsNullOrWhiteSpace(Address));
 
         /// <summary>A shared contact needs the operator's address; its name falls back to the producer's.</summary>
         public string? SameAsOperatorError(FoodBusinessOperator? foodBusinessOperator) =>
@@ -62,6 +70,9 @@ namespace ELabel.Models
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
+            if (Role == PackagingOperatorRole.Importer && string.IsNullOrWhiteSpace(TradeName))
+                yield return new ValidationResult("Give the registered trade name or trademark, which an importer gives beside its name.", [nameof(TradeName)]);
+
             if (Role == PackagingOperatorRole.None || SameAsOperator)
                 yield break;
 

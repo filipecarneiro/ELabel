@@ -149,12 +149,19 @@
     </div>
 }
 
-@foreach (LabelContact contact in LabelOperators.Blocks(Model, Glossary, CultureInfo.CurrentCulture.TwoLetterISOLanguageName))
+@foreach (LabelContact contact in LabelOperators.Blocks(Model, Glossary, key => Localizer[key].Value, CountryNames, CultureInfo.CurrentCulture.TwoLetterISOLanguageName))
 {
     <div class="pb-3">
         <div class="text-center text-body-secondary">
             <partial name="_OperatorContact" model="contact" />
         </div>
+    </div>
+}
+
+@if (!String.IsNullOrWhiteSpace(Model.AdditionalInformation))
+{
+    <div class="pb-3">
+        <pre class="text-center text-body-secondary">@Model.AdditionalInformation</pre>
     </div>
 }
 

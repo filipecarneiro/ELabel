@@ -123,6 +123,7 @@ namespace ELabel.Labels
             column.Item().PreventPageBreak().Column(section => ComposeSigns(section, localizer["Responsible Consumption"], ResponsibleConsumptionSigns(label.ResponsibleConsumption), rule: true));
             column.Item().PreventPageBreak().Column(section => ComposeSigns(section, localizer["Certifications"], CertificationSigns(label.Certifications), rule: false));
             ComposeOperators(column, label, language);
+            ComposeAdditionalInformation(column, label);
             ComposeLogistics(column, label, language);
             ComposeFooter(column);
         }
@@ -355,7 +356,7 @@ namespace ELabel.Labels
 
         private void ComposeOperators(ColumnDescriptor column, LabelDto label, string language)
         {
-            foreach (LabelContact contact in LabelOperators.Blocks(label, glossary, language))
+            foreach (LabelContact contact in LabelOperators.Blocks(label, glossary, key => localizer[key], countryNames, language))
                 column.Item().PaddingBottom(Gap).DefaultTextStyle(style => style.FontColor(Secondary)).Column(block => ComposeContact(block, contact));
         }
 
@@ -363,9 +364,7 @@ namespace ELabel.Labels
         {
             for (int index = 0; index < contact.Headings.Count; index++)
                 block.Item().PaddingBottom(index == contact.Headings.Count - 1 ? 8 * Px : 0).AlignCenter().Text(TextCase.UpperFirst(contact.Headings[index], CultureInfo.CurrentCulture)).FontSize(OperatorHeadingSize);
-            if (!string.IsNullOrWhiteSpace(contact.Name))
-                block.Item().AlignCenter().Text(contact.Name);
-            foreach (string line in contact.AddressLines)
+            foreach (string line in contact.IdentityLines)
                 block.Item().AlignCenter().Text(line);
             if (!string.IsNullOrWhiteSpace(contact.Contact))
             {
@@ -375,8 +374,21 @@ namespace ELabel.Labels
                 else
                     block.Item().AlignCenter().Text(text);
             }
-            if (!string.IsNullOrWhiteSpace(contact.AdditionalInfo))
-                block.Item().PaddingTop(Gap).AlignCenter().Text(contact.AdditionalInfo).FontFamily(LabelPdfSetup.Mono).FontSize(14 * Px);
+            if (!string.IsNullOrWhiteSpace(contact.Code))
+                block.Item().AlignCenter().Text(contact.Code).FontFamily(LabelPdfSetup.Mono);
+            if (!string.IsNullOrWhiteSpace(contact.Place))
+                block.Item().AlignCenter().Text(contact.Place);
+            if (contact.Bottler is LabelContact bottler)
+                foreach ((string line, int index) in bottler.IdentityLines.Select((line, index) => (line, index)))
+                    block.Item().PaddingTop(index == 0 ? 8 * Px : 0).AlignCenter().Text(line);
+        }
+
+        private static void ComposeAdditionalInformation(ColumnDescriptor column, LabelDto label)
+        {
+            List<string> lines = LabelContact.Lines(label.AdditionalInformation).ToList();
+            for (int index = 0; index < lines.Count; index++)
+                column.Item().PaddingBottom(index == lines.Count - 1 ? Gap : 0).AlignCenter()
+                      .Text(lines[index]).FontColor(Secondary).FontFamily(LabelPdfSetup.Mono).FontSize(14 * Px);
         }
 
         private void ComposeLogistics(ColumnDescriptor column, LabelDto label, string language)

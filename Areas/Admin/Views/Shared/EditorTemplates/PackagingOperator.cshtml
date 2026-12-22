@@ -2,6 +2,7 @@
 
 <form-field asp-for="Role" class="col-md-6" />
 <form-field asp-for="SameAsOperator" class="col-md-6 align-self-md-center" />
+<form-field asp-for="TradeName" input-autocomplete="off" />
 <div class="col-12" data-shown-by="@Html.IdFor(m => m.SameAsOperator)" data-shown-for="false">
     <div class="row g-3">
         <form-field asp-for="Name" class="col-md-6" input-autocomplete="organization" />

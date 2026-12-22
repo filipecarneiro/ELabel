@@ -17,10 +17,11 @@
         <partial name="_FormErrors" />
         <input type="hidden" asp-for="Id" />
 
-        <admin-section id="product" title="Product" description="The name and brand head the e-label. The net volume is the net quantity that Article 9(1)(e) of Regulation (EU) No 1169/2011 requires on the bottle.">
+        <admin-section id="product" title="Product" description="The name and brand head the e-label; the additional information closes it, apart from the operators. The net volume is the net quantity that Article 9(1)(e) of Regulation (EU) No 1169/2011 requires on the bottle.">
             <form-field asp-for="Name" class="col-md-8" input-autocomplete="off" />
             <form-field asp-for="Volume" class="col-md-4" unit="l" />
             <form-field asp-for="Brand" input-autocomplete="off" />
+            <form-field asp-for="AdditionalInformation" input-autocomplete="off" />
         </admin-section>
 
         <admin-section id="wine" title="Wine" description-for="WineInformation">

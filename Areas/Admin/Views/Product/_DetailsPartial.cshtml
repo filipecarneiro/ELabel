@@ -5,6 +5,12 @@
     <display-field asp-for="Title" />
     <display-field asp-for="Brand" />
     <display-field asp-for="Volume" />
+    <display-field asp-for="AdditionalInformation">
+        @if (!string.IsNullOrWhiteSpace(Model.AdditionalInformation))
+        {
+            <span class="text-pre-line">@Model.AdditionalInformation</span>
+        }
+    </display-field>
 </admin-section>
 
 <admin-section id="wine" title="Wine" layout="List">

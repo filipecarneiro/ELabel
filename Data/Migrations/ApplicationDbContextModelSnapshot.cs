@@ -109,6 +109,11 @@ namespace ELabel.Data.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<string>("AdditionalInformation")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("AdditionalInformation");
+
                     b.Property<string>("Brand")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
@@ -518,15 +523,35 @@ namespace ELabel.Data.Migrations
                             b1.Property<Guid>("ProductId")
                                 .HasColumnType("uniqueidentifier");
 
-                            b1.Property<string>("AdditionalInfo")
-                                .HasMaxLength(100)
-                                .HasColumnType("nvarchar(100)")
-                                .HasColumnName("FBOAdditionalInfo");
-
                             b1.Property<string>("Address")
+                                .HasMaxLength(200)
+                                .HasColumnType("nvarchar(200)")
+                                .HasColumnName("FBOAddress");
+
+                            b1.Property<string>("BottlerAddress")
+                                .HasMaxLength(200)
+                                .HasColumnType("nvarchar(200)")
+                                .HasColumnName("FBOBottlerAddress");
+
+                            b1.Property<string>("BottlerName")
                                 .HasMaxLength(100)
                                 .HasColumnType("nvarchar(100)")
-                                .HasColumnName("FBOAddress");
+                                .HasColumnName("FBOBottlerName");
+
+                            b1.Property<string>("BottlingCountry")
+                                .HasMaxLength(2)
+                                .HasColumnType("nvarchar(2)")
+                                .HasColumnName("FBOBottlingCountry");
+
+                            b1.Property<string>("BottlingPlace")
+                                .HasMaxLength(100)
+                                .HasColumnType("nvarchar(100)")
+                                .HasColumnName("FBOBottlingPlace");
+
+                            b1.Property<string>("Code")
+                                .HasMaxLength(50)
+                                .HasColumnType("nvarchar(50)")
+                                .HasColumnName("FBOCode");
 
                             b1.Property<string>("Contact")
                                 .HasMaxLength(100)
@@ -664,6 +689,11 @@ namespace ELabel.Data.Migrations
                             b1.Property<bool>("SameAsOperator")
                                 .HasColumnType("bit")
                                 .HasColumnName("PackagingOperatorSameAsFBO");
+
+                            b1.Property<string>("TradeName")
+                                .HasMaxLength(100)
+                                .HasColumnType("nvarchar(100)")
+                                .HasColumnName("PackagingOperatorTradeName");
 
                             b1.HasKey("ProductId");
 

@@ -145,7 +145,7 @@ namespace ELabel.Tests
         {
             LabelDto label = Label(new PackagingOperator { Role = PackagingOperatorRole.Manufacturer, SameAsOperator = true });
 
-            LabelContact block = Assert.Single(LabelOperators.Blocks(label, Embedded, "pt"));
+            LabelContact block = Assert.Single(Blocks(label, "pt"));
 
             Assert.Equal(["produzido e engarrafado por", "Fabricante"], block.Headings);
             Assert.Equal(("Quinta", "Rua 1, Porto", "+351 220 000 000"), (block.Name, block.Address, block.Contact));
@@ -156,7 +156,7 @@ namespace ELabel.Tests
         {
             LabelDto label = Label(new PackagingOperator { Role = PackagingOperatorRole.Importer, Name = "Importer", Address = "Avenida 2, Lisboa" });
 
-            IReadOnlyList<LabelContact> blocks = LabelOperators.Blocks(label, Embedded, "en");
+            IReadOnlyList<LabelContact> blocks = Blocks(label, "en");
 
             Assert.Equal([["produced and bottled by"], ["importer"]], blocks.Select(block => block.Headings.ToArray()));
             Assert.Equal("Importer", blocks[1].Name);
@@ -165,8 +165,11 @@ namespace ELabel.Tests
         [Fact]
         public void Without_a_role_only_the_operator_block_remains()
         {
-            Assert.Single(LabelOperators.Blocks(Label(new PackagingOperator { SameAsOperator = true }), Embedded, "en"));
+            Assert.Single(Blocks(Label(new PackagingOperator { SameAsOperator = true }), "en"));
         }
+
+        internal static IReadOnlyList<LabelContact> Blocks(LabelDto label, string language) =>
+            LabelOperators.Blocks(label, Embedded, key => key, CountryNames.LoadEmbedded(), language);
 
         private static LabelDto Label(PackagingOperator packagingOperator) =>
             new() { Id = Guid.NewGuid(), Name = "Quinta wine", FoodBusinessOperator = Winery, PackagingOperator = packagingOperator.Resolve(Winery) };

@@ -22,6 +22,9 @@ namespace ELabel.ViewModels
 
         public required PackagingGases PackagingGases { get; set; }
 
+        [Ganss.Excel.Column("FBOAdditionalInfo")]
+        public string? AdditionalInformation { get; set; }
+
         public required NutritionInformation NutritionInformation { get; set; } = new();
 
         public required ResponsibleConsumption ResponsibleConsumption { get; set; } = new();

@@ -122,6 +122,14 @@
 		<value>Страницата не е намерена</value>
 		<comment>404 page title</comment>
 	</data>
+	<data name="Place of bottling" xml:space="preserve">
+		<value>Място на бутилиране</value>
+		<comment>Introduces the exact place of Article 46(2) of Delegated Regulation 2019/33, which sets no wording; a translation awaiting review by native speakers</comment>
+	</data>
+	<data name="Place of packaging" xml:space="preserve">
+		<value>Място на пакетиране</value>
+		<comment>Introduces the exact place of Article 46(2) of Delegated Regulation 2019/33, which sets no wording; a translation awaiting review by native speakers</comment>
+	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Отговорно потребление</value>
 		<comment>Responsible Consumption</comment>

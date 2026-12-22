@@ -57,6 +57,15 @@ namespace ELabel.Models
 
         public required Logistics Logistics { get; set; } = new();
 
+        // The Excel column keeps the name it had under the operator, so older sheets still import.
+        [Column("AdditionalInformation")]
+        [Ganss.Excel.Column("FBOAdditionalInfo")]
+        [Display(Name = "Additional information", Description = "Free text shown in its own block at the end of the e-label, apart from the operators, such as a VAT number or a legal notice.")]
+        [StringLength(100)]
+        [DataType(DataType.MultilineText)]
+        [MaxLength(100)]
+        public string? AdditionalInformation { get; set; }
+
         public required Portability Portability { get; set; } = new();
 
         // Navigation properties

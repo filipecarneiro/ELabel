@@ -16,12 +16,7 @@ else if (Model.Headings.Count > 1)
 }
 
 <p>
-    @if (!String.IsNullOrWhiteSpace(Model.Name))
-    {
-        <span>@Model.Name</span>
-        <br>
-    }
-    @foreach (string line in Model.AddressLines)
+    @foreach (string line in Model.IdentityLines)
     {
         <span>@line</span>
         <br>
@@ -38,8 +33,24 @@ else if (Model.Headings.Count > 1)
         }
         <br>
     }
+    @if (!String.IsNullOrWhiteSpace(Model.Code))
+    {
+        <span class="font-monospace">@Model.Code</span>
+        <br>
+    }
+    @if (!String.IsNullOrWhiteSpace(Model.Place))
+    {
+        <span>@Model.Place</span>
+        <br>
+    }
 </p>
-@if (!String.IsNullOrWhiteSpace(Model.AdditionalInfo))
+@if (Model.Bottler is not null)
 {
-    <pre>@Model.AdditionalInfo</pre>
+    <p>
+        @foreach (string line in Model.Bottler.IdentityLines)
+        {
+            <span>@line</span>
+            <br>
+        }
+    </p>
 }

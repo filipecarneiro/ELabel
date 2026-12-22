@@ -17,6 +17,7 @@ namespace ELabel.Localization
                 FoodBusinessOperatorType.Vendor => "sold by",
                 FoodBusinessOperatorType.Importer => "imported by",
                 FoodBusinessOperatorType.ProducerAndBottler => "produced and bottled by",
+                FoodBusinessOperatorType.BottledFor => ContractBottling.ForTerm,
                 _ => null,
             };
     }

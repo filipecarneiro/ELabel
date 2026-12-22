@@ -60,5 +60,11 @@ namespace ELabel.ViewModels
         public required Logistics Logistics { get; set; } = new();
 
         public required Portability Portability { get; set; } = new();
+
+        [Display(Name = "Additional information", Description = "Free text shown in its own block at the end of the e-label, apart from the operators, such as a VAT number or a legal notice.")]
+        [StringLength(100)]
+        [DataType(DataType.MultilineText)]
+        [MaxLength(100)]
+        public string? AdditionalInformation { get; set; }
     }
 }

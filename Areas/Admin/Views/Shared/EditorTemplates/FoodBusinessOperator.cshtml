@@ -2,6 +2,14 @@
 
 <form-field asp-for="Type" />
 <form-field asp-for="Name" class="col-md-6" input-autocomplete="organization" input-placeholder="@ViewBag.ProducerName" />
-<form-field asp-for="Address" class="col-md-6" input-autocomplete="street-address" />
 <form-field asp-for="Contact" class="col-md-6" input-autocomplete="email" />
-<form-field asp-for="AdditionalInfo" input-autocomplete="off" />
+<form-field asp-for="Address" input-autocomplete="street-address" />
+<div class="col-12" data-shown-by="@Html.IdFor(m => m.Type)" data-shown-for="@((int)FoodBusinessOperatorType.BottledFor)">
+    <div class="row g-3">
+        <form-field asp-for="BottlerName" class="col-md-6" input-autocomplete="off" />
+        <form-field asp-for="BottlerAddress" class="col-md-6" input-autocomplete="off" />
+    </div>
+</div>
+<form-field asp-for="BottlingPlace" class="col-md-8" input-autocomplete="off" />
+<form-field asp-for="BottlingCountry" class="col-md-4" input-autocomplete="off" input-maxlength="2" />
+<form-field asp-for="Code" class="col-md-6" input-autocomplete="off" />

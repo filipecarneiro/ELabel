@@ -1,0 +1,104 @@
+{
+  "source": "Delegated Regulation (EU) 2019/33, Article 46(2), second subparagraph, consolidated version CELEX 02019R0033-20250118",
+  "read": "2026-12-22 on eur-lex.europa.eu: the two terms for contract bottling, 'bottled for (…)' and 'bottled for (…) by (…)', with their quotation marks and placeholders as each language prints them. The gaps take the client, for whom the wine was bottled, then the bottler, except where 'bottlerFirst' lists the language. The Danish short term has no placeholder; the Finnish one attaches the allative ending to it ('(…lle)'). 2019/33 has no Irish version.",
+  "bottlerFirst": [
+    "et",
+    "it",
+    "lt",
+    "sk"
+  ],
+  "versions": {
+    "bg": [
+      "„бутилирано за (…)“",
+      "„бутилирано за (…) от (…)“"
+    ],
+    "es": [
+      "«embotellado para […]»",
+      "«embotellado para […] por […]»"
+    ],
+    "cs": [
+      "„plněno pro (…)“",
+      "„plněno pro (…) v (…)“"
+    ],
+    "da": [
+      "»aftappet for«",
+      "»aftappet for (…) af (…)«"
+    ],
+    "de": [
+      "„abgefüllt für (…)“",
+      "„abgefüllt für (…) von (…)“"
+    ],
+    "et": [
+      "„villitud […] jaoks“",
+      "„villinud […] […] jaoks“"
+    ],
+    "el": [
+      "«εμφιαλώθηκε για […]»",
+      "«εμφιαλώθηκε για […] από […]»"
+    ],
+    "en": [
+      "‘bottled for (…)’",
+      "‘bottled for (…) by (…)’"
+    ],
+    "fr": [
+      "«mis en bouteille pour […]»",
+      "«mis en bouteille pour […] par […]»"
+    ],
+    "hr": [
+      "„punjeno za […]”",
+      "„za […] puni […]”"
+    ],
+    "it": [
+      "«imbottigliato per conto di […]»",
+      "«imbottigliato da […] per conto di […]»"
+    ],
+    "lv": [
+      "“iepildīts (..)”",
+      "“iepildīts (..) pildījis (..)”"
+    ],
+    "lt": [
+      "„išpilstyta (…) užsakymu“",
+      "„išpilstė (…) (…) užsakymu“"
+    ],
+    "hu": [
+      "„(…) számára palackozva”",
+      "„(…) számára palackozta: (…)”"
+    ],
+    "mt": [
+      "“ibbottiljat f'isem (…)”",
+      "“ibbottiljat f'isem (…) minn (…)”"
+    ],
+    "nl": [
+      "„gebotteld voor […]”",
+      "„gebotteld voor […] door […]”"
+    ],
+    "pl": [
+      "„butelkowane dla […]”",
+      "„butelkowane dla […] przez […]”"
+    ],
+    "pt": [
+      "«engarrafado para […]»",
+      "«engarrafado para […] por […]»"
+    ],
+    "ro": [
+      "„îmbuteliat pentru (…)”",
+      "„îmbuteliat pentru (…) de către (…)”"
+    ],
+    "sk": [
+      "„plnené do fliaš pre […]“",
+      "„do fliaš plní […] pre […]“"
+    ],
+    "sl": [
+      "„polnjeno za […]“",
+      "„za […] polni […]“"
+    ],
+    "fi": [
+      "”pullotettu (…lle)”",
+      "”(…lle) pullottanut (…)”"
+    ],
+    "sv": [
+      "tappat för (…)",
+      "tappat för (…) av (…)"
+    ]
+  }
+}

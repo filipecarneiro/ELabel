@@ -38,6 +38,9 @@ namespace ELabel.ViewModels
 
         public required PackagingGases PackagingGases { get; set; }
 
+        [Display(Name = "Additional information")]
+        public string? AdditionalInformation { get; set; }
+
         /*
          * Nutrition declaration
          */

@@ -163,8 +163,9 @@ namespace ELabel.Tests
                 NutritionInformation = new NutritionInformation { Energy = new Energy(73f), CarbohydrateTotal = 0.3f, CarbohydrateSugar = 0.3f },
                 ResponsibleConsumption = new ResponsibleConsumption { WarningDrinkingDuringPregnancy = true, WarningDrinkingBelowLegalAge = true, WarningDrinkingWhenDriving = true },
                 Certifications = new Certifications { Organic = true, Vegan = true },
-                FoodBusinessOperator = new FoodBusinessOperator { Type = FoodBusinessOperatorType.Bottler, Name = "Test winery", Address = "Rua 1, Porto", AdditionalInfo = "VAT No. PT 500000000" },
-                PackagingOperator = new PackagingOperator { Role = PackagingOperatorRole.Manufacturer, Name = "Test bottles", Address = "Zona Industrial\nLote 2, Leiria", Contact = "info@bottles.test" },
+                FoodBusinessOperator = new FoodBusinessOperator { Type = FoodBusinessOperatorType.Bottler, Name = "Test winery", Address = "Rua 1, Porto", BottlingPlace = "Lugar de Baixo, Baião", Code = "PT-12345" },
+                AdditionalInformation = "VAT No. PT 500000000",
+                PackagingOperator = new PackagingOperator { Role = PackagingOperatorRole.Manufacturer, TradeName = "Bottles™", Name = "Test bottles", Address = "Zona Industrial\nLote 2, Leiria", Contact = "info@bottles.test" },
                 Logistics = new Logistics { Ean = 5601234567890, Country = "PT" },
             };
         }

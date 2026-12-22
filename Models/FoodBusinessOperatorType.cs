@@ -32,6 +32,9 @@ namespace ELabel.Models
         Importer = 5,
 
         [Display(Name = "Producer and Bottler", Description = "Produced and Bottled by")]
-        ProducerAndBottler = 6
+        ProducerAndBottler = 6,
+
+        [Display(Name = "Bottled for (contract bottling)", Description = "Bottled for, or bottled for … by … when the bottler is named too (Article 46(2)).")]
+        BottledFor = 7
     }
 }

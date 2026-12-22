@@ -4,11 +4,23 @@
 <display-field asp-for="Name">
     @(string.IsNullOrWhiteSpace(Model.Name) ? ViewBag.ProducerName : Model.Name)
 </display-field>
-<display-field asp-for="Address" />
-<display-field asp-for="Contact" />
-<display-field asp-for="AdditionalInfo">
-    @if (!string.IsNullOrWhiteSpace(Model.AdditionalInfo))
+<display-field asp-for="Address">
+    @if (!string.IsNullOrWhiteSpace(Model.Address))
     {
-        <span class="text-pre-line">@Model.AdditionalInfo</span>
+        <span class="text-pre-line">@Model.Address</span>
     }
 </display-field>
+<display-field asp-for="Contact" />
+@if (Model.IsBottledFor())
+{
+    <display-field asp-for="BottlerName" />
+    <display-field asp-for="BottlerAddress">
+        @if (!string.IsNullOrWhiteSpace(Model.BottlerAddress))
+        {
+            <span class="text-pre-line">@Model.BottlerAddress</span>
+        }
+    </display-field>
+}
+<display-field asp-for="BottlingPlace" />
+<display-field asp-for="BottlingCountry" />
+<display-field asp-for="Code" />

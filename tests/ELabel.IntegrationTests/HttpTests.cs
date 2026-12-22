@@ -695,6 +695,33 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
+        public async Task A_contract_bottled_wine_names_both_companies_the_place_the_code_and_the_note()
+        {
+            await AddProductAsync("HTTP-BOTTLED-FOR-25", operatorType: FoodBusinessOperatorType.BottledFor, configure: product =>
+            {
+                product.FoodBusinessOperator.Name = "Quinta Cliente";
+                product.FoodBusinessOperator.Address = "Baião, Portugal";
+                product.FoodBusinessOperator.BottlerName = "Engarrafadora";
+                product.FoodBusinessOperator.BottlerAddress = "Amarante, Portugal";
+                product.FoodBusinessOperator.BottlingPlace = "Valença";
+                product.FoodBusinessOperator.BottlingCountry = "ES";
+                product.FoodBusinessOperator.Code = "PT-12345";
+                product.AdditionalInformation = "VAT No. PT 500000000";
+            });
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-BOTTLED-FOR-25");
+            request.Headers.AcceptLanguage.ParseAdd("pt");
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Contains("<h2 class=\"fs-4 first-letter-upper\">engarrafado para Quinta Cliente por Engarrafadora</h2>", page);
+            Assert.Contains("<span>Engarrafadora</span>", page);
+            Assert.Contains("<span>Amarante, Portugal</span>", page);
+            Assert.Contains("<span>Local de engarrafamento: Valença, Espanha</span>", page);
+            Assert.Contains("<span class=\"font-monospace\">PT-12345</span>", page);
+            Assert.Contains("<pre class=\"text-center text-body-secondary\">VAT No. PT 500000000</pre>", page);
+        }
+
+        [Fact]
         public async Task Without_a_role_the_label_shows_no_packaging_operator()
         {
             await AddProductAsync("HTTP-PPWR-NONE-25", configure: product =>
