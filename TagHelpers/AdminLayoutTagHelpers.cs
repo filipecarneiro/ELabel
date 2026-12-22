@@ -92,7 +92,7 @@ namespace ELabel.TagHelpers
     /// A term and its value in a description list: the child content, or the model's value as the admin shows it.
     /// </summary>
     [HtmlTargetElement("display-field")]
-    public sealed class DisplayFieldTagHelper(IHtmlHelper htmlHelper) : TagHelper
+    public sealed class DisplayFieldTagHelper : TagHelper
     {
         [HtmlAttributeName("asp-for")]
         public ModelExpression? For { get; set; }
@@ -148,8 +148,8 @@ namespace ELabel.TagHelpers
                 return new StringHtmlContent(name ?? model.ToString() ?? "");
             }
 
-            ((IViewContextAware)htmlHelper).Contextualize(ViewContext);
-            return htmlHelper.Display(expression.Name);
+            // Not Html.Display(name): it reads ViewData first, so a property called Title showed the page title.
+            return new StringHtmlContent(expression.ModelExplorer.GetSimpleDisplayText());
         }
     }
 

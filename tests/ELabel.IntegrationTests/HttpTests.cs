@@ -96,6 +96,18 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
+        public async Task The_product_details_show_the_product_title_not_the_page_title()
+        {
+            Product product = await AddProductAsync("HTTP-TITLE-42", wine: new WineInformation { Vintage = 2024 });
+            HttpClient client = NewClient();
+            await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            string page = await client.GetStringAsync($"/Admin/Product/Details/{product.Id}", Token);
+
+            Assert.Matches($"<dt[^>]*>Title</dt><dd[^>]*>{Regex.Escape(product.Name)} 2024</dd>", page);
+        }
+
+        [Fact]
         public async Task The_product_form_puts_its_fields_in_cards_with_units_and_described_help()
         {
             Product product = await AddProductAsync("HTTP-FORM-41");
