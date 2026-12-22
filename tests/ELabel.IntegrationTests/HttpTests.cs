@@ -1,6 +1,8 @@
 using ELabel.Data;
+using ELabel.Mappings;
 using ELabel.Middleware;
 using ELabel.Models;
+using Ganss.Excel;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
@@ -159,6 +161,29 @@ namespace ELabel.IntegrationTests
             Assert.Matches("id=\"calculateEnergyModal\"[^>]*data-kcal-organic-acid=\"3\"[^>]*data-kj-organic-acid=\"13\"", page);
             Assert.Matches("<input(?=[^>]*id=\"NutritionInformation_labAnalysis_ResidualSugar\")[^>]*data-val=\"false\"", page);
             Assert.Matches("<input(?=[^>]*id=\"NutritionInformation_PortionVolume\")[^>]*data-val-range-min=\"1\"", page);
+        }
+
+        [Fact]
+        public async Task A_rejected_import_lists_each_error_under_a_lead()
+        {
+            Product incomplete = new() { Id = Guid.NewGuid(), Name = "Import incompleto", Kind = ProductKind.Wine, PackagingGases = PackagingGases.None, CreatedOn = DateTime.UtcNow, UpdatedOn = DateTime.UtcNow, WineInformation = new(), NutritionInformation = new(), ResponsibleConsumption = new(), Certifications = new(), FoodBusinessOperator = new(), PackagingOperator = new(), Logistics = new() { Sku = "HTTP-IMPORT-46" }, Portability = new(), CreatedBy = "test", UpdatedBy = "test" };
+            using MemoryStream file = new();
+            new ExcelMapper().Save(file, [incomplete.ToExcelDto()], "Products");
+            HttpClient client = NewClient();
+            await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+            string importPage = await client.GetStringAsync("/Admin/Product/Import", Token);
+            using MultipartFormDataContent form = new()
+            {
+                { new StringContent(AntiforgeryToken().Match(importPage).Groups[1].Value), "__RequestVerificationToken" },
+                { new ByteArrayContent(file.ToArray()), "File", "products.xlsx" },
+            };
+
+            HttpResponseMessage response = await client.PostAsync("/Admin/Product/Import", form, Token);
+            string page = await response.Content.ReadAsStringAsync(Token);
+
+            Assert.Contains("<p class=\"fw-semibold mb-2\">Nothing was imported. Fix these rows and upload the file again.</p>", page);
+            Assert.Equal(5, Regex.Count(page, "<li>Row 2 \\(&#x27;Import incompleto&#x27;\\): "));
+            Assert.Contains("5 errors to fix", page);
         }
 
         [Fact]

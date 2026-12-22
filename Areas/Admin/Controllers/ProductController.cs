@@ -462,6 +462,21 @@ namespace ELabel.Areas.Admin.Controllers
 
         private const int MaxImportErrorsShown = 10;
 
+        /// <summary>Lists each error of the file on its own, under a lead that says nothing was imported.</summary>
+        private ViewResult RejectImport(ImportFileUpload importFileUpload, IReadOnlyList<string> errors)
+        {
+            _logger.LogInformation("Product import rejected with {ErrorCount} errors", errors.Count);
+
+            foreach (string error in errors.Take(MaxImportErrorsShown))
+                ModelState.AddModelError("CustomError", error);
+
+            if (errors.Count > MaxImportErrorsShown)
+                ModelState.AddModelError("CustomError", $"And {errors.Count - MaxImportErrorsShown} more.");
+
+            ViewData["FormErrorsLead"] = "Nothing was imported. Fix these rows and upload the file again.";
+            return View(importFileUpload);
+        }
+
         /// <summary>
         /// The export carries only the 1x image, so regenerating from an unchanged one would drop the larger sizes.
         /// </summary>
@@ -682,8 +697,7 @@ namespace ELabel.Areas.Admin.Controllers
 
             if (legacyTypeErrors.Count > 0)
             {
-                ModelState.AddModelError("CustomError", $"{string.Join(" ", legacyTypeErrors.Take(MaxImportErrorsShown))} Nothing was imported.");
-                return View(importFileUpload);
+                return RejectImport(importFileUpload, legacyTypeErrors);
             }
 
             List<string> repeatedSkus = FindRepeatedSkus(importedProducts);
@@ -696,9 +710,7 @@ namespace ELabel.Areas.Admin.Controllers
             List<string> invalidRows = ValidateImportedProducts(importedProducts);
             if (invalidRows.Count > 0)
             {
-                string more = invalidRows.Count > MaxImportErrorsShown ? $" And {invalidRows.Count - MaxImportErrorsShown} more." : "";
-                ModelState.AddModelError("CustomError", $"{string.Join(" ", invalidRows.Take(MaxImportErrorsShown))}{more} Nothing was imported.");
-                return View(importFileUpload);
+                return RejectImport(importFileUpload, invalidRows);
             }
 
             List<string> unknownIngredients = FindUnknownIngredients(importedProducts, await FindExistingIngredientIdsAsync(importedProducts));
