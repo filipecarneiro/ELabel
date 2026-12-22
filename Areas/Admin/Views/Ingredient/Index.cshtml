@@ -11,12 +11,13 @@
     <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg" aria-hidden="true"></i> New ingredient</a>
 </page-header>
 
-<list-search placeholder="Search by name, category or allergen" value="@current">
+<list-search placeholder="Search by name, category, allergen or custom" value="@current">
     @foreach (var category in ViewBag.TopFiveCategories)
     {
         <filter-chip value="@EnumHelper.GetDisplayName(category)" current="@current" />
     }
     <filter-chip value="Allergen" current="@current" />
+    <filter-chip value="Custom" current="@current" />
     <filter-chip value="" text="All" current="@current" />
 </list-search>
 
@@ -36,13 +37,16 @@
         @foreach (var item in Model)
         {
             <tr>
-                <td class="fw-semibold"><a asp-action="Details" asp-route-id="@item.Id">@item.Name</a></td>
+                <td class="fw-semibold"><a asp-action="Details" asp-route-id="@item.Id">@item.Name</a>@if (item.Custom){<span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis fw-normal ms-2" title="Created here, not from the standard list: its translations come from you.">Custom</span>}</td>
                 <td data-label="@Html.DisplayNameFor(model => model.Category)" title="@EnumHelper.GetDisplayDescription(item.Category)">@EnumHelper.GetDisplayName(item.Category)</td>
                 <td data-label="@Html.DisplayNameFor(model => model.ENumber)">@Html.DisplayFor(modelItem => item.ENumber)</td>
                 <td data-label="@Html.DisplayNameFor(model => model.Allergen)">@if (item.Allergen){<span class="badge rounded-pill text-bg-warning">Allergen</span>}</td>
                 <td class="text-end">
                     <div class="d-flex justify-content-end gap-1">
-                        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id" aria-label="Edit @item.Name"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                        @if (item.Custom)
+                        {
+                            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@item.Id" aria-label="Edit @item.Name"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                        }
                         <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@item.Id" aria-label="Delete @item.Name"><i class="bi bi-trash" aria-hidden="true"></i></a>
                     </div>
                 </td>

@@ -140,3 +140,24 @@ a {
     max-width: 100%;
     object-fit: contain;
 }
+
+/* The dashboard draws its charts in SVG, so they need a size of their own. */
+.dashboard-thumbnail {
+    width: 40px;
+    height: 40px;
+}
+
+.dashboard-chart {
+    display: block;
+    height: 6rem;
+}
+
+.dashboard-bar {
+    display: block;
+    height: 4px;
+}
+
+/* Lets a flex child shrink below its content, so a long name is truncated instead of widening the row. */
+.min-w-0 {
+    min-width: 0;
+}

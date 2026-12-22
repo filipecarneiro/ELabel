@@ -166,6 +166,9 @@ namespace ELabel.Areas.Admin.Controllers
                 return NotFound();
             }
 
+            if (!ingredient.Custom)
+                return StandardIsReadOnly(ingredient.Id, ingredient.Name);
+
             IngredientDto ingredientDto = ingredient.ToDto();
 
             return View(ingredientDto);
@@ -183,8 +186,13 @@ namespace ELabel.Areas.Admin.Controllers
                 return NotFound();
             }
 
-            IngredientCategory? current = await _context.Ingredient.Where(i => i.Id == id).Select(i => (IngredientCategory?)i.Category).FirstOrDefaultAsync();
-            ValidateCategoryIsOffered(ingredientDto.Category, current);
+            var stored = await _context.Ingredient.Where(i => i.Id == id).Select(i => new { i.Category, i.Custom, i.Name }).FirstOrDefaultAsync();
+            if (stored is { Custom: false })
+                return StandardIsReadOnly(id, stored.Name);
+
+            // The posted flag is ignored: only a custom ingredient gets this far.
+            ingredientDto.Custom = true;
+            ValidateCategoryIsOffered(ingredientDto.Category, stored?.Category);
             await ValidateUniqueNameAsync(ingredientDto);
 
             if (ModelState.IsValid)
@@ -192,7 +200,6 @@ namespace ELabel.Areas.Admin.Controllers
                 try
                 {
                     Ingredient ingredient = ingredientDto.ToIngredient();
-                    // ingredient.Custom = true;
 
                     _context.Update(ingredient);
                     await _context.SaveChangesAsync();
@@ -212,6 +219,14 @@ namespace ELabel.Areas.Admin.Controllers
                 return RedirectToAction(nameof(Index));
             }
             return View(ingredientDto);
+        }
+
+        /// <summary>A standard ingredient keeps the name, category and translations the law gives it, so only custom ones are edited.</summary>
+        private RedirectToActionResult StandardIsReadOnly(Guid id, string name)
+        {
+            _logger.LogWarning("Edit of the standard ingredient {IngredientId} was refused", id);
+            TempData.SetStatus($"'{name}' is a standard ingredient: it follows the law and cannot be edited.");
+            return RedirectToAction(nameof(Details), new { id });
         }
 
         // GET: Ingredient/Delete/5

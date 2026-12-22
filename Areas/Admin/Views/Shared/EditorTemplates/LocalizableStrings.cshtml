@@ -1,12 +1,32 @@
 @model LocalizableStrings
+@using ELabel.Localization
+@inject IGlossary Glossary
 @{
-    // The description of each language property is its language code, which the translation link needs.
-    string source = Uri.EscapeDataString(ViewData["Name"]?.ToString() ?? "");
+    // The description of each language property is its language code, which the translation link and the glossary need.
+    string name = ViewData["Name"]?.ToString() ?? "";
+    string source = Uri.EscapeDataString(name);
 }
 
 @foreach (var language in ViewData.ModelMetadata.Properties.Where(p => p.ModelType == typeof(string)))
 {
-    <form-field property="@language.PropertyName" class="col-md-6" help="None"
-                addon-href="@($"https://translate.google.com/?sl=en&tl={language.Description}&text={source}&op=translate")"
-                addon-icon="bi-translate" addon-title="@($"Google Translate to {language.GetDisplayName()}")" />
+    string? official = Glossary.FindIngredientName(name, language.Description ?? "");
+    if (official is null)
+    {
+        <form-field property="@language.PropertyName" class="col-md-6" help="None"
+                    addon-href="@($"https://translate.google.com/?sl=en&tl={language.Description}&text={source}&op=translate")"
+                    addon-icon="bi-translate" addon-title="@($"Google Translate to {language.GetDisplayName()}")" />
+    }
+    else
+    {
+        string id = $"official-{language.Description}";
+        <div class="col-md-6">
+            <label class="form-label" for="@id">@language.GetDisplayName()</label>
+            <div class="input-group">
+                <input class="form-control" id="@id" value="@official" readonly />
+                <span class="input-group-text text-body-secondary" title="The name the law gives it in this language. The label always uses it."><i class="bi bi-patch-check me-1" aria-hidden="true"></i>Official</span>
+            </div>
+            @* A stored translation is kept, so it is not lost if the name later stops matching the glossary. *@
+            @Html.Hidden(language.PropertyName)
+        </div>
+    }
 }

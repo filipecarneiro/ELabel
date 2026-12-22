@@ -21,7 +21,7 @@
             <partial name="_IngredientFields" />
         </admin-section>
 
-        <admin-section id="localization" title="Localization" description="The name in each language, where the glossary does not give the official one.">
+        <admin-section id="localization" title="Localization" description="The name in each language. Where the glossary gives the official name, the label uses it and the field is read-only.">
             @Html.EditorFor(model => model.LocalizableStrings)
         </admin-section>
 

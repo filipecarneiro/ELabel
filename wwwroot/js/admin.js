@@ -228,6 +228,20 @@ document.querySelectorAll('.toast').forEach(function (toast) {
 // The server knows only its own time zone, so a moment stored in UTC is written in the visitor's here.
 (function () {
     var format = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+    var relative = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+    var units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+
+    function since(moment) {
+        var seconds = (moment - Date.now()) / 1000;
+
+        for (var i = 0; i < units.length; i++) {
+            if (Math.abs(seconds) >= units[i][1]) {
+                return relative.format(Math.round(seconds / units[i][1]), units[i][0]);
+            }
+        }
+
+        return relative.format(0, 'minute');
+    }
 
     document.querySelectorAll('time[data-local-time]').forEach(function (time) {
         var moment = new Date(time.getAttribute('datetime'));
@@ -237,7 +251,12 @@ document.querySelectorAll('.toast').forEach(function (toast) {
             return;
         }
 
-        time.title = time.textContent;
-        time.textContent = format.format(moment);
+        if (time.hasAttribute('data-relative')) {
+            time.title = format.format(moment);
+            time.textContent = since(moment);
+        } else {
+            time.title = time.textContent;
+            time.textContent = format.format(moment);
+        }
     });
 })();

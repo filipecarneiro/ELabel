@@ -2,10 +2,14 @@
 
 @{
     ViewData["Title"] = "Ingredient details";
+    ViewData["Name"] = Model.Name;
 }
 
 <page-header title="@Model.Name" subtitle="Ingredient">
-    <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</a>
+    @if (Model.Custom)
+    {
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</a>
+    }
     <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id"><i class="bi bi-trash" aria-hidden="true"></i> Delete</a>
 </page-header>
 

@@ -86,6 +86,11 @@ namespace ELabel.Tests
             Product older = await _database.AddProductAsync("Antigo");
             Product newer = await _database.AddProductAsync("Recente");
             await _database.AddIngredientAsync("Sulfitos");
+            await _database.AddIngredientAsync("Casta própria");
+            using (ApplicationDbContext context = _database.CreateContext())
+            {
+                await context.Ingredient.Where(i => i.Name == "Sulfitos").ExecuteUpdateAsync(s => s.SetProperty(i => i.Custom, false), Token);
+            }
             using (ApplicationDbContext context = _database.CreateContext())
             {
                 await context.Product.Where(p => p.Id == older.Id).ExecuteUpdateAsync(s => s.SetProperty(p => p.UpdatedOn, DateTime.UtcNow.AddDays(-3)), Token);
@@ -94,7 +99,8 @@ namespace ELabel.Tests
             DashboardDto dashboard = await ReadAsync();
 
             Assert.Equal(2, dashboard.Products);
-            Assert.Equal(1, dashboard.Ingredients);
+            Assert.Equal(2, dashboard.Ingredients);
+            Assert.Equal(1, dashboard.CustomIngredients);
             Assert.Equal([newer.Id, older.Id], dashboard.RecentlyChanged.Select(p => p.Id));
         }
 
@@ -120,6 +126,29 @@ namespace ELabel.Tests
             Assert.Equal([(popular.Id, 7, 7), (quiet.Id, 1, 41)], dashboard.MostVisited.Select(v => (v.Id, v.Recent, v.Total)));
             Assert.Equal(8, dashboard.RecentVisits);
             Assert.Equal(57, dashboard.TotalVisits);
+        }
+
+        [Fact]
+        public async Task The_chart_adds_up_the_visits_of_each_of_the_last_12_months()
+        {
+            Product product = await _database.AddProductAsync("Mensal");
+            using (ApplicationDbContext context = _database.CreateContext())
+            {
+                context.LabelVisit.AddRange(
+                    new LabelVisit { ProductId = product.Id, Day = Today, Count = 3 },
+                    new LabelVisit { ProductId = product.Id, Day = new DateOnly(2026, 12, 1), Count = 2 },
+                    new LabelVisit { ProductId = product.Id, Day = new DateOnly(2026, 11, 30), Count = 4 },
+                    new LabelVisit { ProductId = product.Id, Day = new DateOnly(2026, 1, 15), Count = 6 },
+                    new LabelVisit { ProductId = product.Id, Day = new DateOnly(2025, 12, 31), Count = 50 });
+                await context.SaveChangesAsync(Token);
+            }
+
+            DashboardDto dashboard = await ReadAsync();
+
+            Assert.Equal(12, dashboard.Monthly.Count);
+            Assert.Equal(new DateOnly(2026, 1, 1), dashboard.Monthly[0].Month);
+            Assert.Equal((new DateOnly(2026, 12, 1), 5), (dashboard.Monthly[^1].Month, dashboard.Monthly[^1].Count));
+            Assert.Equal([6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5], dashboard.Monthly.Select(m => m.Count));
         }
 
         private async Task<Product> AddCompleteProductAsync(string name)

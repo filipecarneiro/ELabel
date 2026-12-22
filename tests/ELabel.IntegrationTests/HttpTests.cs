@@ -182,6 +182,10 @@ namespace ELabel.IntegrationTests
             Assert.Matches("<dt[^>]*>Portuguese</dt><dd[^>]*>Emulsionante 44</dd>", details);
             Assert.DoesNotContain("Not set", details);
             Assert.Contains($"href=\"/Admin/Product/Edit/{product.Id}#ingredients\">{product.Name}</a>", delete);
+
+            string customOnly = await client.GetStringAsync("/Admin/Ingredient?filterText=Custom", Token);
+            Assert.Matches($"href=\"/Admin/Ingredient/Details/{ingredient.Id}\">{ingredient.Name}</a><span class=\"badge[^\"]*\"[^>]*>Custom</span>", customOnly);
+            Assert.Contains("href=\"/Admin/Ingredient?filterText=Custom\"", customOnly);
         }
 
         [Fact]
@@ -285,7 +289,8 @@ namespace ELabel.IntegrationTests
             string dashboard = await client.GetStringAsync("/Admin/", Token);
 
             Assert.Contains("id=\"dashboard-counts\"", dashboard);
-            Assert.Matches($"href=\"/Admin/Product/Details/{product.Id}\">{Regex.Escape(product.Name)}</a>\\s*<span class=\"badge text-bg-primary rounded-pill\"", dashboard);
+            Assert.Matches($"<a class=\"text-truncate\" href=\"/Admin/Product/Details/{product.Id}\">{Regex.Escape(product.Name)}</a>\\s*<span class=\"fw-semibold\"", dashboard);
+            Assert.Contains("aria-labelledby=\"visits-chart-title\"", dashboard);
             Assert.Contains($"href=\"/Admin/Product/Edit/{product.Id}#nutrition\">No energy</a>", dashboard);
             Assert.Matches("<time datetime=\"\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z\" data-local-time", dashboard);
             Assert.DoesNotContain(" by integration-test", dashboard);
@@ -485,6 +490,30 @@ namespace ELabel.IntegrationTests
             string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
 
             Assert.Contains($"<span class='ingredient fw-bold'>{casein}</span>", page);
+        }
+
+        [Fact]
+        public async Task The_ingredient_form_shows_the_official_names_read_only_and_keeps_the_stored_translation()
+        {
+            Product product = await AddProductAsync("HTTP-OFFICIAL-24");
+            await AddIngredientAsync(product, "Fumaric acid", IngredientCategory.AcidityRegulator, translations: new LocalizableStrings { Portuguese = "Ácido fumárico da casa" });
+            Guid id;
+            using (IServiceScope scope = _factory.Services.CreateScope())
+            {
+                ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+                id = context.ProductIngredient.Where(pi => pi.ProductId == product.Id).Select(pi => pi.IngredientId).Single();
+            }
+            HttpClient client = NewClient();
+            await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            string edit = System.Net.WebUtility.HtmlDecode(await client.GetStringAsync($"/Admin/Ingredient/Edit/{id}", Token));
+            string details = System.Net.WebUtility.HtmlDecode(await client.GetStringAsync($"/Admin/Ingredient/Details/{id}", Token));
+
+            Assert.Matches("<dt[^>]*>Translated</dt><dd[^>]*>24 of 24 languages, 24 official</dd>", details);
+            Assert.Matches("<dt[^>]*>Portuguese</dt><dd[^>]*>ácido fumárico <span class=\"badge[^\"]*\"[^>]*>Official</span></dd>", details);
+
+            Assert.Matches("<input class=\"form-control\" id=\"official-pt\" value=\"ácido fumárico\" readonly />", edit);
+            Assert.Matches("<input [^>]*name=\"LocalizableStrings.Portuguese\" type=\"hidden\" value=\"Ácido fumárico da casa\" />", edit);
         }
 
         [Theory]
@@ -784,6 +813,32 @@ namespace ELabel.IntegrationTests
             Assert.Equal<(int?, int?, int?)>([(null, null, null), (1, 1, 1), (2, 1, 2), (3, 1, 3), (4, 4, null), (5, 3, null), (6, 1, 4)], rows);
             await context.Database.EnsureDeletedAsync(Token);
         }
+
+        [Fact]
+        public async Task The_migration_clears_the_translations_of_standard_ingredients_and_turns_the_unknown_ones_custom()
+        {
+            using IServiceScope scope = _factory.Services.CreateScope();
+            string connectionString = scope.ServiceProvider.GetRequiredService<IConfiguration>().GetConnectionString("DefaultConnection")!.Replace("Database=elabel", "Database=elabel_standard_names");
+            DbContextOptions<ApplicationDbContext> options = new DbContextOptionsBuilder<ApplicationDbContext>().UseSqlServer(connectionString).Options;
+            await using ApplicationDbContext context = new(options, new HttpContextAccessor());
+            IMigrator migrator = context.GetService<IMigrator>();
+            await context.Database.EnsureDeletedAsync(Token);
+            await migrator.MigrateAsync("20261222114257_AddLabelVisits", Token);
+
+            const string translated = "{\"pt\":\"x\"}";
+            foreach ((string name, bool custom) in new[] { (" Sulphites ", false), ("Organic grapes", false), ("Old vine grapes", true) })
+                await context.Database.ExecuteSqlAsync($"INSERT INTO [Ingredient] ([Id], [Name], [Category], [Allergen], [Custom], [LocalizableStrings]) VALUES ({Guid.NewGuid()}, {name}, 12, 0, {custom}, {translated})", Token);
+            await migrator.MigrateAsync(cancellationToken: Token);
+
+            List<MigratedIngredient> rows = await context.Database
+                .SqlQueryRaw<MigratedIngredient>("SELECT LTRIM(RTRIM([Name])) AS Name, [Custom], [LocalizableStrings] AS Translations FROM [Ingredient] ORDER BY [Name]")
+                .ToListAsync(Token);
+
+            Assert.Equal([new("Old vine grapes", true, translated), new("Organic grapes", true, translated), new("Sulphites", false, "{}")], rows);
+            await context.Database.EnsureDeletedAsync(Token);
+        }
+
+        private sealed record MigratedIngredient(string Name, bool Custom, string Translations);
 
         // Fills every column the old table requires with a neutral value, so the test does not repeat its schema.
         private async Task InsertOldProductAsync(ApplicationDbContext context, int? type)

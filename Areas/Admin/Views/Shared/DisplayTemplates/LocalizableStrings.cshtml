@@ -1,12 +1,28 @@
 @model LocalizableStrings
+@using ELabel.Localization
 @using Microsoft.AspNetCore.Mvc.ModelBinding
+@inject IGlossary Glossary
 @{
-    List<ModelMetadata> languages = ViewData.ModelMetadata.Properties.Where(p => p.ModelType == typeof(string)).ToList();
-    List<ModelMetadata> translated = languages.Where(p => !string.IsNullOrWhiteSpace(p.PropertyGetter!(Model) as string)).ToList();
+    // The description of each language property is its language code, which the glossary needs.
+    string name = ViewData["Name"]?.ToString() ?? "";
+    List<(ModelMetadata Language, string? Official, string? Stored)> languages = ViewData.ModelMetadata.Properties
+        .Where(p => p.ModelType == typeof(string))
+        .Select(p => (p, Glossary.FindIngredientName(name, p.Description ?? ""), p.PropertyGetter!(Model) as string))
+        .ToList();
+    int official = languages.Count(l => l.Official is not null);
+    int named = languages.Count(l => l.Official is not null || !string.IsNullOrWhiteSpace(l.Stored));
+    string summary = $"{named} of {languages.Count} languages" + (official > 0 ? $", {official} official" : "");
 }
 
-<display-field label="Translated">@translated.Count of @languages.Count languages</display-field>
-@foreach (ModelMetadata language in translated)
+<display-field label="Translated">@summary</display-field>
+@foreach ((ModelMetadata language, string? officialName, string? stored) in languages)
 {
-    <display-field property="@language.PropertyName" />
+    if (officialName is not null)
+    {
+        <display-field label="@language.GetDisplayName()">@officialName <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis fw-normal ms-1" title="The name the law gives it in this language.">Official</span></display-field>
+    }
+    else if (!string.IsNullOrWhiteSpace(stored))
+    {
+        <display-field property="@language.PropertyName" />
+    }
 }

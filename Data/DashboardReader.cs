@@ -13,6 +13,7 @@ namespace ELabel.Data
     {
         public const int RecentDays = 30;
         public const int ListLength = 5;
+        public const int ChartMonths = 12;
 
         public async Task<DashboardDto> ReadAsync(DateOnly today, CancellationToken cancellationToken)
         {
@@ -27,7 +28,8 @@ namespace ELabel.Data
                                             p.Name,
                                             p.NutritionInformation.Energy.Kilocalorie,
                                             p.Logistics.Ean,
-                                            HasImage = p.Images.Any(),
+                                            p.UpdatedOn,
+                                            ImageId = p.Images.OrderBy(i => i.Width).Select(i => (Guid?)i.Id).FirstOrDefault(),
                                             IngredientIds = p.ProductIngredients.Select(pi => pi.IngredientId).ToList(),
                                         })
                                         .ToListAsync(cancellationToken);
@@ -44,18 +46,16 @@ namespace ELabel.Data
             List<IncompleteLabel> incomplete = products.Select(p =>
                 {
                     List<UntranslatedIngredient> missing = p.IngredientIds.Where(untranslated.ContainsKey).Select(id => untranslated[id]).ToList();
-                    List<LabelGap> gaps = Gaps(p.Kilocalorie, p.IngredientIds.Count, missing.Count, p.HasImage, p.Ean).ToList();
-                    return new IncompleteLabel(p.Id, p.Name, gaps, missing);
+                    List<LabelGap> gaps = Gaps(p.Kilocalorie, p.IngredientIds.Count, missing.Count, p.ImageId != null, p.Ean).ToList();
+                    return new IncompleteLabel(p.Id, p.Name, p.ImageId, gaps, missing);
                 })
                 .Where(label => label.Gaps.Count > 0)
                 .ToList();
 
-            List<RecentProduct> recentlyChanged = await context.Product
-                                                               .AsNoTracking()
-                                                               .OrderByDescending(p => p.UpdatedOn)
-                                                               .Take(ListLength)
-                                                               .Select(p => new RecentProduct(p.Id, p.Name, p.UpdatedOn, p.UpdatedBy))
-                                                               .ToListAsync(cancellationToken);
+            List<RecentProduct> recentlyChanged = products.OrderByDescending(p => p.UpdatedOn)
+                                                          .Take(ListLength)
+                                                          .Select(p => new RecentProduct(p.Id, p.Name, p.ImageId, p.UpdatedOn))
+                                                          .ToList();
 
             var visits = await context.LabelVisit
                                       .GroupBy(v => v.ProductId)
@@ -67,21 +67,34 @@ namespace ELabel.Data
                                       })
                                       .ToListAsync(cancellationToken);
 
-            Dictionary<Guid, string> names = products.ToDictionary(p => p.Id, p => p.Name);
-            List<VisitedLabel> mostVisited = visits.Where(v => v.Recent > 0 && names.ContainsKey(v.ProductId))
+            var byId = products.ToDictionary(p => p.Id);
+            List<VisitedLabel> mostVisited = visits.Where(v => v.Recent > 0 && byId.ContainsKey(v.ProductId))
                                                    .OrderByDescending(v => v.Recent)
                                                    .ThenByDescending(v => v.Total)
-                                                   .ThenBy(v => names[v.ProductId], StringComparer.CurrentCulture)
+                                                   .ThenBy(v => byId[v.ProductId].Name, StringComparer.CurrentCulture)
                                                    .Take(ListLength)
-                                                   .Select(v => new VisitedLabel(v.ProductId, names[v.ProductId], v.Recent, v.Total))
+                                                   .Select(v => new VisitedLabel(v.ProductId, byId[v.ProductId].Name, byId[v.ProductId].ImageId, v.Recent, v.Total))
                                                    .ToList();
+
+            DateOnly firstMonth = new DateOnly(today.Year, today.Month, 1).AddMonths(1 - ChartMonths);
+            var visitsByMonth = await context.LabelVisit
+                                             .Where(v => v.Day >= firstMonth && v.Day <= today)
+                                             .GroupBy(v => new { v.Day.Year, v.Day.Month })
+                                             .Select(g => new { g.Key.Year, g.Key.Month, Count = g.Sum(v => v.Count) })
+                                             .ToListAsync(cancellationToken);
+            List<MonthlyVisits> monthly = Enumerable.Range(0, ChartMonths)
+                                                    .Select(offset => firstMonth.AddMonths(offset))
+                                                    .Select(month => new MonthlyVisits(month, visitsByMonth.Where(v => v.Year == month.Year && v.Month == month.Month).Sum(v => v.Count)))
+                                                    .ToList();
 
             return new DashboardDto(
                 products.Count,
                 await context.Ingredient.CountAsync(cancellationToken),
+                await context.Ingredient.CountAsync(i => i.Custom, cancellationToken),
                 RecentDays,
                 visits.Sum(v => v.Recent),
                 visits.Sum(v => v.Total),
+                monthly,
                 recentlyChanged,
                 incomplete,
                 mostVisited);
