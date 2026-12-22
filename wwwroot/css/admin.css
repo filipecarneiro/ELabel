@@ -120,3 +120,14 @@ a {
 .min-w-0 {
     min-width: 0;
 }
+
+/* The side column is too narrow for a label beside its value. */
+.admin-aside .admin-details > dt,
+.admin-aside .admin-details > dd {
+    width: 100%;
+}
+
+.admin-aside .admin-details > dt {
+    font-weight: 400;
+    color: var(--bs-secondary-color);
+}
