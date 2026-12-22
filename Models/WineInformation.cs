@@ -1,3 +1,4 @@
+using ELabel.Validation;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -16,6 +17,7 @@ namespace ELabel.Models
         public ushort? Vintage { get; set; }
 
         [Column("WineCategory")]
+        [RequiredIf($"{nameof(Dealcoholisation)}!={nameof(Dealcoholisation.None)}", ErrorMessage = "A de-alcoholised wine needs its category.")]
         [Display(Name = "Category", Description = "Category of the grapevine product in Annex VII Part II of Regulation (EU) No 1308/2013.")]
         [EnumDataType(typeof(WineCategory))]
         public WineCategory? Category { get; set; }
@@ -38,6 +40,7 @@ namespace ELabel.Models
         public string? Appellation { get; set; }
 
         [Column("WineAlcohol")]
+        [RequiredIf($"{nameof(Dealcoholisation)}!={nameof(Dealcoholisation.None)}", ErrorMessage = "A de-alcoholised wine needs its alcohol.")]
         [Display(Name = "Alcohol", Description = "Alcohol on label (% vol.)")]
         [DisplayFormat(DataFormatString = "{0:G} % vol.")]
         [Range(0, 100)]
@@ -71,15 +74,13 @@ namespace ELabel.Models
             if (Dealcoholisation == Dealcoholisation.None)
                 yield break;
 
-            if (Category is not WineCategory category || !CategoryMinimumAlcohol.AllowsDealcoholisation(category))
+            // A missing category or alcohol is reported by RequiredIf.
+            if (Category is not WineCategory category || Alcohol is not float alcohol)
+                yield break;
+
+            if (!CategoryMinimumAlcohol.AllowsDealcoholisation(category))
             {
                 yield return new ValidationResult("Only wine and the sparkling and semi-sparkling wines of points 4 to 9 of Annex VII Part II may be de-alcoholised.", [nameof(Dealcoholisation)]);
-                yield break;
-            }
-
-            if (Alcohol is not float alcohol)
-            {
-                yield return new ValidationResult("A de-alcoholised wine needs its alcohol.", [nameof(Alcohol)]);
                 yield break;
             }
 

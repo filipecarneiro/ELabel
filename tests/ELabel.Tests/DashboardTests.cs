@@ -17,7 +17,7 @@ namespace ELabel.Tests
         private static CancellationToken Token => TestContext.Current.CancellationToken;
 
         [Fact]
-        public async Task A_label_with_energy_named_ingredients_an_image_and_an_ean_is_complete()
+        public async Task A_label_with_its_particulars_energy_named_ingredients_an_image_and_an_ean_is_complete()
         {
             Product product = await AddCompleteProductAsync("Completo");
 
@@ -27,14 +27,30 @@ namespace ELabel.Tests
         }
 
         [Fact]
-        public async Task A_new_label_lacks_energy_ingredients_image_and_ean()
+        public async Task A_new_label_lacks_its_particulars_energy_ingredients_image_and_ean()
         {
             Product product = await _database.AddProductAsync("Novo");
 
             IncompleteLabel label = Assert.Single((await ReadAsync()).Incomplete);
 
             Assert.Equal(product.Id, label.Id);
-            Assert.Equal([LabelGap.NoEnergy, LabelGap.NoIngredients, LabelGap.NoImage, LabelGap.NoEan], label.Gaps);
+            Assert.Equal([LabelGap.NoCategory, LabelGap.NoAlcohol, LabelGap.NoVolume, LabelGap.NoOperator, LabelGap.NoEnergy, LabelGap.NoIngredients, LabelGap.NoImage, LabelGap.NoEan], label.Gaps);
+        }
+
+        [Theory]
+        [InlineData(FoodBusinessOperatorType.None, "Baião, Portugal")]
+        [InlineData(FoodBusinessOperatorType.Bottler, " ")]
+        public async Task An_operator_without_an_indication_or_an_address_is_missing(FoodBusinessOperatorType type, string address)
+        {
+            Product product = await AddCompleteProductAsync("Operador");
+            using (ApplicationDbContext context = _database.CreateContext())
+            {
+                Product stored = await context.Product.SingleAsync(p => p.Id == product.Id, Token);
+                stored.FoodBusinessOperator = new FoodBusinessOperator { Type = type, Address = address };
+                await context.SaveChangesAsync(Token);
+            }
+
+            Assert.Equal([LabelGap.NoOperator], Assert.Single((await ReadAsync()).Incomplete).Gaps);
         }
 
         [Fact]
@@ -155,6 +171,10 @@ namespace ELabel.Tests
         {
             Product product = TestDatabase.NewProduct(name, sku: name, ean: 5601234567890);
             product.NutritionInformation.Energy = new Energy(68f);
+            product.Volume = 0.75f;
+            product.WineInformation.Category = WineCategory.Wine;
+            product.WineInformation.Alcohol = 12.5f;
+            product.FoodBusinessOperator = new FoodBusinessOperator { Type = FoodBusinessOperatorType.Bottler, Address = "Baião, Portugal" };
             Ingredient casein = await _database.AddIngredientAsync("Milk casein", IngredientCategory.ClarifyingAgent);
 
             using (ApplicationDbContext context = _database.CreateContext())

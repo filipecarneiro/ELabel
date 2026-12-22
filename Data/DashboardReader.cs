@@ -27,6 +27,7 @@ namespace ELabel.Data
                                             p.Id,
                                             p.Name,
                                             p.NutritionInformation.Energy.Kilocalorie,
+                                            Particulars = new LabelParticulars(p.WineInformation.Category, p.WineInformation.Alcohol, p.Volume, p.FoodBusinessOperator.Type, p.FoodBusinessOperator.Address),
                                             p.Logistics.Ean,
                                             p.UpdatedOn,
                                             ImageId = p.Images.OrderBy(i => i.Width).Select(i => (Guid?)i.Id).FirstOrDefault(),
@@ -46,7 +47,7 @@ namespace ELabel.Data
             List<IncompleteLabel> incomplete = products.Select(p =>
                 {
                     List<UntranslatedIngredient> missing = p.IngredientIds.Where(untranslated.ContainsKey).Select(id => untranslated[id]).ToList();
-                    List<LabelGap> gaps = Gaps(p.Kilocalorie, p.IngredientIds.Count, missing.Count, p.ImageId != null, p.Ean).ToList();
+                    List<LabelGap> gaps = LegalGaps(p.Particulars).Concat(Gaps(p.Kilocalorie, p.IngredientIds.Count, missing.Count, p.ImageId != null, p.Ean)).ToList();
                     return new IncompleteLabel(p.Id, p.Name, p.ImageId, gaps, missing);
                 })
                 .Where(label => label.Gaps.Count > 0)
@@ -98,6 +99,24 @@ namespace ELabel.Data
                 recentlyChanged,
                 incomplete,
                 mostVisited);
+        }
+
+        /// <summary>The compulsory particulars of Article 40 of Delegated Regulation (EU) 2019/33 the e-label repeats; saving does not require them.</summary>
+        private sealed record LabelParticulars(WineCategory? Category, float? Alcohol, float? Volume, FoodBusinessOperatorType OperatorType, string? OperatorAddress);
+
+        private static IEnumerable<LabelGap> LegalGaps(LabelParticulars particulars)
+        {
+            if (particulars.Category is null)
+                yield return LabelGap.NoCategory;
+
+            if (particulars.Alcohol is null)
+                yield return LabelGap.NoAlcohol;
+
+            if (particulars.Volume is null)
+                yield return LabelGap.NoVolume;
+
+            if (particulars.OperatorType == FoodBusinessOperatorType.None || string.IsNullOrWhiteSpace(particulars.OperatorAddress))
+                yield return LabelGap.NoOperator;
         }
 
         private static IEnumerable<LabelGap> Gaps(float kilocalorie, int ingredients, int untranslatedIngredients, bool hasImage, ulong? ean)

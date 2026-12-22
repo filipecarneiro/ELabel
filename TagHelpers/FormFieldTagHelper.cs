@@ -1,3 +1,4 @@
+using ELabel.Validation;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -69,6 +70,21 @@ namespace ELabel.TagHelpers
 
         internal string? Description => Help == FieldHelp.None ? null : Expression.Metadata.Description;
 
+        /// <summary>Whether the field is required, always or by a condition its model meets now; null when it never is.</summary>
+        internal bool? Required
+        {
+            get
+            {
+                IReadOnlyList<object> validators = Expression.Metadata.ValidatorMetadata;
+                if (validators.OfType<RequiredAttribute>().Any())
+                    return true;
+
+                return validators.OfType<RequiredIfAttribute>().FirstOrDefault() is RequiredIfAttribute condition
+                    ? condition.AppliesTo(Expression.ModelExplorer.Container?.Model)
+                    : null;
+            }
+        }
+
         public override void Init(TagHelperContext context) => context.Items[typeof(FormFieldTagHelper)] = this;
 
         public override async Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
@@ -91,7 +107,9 @@ namespace ELabel.TagHelpers
 
             TagBuilder header = new("div");
             header.AddCssClass("d-flex align-items-center gap-1 mb-1");
-            header.InnerHtml.AppendHtml(generator.GenerateLabel(ViewContext, expression.ModelExplorer, expression.Name, labelText: null, htmlAttributes: new { @class = "form-label mb-0" }));
+            TagBuilder label = generator.GenerateLabel(ViewContext, expression.ModelExplorer, expression.Name, labelText: null, htmlAttributes: new { @class = "form-label mb-0" });
+            AppendIfAny(label.InnerHtml, RequiredMark());
+            header.InnerHtml.AppendHtml(label);
             if (popover)
                 header.InnerHtml.AppendHtml(PopoverButton(expression));
 
@@ -180,6 +198,8 @@ namespace ELabel.TagHelpers
             Dictionary<string, object?> attributes = new(StringComparer.OrdinalIgnoreCase) { ["class"] = cssClass };
             if (Description is not null)
                 attributes["aria-describedby"] = HelpId;
+            if (Required == true)
+                attributes["aria-required"] = "true";
             foreach ((string name, string? value) in InputAttributes)
                 attributes[name] = value;
             return attributes;
@@ -240,6 +260,19 @@ namespace ELabel.TagHelpers
             return help;
         }
 
+        // required-fields.js shows or hides a conditional mark as its condition changes.
+        private TagBuilder? RequiredMark()
+        {
+            if (Required is not bool required)
+                return null;
+
+            TagBuilder mark = new("span");
+            mark.AddCssClass(required ? "required-mark text-danger ms-1" : "required-mark text-danger ms-1 d-none");
+            mark.Attributes["aria-hidden"] = "true";
+            mark.InnerHtml.Append("*");
+            return mark;
+        }
+
         private TagBuilder? Validation(ModelExpression expression) =>
             generator.GenerateValidationMessage(ViewContext, expression.ModelExplorer, expression.Name, message: null, tag: "div", htmlAttributes: new { @class = "text-danger small mt-1" });
 
@@ -250,7 +283,7 @@ namespace ELabel.TagHelpers
         }
     }
 
-    /// <summary>Points a control written inside a form-field at the field's help.</summary>
+    /// <summary>Points a control written inside a form-field at the field's help, and marks it required as the field is.</summary>
     [HtmlTargetElement("input", Attributes = "asp-for")]
     [HtmlTargetElement("select", Attributes = "asp-for")]
     [HtmlTargetElement("textarea", Attributes = "asp-for")]
@@ -258,9 +291,13 @@ namespace ELabel.TagHelpers
     {
         public override void Process(TagHelperContext context, TagHelperOutput output)
         {
-            if (context.Items.TryGetValue(typeof(FormFieldTagHelper), out object? item) && item is FormFieldTagHelper field
-                && field.Description is not null && !output.Attributes.ContainsName("aria-describedby"))
+            if (!context.Items.TryGetValue(typeof(FormFieldTagHelper), out object? item) || item is not FormFieldTagHelper field)
+                return;
+
+            if (field.Description is not null && !output.Attributes.ContainsName("aria-describedby"))
                 output.Attributes.SetAttribute("aria-describedby", field.HelpId);
+            if (field.Required == true && !output.Attributes.ContainsName("aria-required"))
+                output.Attributes.SetAttribute("aria-required", "true");
         }
     }
 }

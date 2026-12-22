@@ -1,3 +1,4 @@
+using ELabel.Validation;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -10,7 +11,7 @@ namespace ELabel.Models
     /// </summary>
     [Owned]
     [Display(Name = "Packaging manufacturer", Description = "Name, postal address and contact of the manufacturer or importer of the packaging, required by Articles 15(6) and 18(3) of Regulation (EU) 2025/40 since 12 August 2026. The manufacturer is normally whoever fills the wine or markets it under its brand, so it is often the food business operator.")]
-    public class PackagingOperator : IValidatableObject
+    public class PackagingOperator
     {
         [Column("PackagingOperatorRole")]
         [Ganss.Excel.Column("PackagingOperatorRole")]
@@ -25,6 +26,7 @@ namespace ELabel.Models
         [Column("PackagingOperatorName")]
         [Ganss.Excel.Column("PackagingOperatorName")]
         [Display(Name = "Name", Description = "Name, registered trade name or registered trademark.")]
+        [RequiredIf($"{nameof(Role)}!={nameof(PackagingOperatorRole.None)}", $"{nameof(SameAsOperator)}=false", ErrorMessage = "Give the name, registered trade name or registered trademark.")]
         [StringLength(100)]
         [DataType(DataType.Text)]
         [MaxLength(100)]
@@ -32,6 +34,7 @@ namespace ELabel.Models
 
         [Column("PackagingOperatorTradeName")]
         [Ganss.Excel.Column("PackagingOperatorTradeName")]
+        [RequiredIf($"{nameof(Role)}={nameof(PackagingOperatorRole.Importer)}", ErrorMessage = "Give the registered trade name or trademark, which an importer gives beside its name.")]
         [Display(Name = "Registered trade name or trademark", Description = "Required of an importer beside its name (Article 18(3) of Regulation (EU) 2025/40); a manufacturer may give it instead of its name.")]
         [StringLength(100)]
         [DataType(DataType.Text)]
@@ -41,6 +44,7 @@ namespace ELabel.Models
         [Column("PackagingOperatorAddress")]
         [Ganss.Excel.Column("PackagingOperatorAddress")]
         [Display(Name = "Postal address", Description = "A single postal address where the manufacturer or importer can be contacted.")]
+        [RequiredIf($"{nameof(Role)}!={nameof(PackagingOperatorRole.None)}", $"{nameof(SameAsOperator)}=false", ErrorMessage = "Give the postal address where consumers can contact the manufacturer or importer.")]
         [StringLength(200)]
         [DataType(DataType.MultilineText)]
         [MaxLength(200)]
@@ -67,21 +71,6 @@ namespace ELabel.Models
             Role != PackagingOperatorRole.None && SameAsOperator && string.IsNullOrWhiteSpace(foodBusinessOperator?.Address)
                 ? "The packaging manufacturer is the same as the food business operator, so give the operator's address."
                 : null;
-
-        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-        {
-            if (Role == PackagingOperatorRole.Importer && string.IsNullOrWhiteSpace(TradeName))
-                yield return new ValidationResult("Give the registered trade name or trademark, which an importer gives beside its name.", [nameof(TradeName)]);
-
-            if (Role == PackagingOperatorRole.None || SameAsOperator)
-                yield break;
-
-            if (string.IsNullOrWhiteSpace(Name))
-                yield return new ValidationResult("Give the name, registered trade name or registered trademark.", [nameof(Name)]);
-
-            if (string.IsNullOrWhiteSpace(Address))
-                yield return new ValidationResult("Give the postal address where consumers can contact the manufacturer or importer.", [nameof(Address)]);
-        }
 
         public PackagingOperator DeepCopy()
         {

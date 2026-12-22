@@ -8,6 +8,10 @@ namespace ELabel.ViewModels
         MissingTranslations,
         NoImage,
         NoEan,
+        NoCategory,
+        NoAlcohol,
+        NoVolume,
+        NoOperator,
     }
 
     /// <param name="Untranslated">Each ingredient that some language would show without a name, with the codes of those languages.</param>

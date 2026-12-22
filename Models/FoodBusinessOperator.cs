@@ -1,3 +1,4 @@
+using ELabel.Validation;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -6,7 +7,7 @@ namespace ELabel.Models
 {
     [Owned]
     [Display(Name = "Food business operator", Description = "The operator under whose name or business name the wine is marketed or, if it is not established in the Union, the importer (Article 8(1) of Regulation (EU) No 1169/2011). Its name and address follow an indication of Article 46 of Delegated Regulation (EU) 2019/33, such as bottled by.")]
-    public class FoodBusinessOperator : IValidatableObject
+    public class FoodBusinessOperator
     {
         [Column("FBOType")]
         [Ganss.Excel.Column("FBOType")]
@@ -54,6 +55,7 @@ namespace ELabel.Models
         public string? BottlerName { get; set; }
 
         [Column("FBOBottlerAddress")]
+        [RequiredIf($"{nameof(Type)}={nameof(FoodBusinessOperatorType.BottledFor)}", nameof(BottlerName), ErrorMessage = "Give the address of the company that bottled the wine, as bottled for … by … names both.")]
         [Ganss.Excel.Column("FBOBottlerAddress")]
         [Display(Name = "Bottler's address", Description = "Address of the company that bottled the wine on your behalf.")]
         [StringLength(200)]
@@ -62,6 +64,7 @@ namespace ELabel.Models
         public string? BottlerAddress { get; set; }
 
         [Column("FBOBottlingPlace")]
+        [RequiredIf(nameof(BottlingCountry), ErrorMessage = "Give the exact place of bottling with its Member State.")]
         [Ganss.Excel.Column("FBOBottlingPlace")]
         [Display(Name = "Place of bottling", Description = "The exact place, when the wine was bottled elsewhere than at the bottler's premises and not in their immediate proximity (Article 46(2) of Delegated Regulation (EU) 2019/33).")]
         [StringLength(100)]
@@ -79,15 +82,6 @@ namespace ELabel.Models
         public string? BottlingCountry { get; set; }
 
         public bool IsBottledFor() => Type == FoodBusinessOperatorType.BottledFor;
-
-        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-        {
-            if (IsBottledFor() && !string.IsNullOrWhiteSpace(BottlerName) && string.IsNullOrWhiteSpace(BottlerAddress))
-                yield return new ValidationResult("Give the address of the company that bottled the wine, as bottled for … by … names both.", [nameof(BottlerAddress)]);
-
-            if (!string.IsNullOrWhiteSpace(BottlingCountry) && string.IsNullOrWhiteSpace(BottlingPlace))
-                yield return new ValidationResult("Give the exact place of bottling with its Member State.", [nameof(BottlingPlace)]);
-        }
 
         /// <summary>A copy without the bottler when the type is not contract bottling, as only that indication names it.</summary>
         public FoodBusinessOperator WithoutUnusedBottler()

@@ -110,6 +110,25 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
+        public async Task The_product_form_marks_its_required_fields_and_those_a_condition_requires()
+        {
+            Product product = await AddProductAsync("HTTP-REQUIRED-25", configure: product =>
+                product.PackagingOperator = new PackagingOperator { Role = PackagingOperatorRole.Manufacturer, Name = "Bottles", Address = "Leiria" });
+            HttpClient client = NewClient();
+            await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            string page = await (await client.GetAsync($"/Admin/Product/Edit/{product.Id}", Token)).Content.ReadAsStringAsync(Token);
+
+            Assert.Matches("<label class=\"form-label mb-0\" for=\"Name\">Name<span aria-hidden=\"true\" class=\"required-mark text-danger ms-1\">\\*</span></label>", page);
+            Assert.Matches("<input[^>]*aria-required=\"true\"[^>]*id=\"Name\"", page);
+            Assert.Contains("for=\"PackagingOperator_Address\">Postal address<span aria-hidden=\"true\" class=\"required-mark text-danger ms-1\">*</span>", page);
+            Assert.Contains("for=\"PackagingOperator_TradeName\">Registered trade name or trademark<span aria-hidden=\"true\" class=\"required-mark text-danger ms-1 d-none\">*</span>", page);
+            Assert.Contains("data-val-requiredif-conditions=\"[{&quot;property&quot;:&quot;Role&quot;,&quot;operator&quot;:&quot;equals&quot;,&quot;value&quot;:&quot;2&quot;}]\"", page);
+            Assert.Contains("data-required-counter", page);
+            Assert.Contains("/js/required-fields.js", page);
+        }
+
+        [Fact]
         public async Task The_product_form_puts_its_fields_in_cards_with_units_and_described_help()
         {
             Product product = await AddProductAsync("HTTP-FORM-41");
@@ -296,6 +315,7 @@ namespace ELabel.IntegrationTests
             Assert.Matches($"<a class=\"text-truncate\" href=\"/Admin/Product/Details/{product.Id}\">{Regex.Escape(product.Name)}</a>\\s*<span class=\"fw-semibold\"", dashboard);
             Assert.Contains("aria-labelledby=\"visits-chart-title\"", dashboard);
             Assert.Contains($"href=\"/Admin/Product/Edit/{product.Id}#nutrition\">No energy</a>", dashboard);
+            Assert.Contains($"href=\"/Admin/Product/Edit/{product.Id}#operator\">No food business operator</a>", dashboard);
             Assert.Matches("<time datetime=\"\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z\" data-local-time", dashboard);
             Assert.DoesNotContain(" by integration-test", dashboard);
 

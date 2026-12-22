@@ -3,11 +3,18 @@
 <div class="form-actions sticky-bottom bg-body border-top py-3 mt-2 d-flex flex-wrap align-items-center gap-2">
     <button type="submit" class="btn @Model.SubmitStyle"><i class="bi @Model.SubmitIcon" aria-hidden="true"></i> @Model.Submit</button>
     <a class="btn btn-outline-secondary" href="@Model.BackUrl">@Model.BackText</a>
-    @if (ViewData.ModelState.ErrorCount > 0)
-    {
-        <a class="ms-auto link-danger small" href="#form-errors">
-            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
-            @(ViewData.ModelState.ErrorCount == 1 ? "1 error to fix" : $"{ViewData.ModelState.ErrorCount} errors to fix")
+    <div class="ms-auto d-flex flex-wrap align-items-center gap-3 small">
+        @* required-fields.js shows the legend when the form marks a field, and keeps the count. *@
+        <span class="text-body-secondary d-none" data-required-legend><span class="text-danger" aria-hidden="true">*</span> required</span>
+        <a class="text-warning-emphasis d-none" href="#" data-required-counter>
+            <i class="bi bi-pencil-square" aria-hidden="true"></i> <span data-required-count></span>
         </a>
-    }
+        @if (ViewData.ModelState.ErrorCount > 0)
+        {
+            <a class="link-danger" href="#form-errors">
+                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                @(ViewData.ModelState.ErrorCount == 1 ? "1 error to fix" : $"{ViewData.ModelState.ErrorCount} errors to fix")
+            </a>
+        }
+    </div>
 </div>
