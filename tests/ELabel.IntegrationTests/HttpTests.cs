@@ -124,6 +124,8 @@ namespace ELabel.IntegrationTests
             Assert.Contains("id=\"Volume-help\"", page);
             Assert.Matches("id=\"Volume\"[^>]*>\\s*<span class=\"input-group-text\">l</span>", page);
             Assert.Contains("data-section-nav=\"#form\"", page);
+            Assert.DoesNotMatch("<input(?=[^>]*id=\"NutritionInformation_labAnalysis_Alcohol\")[^>]*value=\"0\"", page);
+            Assert.Matches("<button id=\"button-update-energy\"[^>]*disabled", page);
         }
 
         [Fact]

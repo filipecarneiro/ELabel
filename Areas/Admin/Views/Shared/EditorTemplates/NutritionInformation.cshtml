@@ -27,13 +27,27 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body row g-3">
-                <form-field asp-for="@labAnalysis.Alcohol" unit="% vol." />
-                <form-field asp-for="@labAnalysis.ResidualSugar" unit="g/dm³" />
-                <form-field asp-for="@labAnalysis.TotalAcidity" unit="g/dm³" />
+                <form-field asp-for="@labAnalysis.Alcohol" unit="% vol." input-placeholder="0" />
+                <form-field asp-for="@labAnalysis.ResidualSugar" unit="g/dm³" input-placeholder="0" />
+                <form-field asp-for="@labAnalysis.TotalAcidity" unit="g/dm³" input-placeholder="0" />
+                <div class="col-12">
+                    <div class="bg-body-tertiary rounded p-3" aria-live="polite">
+                        <div id="energy-result-empty" class="text-body-secondary small">Enter the analysis and a portion to see the energy.</div>
+                        <dl id="energy-result" class="row mb-0 small" hidden>
+                            <dt class="col-6 fw-normal text-body-secondary">Portion</dt>
+                            <dd class="col-6 text-end mb-1"><span data-energy="portion"></span> ml</dd>
+                            <dt class="col-6 fw-normal text-body-secondary">Energy</dt>
+                            <dd class="col-6 text-end mb-1 fw-semibold"><span data-energy="kilocalories"></span> kcal · <span data-energy="kilojoules"></span> kJ</dd>
+                            <dt class="col-6 fw-normal text-body-secondary">Sugar</dt>
+                            <dd class="col-6 text-end mb-0 fw-semibold"><span data-energy="sugar"></span> g</dd>
+                        </dl>
+                    </div>
+                    <p class="form-text mb-0">Applying replaces the kilocalories and the sugar, and clears the kilojoules so they follow the kilocalories.</p>
+                </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
-                <button id="button-update-energy" type="button" class="btn btn-primary" data-bs-dismiss="modal">Update energy</button>
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button id="button-update-energy" type="button" class="btn btn-primary" data-bs-dismiss="modal" disabled>Apply</button>
             </div>
         </div>
     </div>

@@ -57,14 +57,25 @@ document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (elemen
 })();
 
 // Decimals typed in the admin use the request culture's separator.
+// Number, not parseFloat: parseFloat reads "3,2" as 3 where the separator is a point.
 function readDecimal(input) {
     var separator = document.documentElement.dataset.decimalSeparator || '.';
-    return parseFloat((input.value || '').replace(separator, '.'));
+    var text = (input.value || '').trim().replace(separator, '.');
+    return text === '' ? NaN : Number(text);
+}
+
+// Up to the next tenth, after dropping float noise: 0.1 * 3 is 0.30000000000000004 and must stay 0.3.
+function ceilTenth(value) {
+    return Math.ceil(Number((value * 10).toFixed(6))) / 10;
+}
+
+function formatDecimal(value) {
+    var separator = document.documentElement.dataset.decimalSeparator || '.';
+    return String(value).replace('.', separator);
 }
 
 function writeDecimal(input, value) {
-    var separator = document.documentElement.dataset.decimalSeparator || '.';
-    input.value = String(value).replace('.', separator);
+    input.value = formatDecimal(value);
 }
 
 // Adding an ingredient posts the whole form, so a second click before the answer would lose the first change.
@@ -95,21 +106,79 @@ document.querySelectorAll('[data-ingredients-url]').forEach(function (button) {
 
 // Energy from a lab analysis: alcohol (7 kcal/g, 7.9 g/l per % vol.), sugar and acidity (4 kcal/g), for the portion.
 (function () {
+    var modal = document.getElementById('calculateEnergyModal');
     var button = document.getElementById('button-update-energy');
-    if (!button) {
+    if (!modal || !button) {
         return;
     }
 
+    var field = function (id) { return document.getElementById(id); };
+    var portionInput = field('NutritionInformation_PortionVolume');
+    var alcoholInput = field('NutritionInformation_labAnalysis_Alcohol');
+    var sugarInput = field('NutritionInformation_labAnalysis_ResidualSugar');
+    var acidityInput = field('NutritionInformation_labAnalysis_TotalAcidity');
+    var result = null;
+
+    // An empty analysis field counts as zero; a negative or unreadable one stops the calculation.
+    function read(input) {
+        var value = input.value.trim() === '' ? 0 : readDecimal(input);
+        var valid = !isNaN(value) && value >= 0;
+        input.classList.toggle('is-invalid', !valid);
+        return valid ? value : NaN;
+    }
+
+    function calculate() {
+        var portion = readDecimal(portionInput);
+        var alcohol = read(alcoholInput);
+        var sugar = read(sugarInput);
+        var acidity = read(acidityInput);
+        if (!(portion > 0) || isNaN(alcohol + sugar + acidity) || alcohol + sugar + acidity === 0) {
+            return null;
+        }
+
+        var litres = portion / 1000;
+        var kilocalories = ceilTenth(litres * ((7.9 * alcohol * 7) + (sugar * 4) + (acidity * 4)));
+        return {
+            portion: portion,
+            kilocalories: kilocalories,
+            // Rounded as Energy.KilojouleValue rounds it on the server.
+            kilojoules: Math.round(4.184 * kilocalories * 10) / 10,
+            sugar: ceilTenth(litres * sugar)
+        };
+    }
+
+    function show() {
+        result = calculate();
+        field('energy-result-empty').hidden = result !== null;
+        field('energy-result').hidden = result === null;
+        button.disabled = result === null;
+        if (result) {
+            modal.querySelectorAll('[data-energy]').forEach(function (span) {
+                span.textContent = formatDecimal(result[span.getAttribute('data-energy')]);
+            });
+        }
+    }
+
+    modal.addEventListener('show.bs.modal', function () {
+        var wineAlcohol = field('WineInformation_Alcohol');
+        if (alcoholInput.value.trim() === '' && wineAlcohol && wineAlcohol.value.trim() !== '') {
+            alcoholInput.value = wineAlcohol.value;
+        }
+        show();
+    });
+    [alcoholInput, sugarInput, acidityInput].forEach(function (input) {
+        input.addEventListener('input', show);
+    });
+
     button.addEventListener('click', function () {
-        var portion = readDecimal(document.getElementById('NutritionInformation_PortionVolume')) / 1000;
-        var alcohol = readDecimal(document.getElementById('NutritionInformation_labAnalysis_Alcohol'));
-        var residualSugar = readDecimal(document.getElementById('NutritionInformation_labAnalysis_ResidualSugar'));
-        var totalAcidity = readDecimal(document.getElementById('NutritionInformation_labAnalysis_TotalAcidity'));
-
-        var kilocalories = (7.9 * alcohol * 7) + (residualSugar * 4) + (totalAcidity * 4);
-
-        writeDecimal(document.getElementById('NutritionInformation_Energy_Kilocalorie'), Math.ceil(portion * kilocalories * 10) / 10);
-        writeDecimal(document.getElementById('NutritionInformation_CarbohydrateSugar'), Math.ceil(portion * residualSugar * 10) / 10);
+        if (!result) {
+            return;
+        }
+        var kilojoules = field('NutritionInformation_Energy_Kilojoule');
+        writeDecimal(field('NutritionInformation_Energy_Kilocalorie'), result.kilocalories);
+        kilojoules.value = '';
+        kilojoules.placeholder = formatDecimal(result.kilojoules);
+        writeDecimal(field('NutritionInformation_CarbohydrateSugar'), result.sugar);
     });
 })();
 

@@ -3,32 +3,19 @@ using System.ComponentModel.DataAnnotations;
 
 namespace ELabel.Models
 {
+    /// <summary>
+    /// The lab values the admin's energy calculator reads; admin.js holds the formula.
+    /// </summary>
     public class LabAnalysis
     {
-        [Display(Name = "Alcohol", Description = "Alcohol as measured by lab (% vol.)")]
-        [DisplayFormat(DataFormatString = "{0:G} % vol.")]
-        public float Alcohol { get; set; } = 0f;
+        [Display(Name = "Alcohol", Description = "Actual alcoholic strength, as measured by the lab.")]
+        public float? Alcohol { get; set; }
 
-        [Display(Name = "Residual sugar", Description = "Glucose + Fructose (g/dm3)")]
-        [DisplayFormat(DataFormatString = "{0:G} g/dm3")]
-        public float ResidualSugar { get; set; } = 0f;
+        [Display(Name = "Residual sugar", Description = "Glucose and fructose.")]
+        public float? ResidualSugar { get; set; }
 
-        [Display(Name = "Total acidity", Description = "Total acidity (g/dm3 tartaric)")]
-        [DisplayFormat(DataFormatString = "{0:G} g/dm3 (tartaric)")]
-        public float TotalAcidity { get; set; } = 0f;
-
-        public float Kilocalories
-        {
-            get
-            {
-                return ((7.9f * Alcohol) * 7) + (ResidualSugar * 4) + (TotalAcidity * 4);
-            }
-        }
-
-        public float GetKilocaloriesInVolume(float millilitres)
-        {
-            return (millilitres / 1000) * Kilocalories;
-        }
+        [Display(Name = "Total acidity", Description = "Expressed as tartaric acid.")]
+        public float? TotalAcidity { get; set; }
     }
 
     [Owned]
