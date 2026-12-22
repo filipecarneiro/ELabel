@@ -62,6 +62,10 @@
 		<value>Pulpit administracyjny</value>
 		<comment>Home</comment>
 	</data>
+	<data name="Apply" xml:space="preserve">
+		<value>Zastosuj</value>
+		<comment>Language form button</comment>
+	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Certyfikaty</value>
 		<comment>Certifications</comment>
@@ -73,6 +77,10 @@
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
 		<value>Certyfikat wegetariański V-Label</value>
 		<comment>https://www.v-label.com/</comment>
+	</data>
+	<data name="Dark" xml:space="preserve">
+		<value>Ciemny</value>
+		<comment>Theme option</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
 		<value>Nie pij w czasie ciąży i karmienia piersią</value>
@@ -98,6 +106,10 @@
 		<value>Strona główna</value>
 		<comment>Home</comment>
 	</data>
+	<data name="Light" xml:space="preserve">
+		<value>Jasny</value>
+		<comment>Theme option</comment>
+	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
 		<value>Projekt Open E-Label na GitHubie</value>
 		<comment>Footer message</comment>
@@ -106,25 +118,13 @@
 		<value>Rozwiązanie open-source dla etykiet elektronicznych</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange" xml:space="preserve">
-		<value>Pomarańczowe</value>
-		<comment>WineColour</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Nie znaleziono strony</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red" xml:space="preserve">
-		<value>Czerwone</value>
-		<comment>WineColour</comment>
-	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Odpowiedzialna konsumpcja</value>
 		<comment>Responsible Consumption</comment>
-	</data>
-	<data name="Rosé" xml:space="preserve">
-		<value>Różowe</value>
-		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Wybierz język</value>
@@ -134,21 +134,9 @@
 		<value>Wybierz motyw</value>
 		<comment>Header message</comment>
 	</data>
-	<data name="Light" xml:space="preserve">
-		<value>Jasny</value>
-		<comment>Theme option</comment>
-	</data>
-	<data name="Dark" xml:space="preserve">
-		<value>Ciemny</value>
-		<comment>Theme option</comment>
-	</data>
 	<data name="System" xml:space="preserve">
 		<value>Systemowy</value>
 		<comment>Theme option</comment>
-	</data>
-	<data name="Apply" xml:space="preserve">
-		<value>Zastosuj</value>
-		<comment>Language form button</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Ta etykieta jest niedostępna. Przepraszamy.</value>
@@ -162,7 +150,19 @@
 		<value>Wytyczne dotyczące dostępności treści internetowych (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White" xml:space="preserve">
+	<data name="WineColour.Orange" xml:space="preserve">
+		<value>Pomarańczowe</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.Red" xml:space="preserve">
+		<value>Czerwone</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.Rose" xml:space="preserve">
+		<value>Różowe</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.White" xml:space="preserve">
 		<value>Białe</value>
 		<comment>WineColour</comment>
 	</data>

@@ -62,6 +62,10 @@
 		<value>Halduspaneel</value>
 		<comment>Home</comment>
 	</data>
+	<data name="Apply" xml:space="preserve">
+		<value>Rakenda</value>
+		<comment>Language form button</comment>
+	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Sertifikaadid</value>
 		<comment>Certifications</comment>
@@ -73,6 +77,10 @@
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
 		<value>V-Labeli poolt sertifitseeritud taimetoode</value>
 		<comment>https://www.v-label.com/</comment>
+	</data>
+	<data name="Dark" xml:space="preserve">
+		<value>Tume</value>
+		<comment>Theme option</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
 		<value>Ärge jooge raseduse ja imetamise ajal</value>
@@ -98,6 +106,10 @@
 		<value>Avaleht</value>
 		<comment>Home</comment>
 	</data>
+	<data name="Light" xml:space="preserve">
+		<value>Hele</value>
+		<comment>Theme option</comment>
+	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
 		<value>Projekt Open E-Label GitHubis</value>
 		<comment>Footer message</comment>
@@ -106,25 +118,13 @@
 		<value>Avatud lähtekoodiga lahendus elektroonilistele märgistele</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange" xml:space="preserve">
-		<value>Oranž</value>
-		<comment>WineColour</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Lehte ei leitud</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red" xml:space="preserve">
-		<value>Punane</value>
-		<comment>WineColour</comment>
-	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Vastutustundlik tarbimine</value>
 		<comment>Responsible Consumption</comment>
-	</data>
-	<data name="Rosé" xml:space="preserve">
-		<value>Roosa</value>
-		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Valige keel</value>
@@ -134,21 +134,9 @@
 		<value>Kujunduse valimine</value>
 		<comment>Header message</comment>
 	</data>
-	<data name="Light" xml:space="preserve">
-		<value>Hele</value>
-		<comment>Theme option</comment>
-	</data>
-	<data name="Dark" xml:space="preserve">
-		<value>Tume</value>
-		<comment>Theme option</comment>
-	</data>
 	<data name="System" xml:space="preserve">
 		<value>Süsteemi</value>
 		<comment>Theme option</comment>
-	</data>
-	<data name="Apply" xml:space="preserve">
-		<value>Rakenda</value>
-		<comment>Language form button</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>See märgis ei ole saadaval. Vabandame.</value>
@@ -162,7 +150,19 @@
 		<value>Veebisisu juurdepääsetavussuunised (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White" xml:space="preserve">
+	<data name="WineColour.Orange" xml:space="preserve">
+		<value>Oranž</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.Red" xml:space="preserve">
+		<value>Punane</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.Rose" xml:space="preserve">
+		<value>Roosa</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.White" xml:space="preserve">
 		<value>Valge</value>
 		<comment>WineColour</comment>
 	</data>

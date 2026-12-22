@@ -62,6 +62,10 @@
 		<value>Администраторско табло</value>
 		<comment>Home</comment>
 	</data>
+	<data name="Apply" xml:space="preserve">
+		<value>Приложи</value>
+		<comment>Language form button</comment>
+	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Сертификати</value>
 		<comment>Certifications</comment>
@@ -73,6 +77,10 @@
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
 		<value>Сертифицирано като вегетарианско от V-Label</value>
 		<comment>https://www.v-label.com/</comment>
+	</data>
+	<data name="Dark" xml:space="preserve">
+		<value>Тъмна</value>
+		<comment>Theme option</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
 		<value>Не пийте по време на бременност и кърмене</value>
@@ -98,6 +106,10 @@
 		<value>Начална страница</value>
 		<comment>Home</comment>
 	</data>
+	<data name="Light" xml:space="preserve">
+		<value>Светла</value>
+		<comment>Theme option</comment>
+	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
 		<value>Проектът Open E-Label в GitHub</value>
 		<comment>Footer message</comment>
@@ -106,25 +118,13 @@
 		<value>Решение с отворен код за електронни етикети</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange" xml:space="preserve">
-		<value>Оранжево</value>
-		<comment>WineColour</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Страницата не е намерена</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red" xml:space="preserve">
-		<value>Червено</value>
-		<comment>WineColour</comment>
-	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Отговорно потребление</value>
 		<comment>Responsible Consumption</comment>
-	</data>
-	<data name="Rosé" xml:space="preserve">
-		<value>Розе</value>
-		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Избор на език</value>
@@ -134,21 +134,9 @@
 		<value>Изберете тема</value>
 		<comment>Header message</comment>
 	</data>
-	<data name="Light" xml:space="preserve">
-		<value>Светла</value>
-		<comment>Theme option</comment>
-	</data>
-	<data name="Dark" xml:space="preserve">
-		<value>Тъмна</value>
-		<comment>Theme option</comment>
-	</data>
 	<data name="System" xml:space="preserve">
 		<value>Системна</value>
 		<comment>Theme option</comment>
-	</data>
-	<data name="Apply" xml:space="preserve">
-		<value>Приложи</value>
-		<comment>Language form button</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Този етикет не е наличен. Съжаляваме.</value>
@@ -162,7 +150,19 @@
 		<value>Насоки за достъпност на уеб съдържанието (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White" xml:space="preserve">
+	<data name="WineColour.Orange" xml:space="preserve">
+		<value>Оранжево</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.Red" xml:space="preserve">
+		<value>Червено</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.Rose" xml:space="preserve">
+		<value>Розе</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.White" xml:space="preserve">
 		<value>Бяло</value>
 		<comment>WineColour</comment>
 	</data>

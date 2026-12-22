@@ -40,6 +40,6 @@ namespace ELabel.Localization
             };
 
         /// <summary>The resource key of the colour; the label shows it on its own, after the category.</summary>
-        public static string ResourceKey(WineColour colour) => EnumHelper.GetDisplayName(colour)!;
+        public static string ResourceKey(WineColour colour) => $"{nameof(WineColour)}.{colour}";
     }
 }

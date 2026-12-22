@@ -62,6 +62,10 @@
 		<value>Painéal Riaracháin</value>
 		<comment>Home</comment>
 	</data>
+	<data name="Apply" xml:space="preserve">
+		<value>Cuir i bhfeidhm</value>
+		<comment>Language form button</comment>
+	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Deimhniúcháin</value>
 		<comment>Certifications</comment>
@@ -73,6 +77,10 @@
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
 		<value>Feoilséantach deimhnithe ag V-Label</value>
 		<comment>https://www.v-label.com/</comment>
+	</data>
+	<data name="Dark" xml:space="preserve">
+		<value>Dorcha</value>
+		<comment>Theme option</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
 		<value>Ná hól le linn toirchis agus beathú cíche</value>
@@ -98,6 +106,10 @@
 		<value>Leathanach Baile</value>
 		<comment>Home</comment>
 	</data>
+	<data name="Light" xml:space="preserve">
+		<value>Geal</value>
+		<comment>Theme option</comment>
+	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
 		<value>Tionscadal Open E-Label ar GitHub</value>
 		<comment>Footer message</comment>
@@ -106,25 +118,13 @@
 		<value>Réiteach foinse oscailte do lipéid leictreonacha</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange" xml:space="preserve">
-		<value>Oráiste</value>
-		<comment>WineColour</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Níor aimsíodh an leathanach</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red" xml:space="preserve">
-		<value>Dearg</value>
-		<comment>WineColour</comment>
-	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Tomhaltas freagrach</value>
 		<comment>Responsible Consumption</comment>
-	</data>
-	<data name="Rosé" xml:space="preserve">
-		<value>Rosé</value>
-		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Roghnaigh teanga</value>
@@ -134,21 +134,9 @@
 		<value>Roghnaigh téama</value>
 		<comment>Header message</comment>
 	</data>
-	<data name="Light" xml:space="preserve">
-		<value>Geal</value>
-		<comment>Theme option</comment>
-	</data>
-	<data name="Dark" xml:space="preserve">
-		<value>Dorcha</value>
-		<comment>Theme option</comment>
-	</data>
 	<data name="System" xml:space="preserve">
 		<value>Córas</value>
 		<comment>Theme option</comment>
-	</data>
-	<data name="Apply" xml:space="preserve">
-		<value>Cuir i bhfeidhm</value>
-		<comment>Language form button</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Níl an lipéad seo ar fáil. Tá brón orainn.</value>
@@ -162,7 +150,19 @@
 		<value>Treoirlínte maidir le hInrochtaineacht Ábhair ar an nGréasán (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White" xml:space="preserve">
+	<data name="WineColour.Orange" xml:space="preserve">
+		<value>Oráiste</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.Red" xml:space="preserve">
+		<value>Dearg</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.Rose" xml:space="preserve">
+		<value>Rosé</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.White" xml:space="preserve">
 		<value>Bán</value>
 		<comment>WineColour</comment>
 	</data>

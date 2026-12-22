@@ -62,6 +62,10 @@
 		<value>Panel správy</value>
 		<comment>Home</comment>
 	</data>
+	<data name="Apply" xml:space="preserve">
+		<value>Použiť</value>
+		<comment>Language form button</comment>
+	</data>
 	<data name="Certifications" xml:space="preserve">
 		<value>Certifikácie</value>
 		<comment>Certifications</comment>
@@ -73,6 +77,10 @@
 	<data name="Certified Vegetarian by V-Label" xml:space="preserve">
 		<value>Certifikované ako vegetariánske organizáciou V-Label</value>
 		<comment>https://www.v-label.com/</comment>
+	</data>
+	<data name="Dark" xml:space="preserve">
+		<value>Tmavý</value>
+		<comment>Theme option</comment>
 	</data>
 	<data name="Don't drink during pregnancy and breastfeeding" xml:space="preserve">
 		<value>Nepite počas tehotenstva a dojčenia</value>
@@ -98,6 +106,10 @@
 		<value>Domovská stránka</value>
 		<comment>Home</comment>
 	</data>
+	<data name="Light" xml:space="preserve">
+		<value>Svetlý</value>
+		<comment>Theme option</comment>
+	</data>
 	<data name="Open E-Label project on GitHub" xml:space="preserve">
 		<value>Projekt Open E-Label na GitHube</value>
 		<comment>Footer message</comment>
@@ -106,25 +118,13 @@
 		<value>Open source riešenie pre elektronické etikety</value>
 		<comment>Home</comment>
 	</data>
-	<data name="Orange" xml:space="preserve">
-		<value>Oranžové</value>
-		<comment>WineColour</comment>
-	</data>
 	<data name="Page not found" xml:space="preserve">
 		<value>Stránka nebola nájdená</value>
 		<comment>404 page title</comment>
 	</data>
-	<data name="Red" xml:space="preserve">
-		<value>Červené</value>
-		<comment>WineColour</comment>
-	</data>
 	<data name="Responsible Consumption" xml:space="preserve">
 		<value>Zodpovedná spotreba</value>
 		<comment>Responsible Consumption</comment>
-	</data>
-	<data name="Rosé" xml:space="preserve">
-		<value>Ružové</value>
-		<comment>WineColour</comment>
 	</data>
 	<data name="Select language" xml:space="preserve">
 		<value>Vyberte jazyk</value>
@@ -134,21 +134,9 @@
 		<value>Vybrať motív</value>
 		<comment>Header message</comment>
 	</data>
-	<data name="Light" xml:space="preserve">
-		<value>Svetlý</value>
-		<comment>Theme option</comment>
-	</data>
-	<data name="Dark" xml:space="preserve">
-		<value>Tmavý</value>
-		<comment>Theme option</comment>
-	</data>
 	<data name="System" xml:space="preserve">
 		<value>Systémový</value>
 		<comment>Theme option</comment>
-	</data>
-	<data name="Apply" xml:space="preserve">
-		<value>Použiť</value>
-		<comment>Language form button</comment>
 	</data>
 	<data name="This label isn't available. Sorry about that." xml:space="preserve">
 		<value>Táto etiketa nie je k dispozícii. Ospravedlňujeme sa.</value>
@@ -162,7 +150,19 @@
 		<value>Smernice o prístupnosti webového obsahu (WCAG) 2.2</value>
 		<comment>Footer message</comment>
 	</data>
-	<data name="White" xml:space="preserve">
+	<data name="WineColour.Orange" xml:space="preserve">
+		<value>Oranžové</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.Red" xml:space="preserve">
+		<value>Červené</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.Rose" xml:space="preserve">
+		<value>Ružové</value>
+		<comment>WineColour</comment>
+	</data>
+	<data name="WineColour.White" xml:space="preserve">
 		<value>Biele</value>
 		<comment>WineColour</comment>
 	</data>
