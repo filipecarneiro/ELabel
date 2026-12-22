@@ -4,202 +4,69 @@
     ViewData["Title"] = "Edit";
 }
 
-<h1 class="mb-3">Edit</h1>
+<page-header title="@Model.Name" subtitle="Edit product">
+    <a class="btn btn-outline-secondary" asp-action="Preview" asp-route-id="@Model.Id" target="_blank" rel="external"><i class="bi bi-eye" aria-hidden="true"></i> Preview</a>
+</page-header>
 
-<form asp-action="Edit" id="form">
-
-    <div class="row mb-5">
-        <div class="col-lg-6">
-
-            <h4>Product</h4>
-            <p class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Product").FirstOrDefault()?.Description</p>
-            <hr />
-
-            @* The form is long: list every error here, not only at its field. *@
-            <div asp-validation-summary="All" class="text-danger"></div>
-            <input type="hidden" asp-for="Id" />
-            
-            <div class="mb-3">
-                <label asp-for="Name" class="form-label"></label>
-                <input asp-for="Name" class="form-control" aria-describedby="NameHelp" autocomplete="off" />
-                <div id="NameHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Name").FirstOrDefault()?.Description</div>
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label asp-for="Brand" class="form-label"></label>
-                <input asp-for="Brand" class="form-control" aria-describedby="BrandHelp" autocomplete="off" />
-                <div id="BrandHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Brand").FirstOrDefault()?.Description</div>
-                <span asp-validation-for="Brand" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label asp-for="Volume" class="form-label"></label>
-                <input asp-for="Volume" class="form-control" aria-describedby="VolumeHelp" />
-                <div id="VolumeHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Volume").FirstOrDefault()?.Description</div>
-                <span asp-validation-for="Volume" class="text-danger"></span>
-            </div>
-
-        </div>
+<form asp-action="Edit" id="form" class="row g-4">
+    <div class="col-lg-3 sticky-top align-self-start section-nav bg-body py-2">
+        <nav id="section-nav" class="nav nav-pills flex-nowrap flex-lg-column overflow-x-auto small" aria-label="Sections" data-section-nav="#form"></nav>
     </div>
 
-    <div class="row mb-5">
-        <div class="col-lg-6">
+    <div class="col-lg-9 col-xl-8">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="Id" />
 
-            <h4>Wine Details</h4>
-            <p class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "WineInformation").FirstOrDefault()?.Description</p>
-            <hr />
+        <admin-section id="product" title="Product">
+            <form-field asp-for="Name" class="col-md-8" input-autocomplete="off" />
+            <form-field asp-for="Volume" class="col-md-4" unit="l" />
+            <form-field asp-for="Brand" input-autocomplete="off" />
+        </admin-section>
 
+        <admin-section id="wine" title="Wine" description-for="WineInformation">
             @Html.EditorFor(model => model.WineInformation)
+        </admin-section>
 
-        </div>
-    </div>
-
-    <div class="row mb-5">
-        <div class="col-lg-6">
-            <h4>Ingredients</h4>
-            <p class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "ProductIngredients").FirstOrDefault()?.Description</p>
-            <hr />
-
-            <div id="productIngredientsContainer">
+        <admin-section id="ingredients" title="Ingredients" description-for="ProductIngredients">
+            <div class="col-12" id="productIngredientsContainer">
                 @Html.EditorFor(model => model.ProductIngredients)
             </div>
-
-            <div class="mb-3">
-                <!--
-                <a id="buttonRemove" class="btn btn-link ps-0">Remove</a> |
-                -->
-                <a id="buttonAdd" class="btn btn-link ps-0">Add</a>
+            <div class="col-12">
+                <button type="button" class="btn btn-outline-primary btn-sm" data-ingredients-url="@Url.Action("AddIngredient")" data-ingredients-target="productIngredientsContainer">
+                    <i class="bi bi-plus-lg" aria-hidden="true"></i> Add ingredient
+                </button>
             </div>
+            <form-field asp-for="PackagingGases" />
+        </admin-section>
 
-        </div>
-    </div>
-
-    <div class="row mb-5">
-        <div class="col-lg-6">
-            <div class="mb-3">
-                <label asp-for="PackagingGases" class="form-label"></label>
-                <select asp-for="PackagingGases" asp-items="Html.GetEnumSelectList<PackagingGases>()" class="form-select" aria-describedby="PackagingGasesHelp">
-                </select>
-                <div id="PackagingGasesHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "PackagingGases").FirstOrDefault()?.Description</div>
-                <span asp-validation-for="PackagingGases" class="text-danger"></span>
-            </div>
-        </div>
-    </div>
-
-    <div class="row mb-5">
-        <div class="col-lg-6">
-            <h4>Nutrition information</h4>
-            <p class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "NutritionInformation").FirstOrDefault()?.Description</p>
-            <hr />
-
+        <admin-section id="nutrition" title="Nutrition information" description-for="NutritionInformation">
             @Html.EditorFor(model => model.NutritionInformation)
+        </admin-section>
 
-        </div>
-    </div>
-
-    <div class="row mb-5">
-        <div class="col-lg-6">
-            <h4>Responsible consumption</h4>
-            <p class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "ResponsibleConsumption").FirstOrDefault()?.Description</p>
-            <hr />
-
+        <admin-section id="consumption" title="Responsible consumption" description-for="ResponsibleConsumption">
             @Html.EditorFor(model => model.ResponsibleConsumption)
+        </admin-section>
 
-        </div>
-    </div>
-
-    <div class="row mb-5">
-        <div class="col-lg-6">
-            <h4>Certifications</h4>
-            <p class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Certifications").FirstOrDefault()?.Description</p>
-            <hr />
-
+        <admin-section id="certifications" title="Certifications" description-for="Certifications">
             @Html.EditorFor(model => model.Certifications)
+        </admin-section>
 
-        </div>
-    </div>
-
-    <div class="row mb-5">
-        <div class="col-lg-6">
-            <h4>Food Business Operator</h4>
-            <p class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "FoodBusinessOperator").FirstOrDefault()?.Description</p>
-            <hr />
-
+        <admin-section id="operator" title="Food business operator" description-for="FoodBusinessOperator">
             @Html.EditorFor(model => model.FoodBusinessOperator)
+        </admin-section>
 
-        </div>
-    </div>
-
-    <div class="row mb-5">
-        <div class="col-lg-6">
-
-            <h4>Logistics</h4>
-            <p class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Logistics").FirstOrDefault()?.Description</p>
-            <hr />
-
+        <admin-section id="logistics" title="Logistics" description-for="Logistics">
             @Html.EditorFor(model => model.Logistics)
+        </admin-section>
 
-        </div>
-    </div>
-
-    <div class="row mb-5">
-        <div class="col-lg-6">
-
-            <h4>Portability</h4>
-            <p class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Portability").FirstOrDefault()?.Description</p>
-            <hr />
-
+        <admin-section id="portability" title="Portability" description-for="Portability">
             @Html.EditorFor(model => model.Portability)
+        </admin-section>
 
-        </div>
-    </div>
-    
-    <div class="row mb-5">
-        <div class="col-lg-6">
-
-            <div class="mb-3">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-
-        </div>
+        <partial name="_FormActions" model='new FormActions(Submit: "Save", BackUrl: Url.Action("Index")!)' />
     </div>
 </form>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-
-    <script>
-        $(document).ready(function () {
-
-            // Each request posts the whole list, so a second click before the answer would lose the first change.
-            function updateIngredients(button, url) {
-                const buttons = $("#buttonAdd, #buttonRemove").prop("disabled", true);
-                $.ajax({
-                    data: $('#form').serialize(),
-                    type: "POST",
-                    url: url,
-                    success: function (partialView) {
-                        $('#productIngredientsContainer').html(partialView);
-                    },
-                    error: function (xhr) {
-                        console.error("Updating the ingredients failed", url, xhr.status);
-                    },
-                    complete: function () {
-                        buttons.prop("disabled", false);
-                    }
-                });
-            }
-
-            $("#buttonRemove").on('click', function () {
-                updateIngredients(this, '/Admin/Product/RemoveIngredient');
-            });
-
-            $("#buttonAdd").on('click', function () {
-                updateIngredients(this, '/Admin/Product/AddIngredient');
-            });
-        });
-    </script>
+    <partial name="_ValidationScriptsPartial" />
 }

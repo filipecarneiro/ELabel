@@ -2,7 +2,22 @@
     ViewData["Title"] = "Admin Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="#">Open E-Label Dashboard</a>.</p>
+<page-header title="Welcome" subtitle="Manage the electronic labels of your wines." />
+
+<div class="row g-4">
+    @foreach ((string controller, string icon, string title, string text) in new[]
+    {
+        ("Product", "bi-box-seam", "Products", "Create the products, fill in their particulars and download their QR codes and PDF labels."),
+        ("Ingredient", "bi-list-ul", "Ingredients", "Keep the ingredients your products list, with their category, E number and translations."),
+    })
+    {
+        <div class="col-md-6">
+            <a class="card h-100 text-reset shadow-sm" asp-controller="@controller" asp-action="Index">
+                <div class="card-body">
+                    <h2 class="h5"><i class="bi @icon me-2" aria-hidden="true"></i>@title</h2>
+                    <p class="card-text text-body-secondary mb-0">@text</p>
+                </div>
+            </a>
+        </div>
+    }
 </div>

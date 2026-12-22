@@ -1,0 +1,8 @@
+@model ELabel.ViewModels.IngredientDto
+
+<form-field asp-for="Name" class="col-md-6" input-autocomplete="off" />
+<form-field asp-for="Category" class="col-md-6">
+    <select asp-for="Category" asp-items="Html.GetIngredientCategorySelectList(Model?.Category)" class="form-select"></select>
+</form-field>
+<form-field asp-for="ENumber" class="col-md-6" input-inputmode="numeric" />
+<form-field asp-for="Allergen" class="col-md-6 align-self-md-center" />

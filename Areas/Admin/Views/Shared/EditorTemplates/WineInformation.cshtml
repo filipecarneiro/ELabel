@@ -1,67 +1,15 @@
 @model WineInformation
 
-<div class="mb-3">
-    <label asp-for="Vintage" class="form-label"></label>
-    <input asp-for="Vintage" class="form-control" aria-describedby="WineVintageHelp" />
-    <div id="WineVintageHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Vintage").FirstOrDefault()?.Description</div>
-    <span asp-validation-for="Vintage" class="text-danger"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="Category" class="form-label"></label>
-    <select asp-for="Category" asp-items="Html.GetEnumSelectList<WineCategory>()" class="form-select" aria-describedby="WineCategoryHelp">
-        <option value="">(none)</option>
-    </select>
-    <div id="WineCategoryHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Category").FirstOrDefault()?.Description</div>
-    <span asp-validation-for="Category" class="text-danger"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="Colour" class="form-label"></label>
-    <select asp-for="Colour" asp-items="Html.GetEnumSelectList<WineColour>()" class="form-select" aria-describedby="WineColourHelp">
-        <option value="">(none)</option>
-    </select>
-    <div id="WineColourHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Colour").FirstOrDefault()?.Description</div>
-    <span asp-validation-for="Colour" class="text-danger"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="SugarContent" class="form-label"></label>
-    <select asp-for="SugarContent" asp-items="Html.GetEnumSelectList<WineSugarContent>().OrderBy(e => int.Parse(e.Value))" class="form-select" aria-describedby="WineSugarContentHelp">
-        <option value="">(none)</option>
-    </select>
-    <div id="WineSugarContentHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "SugarContent").FirstOrDefault()?.Description</div>
-    <span asp-validation-for="SugarContent" class="text-danger"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="Appellation" class="form-label"></label>
-    <input asp-for="Appellation" class="form-control" aria-describedby="WineAppellationHelp" />
-    <div id="WineAppellationHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Appellation").FirstOrDefault()?.Description</div>
-    <span asp-validation-for="Appellation" class="text-danger"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="Alcohol" class="form-label"></label>
-    <input asp-for="Alcohol" class="form-control" aria-describedby="WineAlcoholHelp" />
-    <div id="WineAlcoholHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Alcohol").FirstOrDefault()?.Description</div>
-    <span asp-validation-for="Alcohol" class="text-danger"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="Dealcoholisation" class="form-label"></label>
-    <select asp-for="Dealcoholisation" asp-items="Html.GetEnumSelectList<Dealcoholisation>()" class="form-select" aria-describedby="WineDealcoholisationHelp"></select>
-    <div id="WineDealcoholisationHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "Dealcoholisation").FirstOrDefault()?.Description</div>
-    <span asp-validation-for="Dealcoholisation" class="text-danger"></span>
-</div>
-<div data-shown-by="@Html.IdFor(m => m.Dealcoholisation)" data-shown-for="@((int)Dealcoholisation.PartiallyDealcoholised)">
-    <div class="mb-3">
-        <label asp-for="GrowingZone" class="form-label"></label>
-        <select asp-for="GrowingZone" asp-items="Html.GetEnumSelectList<WineGrowingZone>()" class="form-select" aria-describedby="WineGrowingZoneHelp">
-            <option value="">(none)</option>
-        </select>
-        <div id="WineGrowingZoneHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "GrowingZone").FirstOrDefault()?.Description</div>
-        <span asp-validation-for="GrowingZone" class="text-danger"></span>
-    </div>
-    <div class="mb-3">
-        <div class="form-check">
-            <input asp-for="ProtectedIndication" class="form-check-input" aria-describedby="WineProtectedIndicationHelp" />
-            <label asp-for="ProtectedIndication" class="form-check-label"></label>
-        </div>
-        <div id="WineProtectedIndicationHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "ProtectedIndication").FirstOrDefault()?.Description</div>
+<form-field asp-for="Category" class="col-md-6" />
+<form-field asp-for="Colour" class="col-md-6" />
+<form-field asp-for="Vintage" class="col-6 col-md-3" />
+<form-field asp-for="Alcohol" class="col-6 col-md-3" unit="% vol." />
+<form-field asp-for="SugarContent" class="col-md-6" />
+<form-field asp-for="Appellation" />
+<form-field asp-for="Dealcoholisation" class="col-md-6" />
+<div class="col-12" data-shown-by="@Html.IdFor(m => m.Dealcoholisation)" data-shown-for="@((int)Dealcoholisation.PartiallyDealcoholised)">
+    <div class="row g-3">
+        <form-field asp-for="GrowingZone" class="col-md-6" />
+        <form-field asp-for="ProtectedIndication" class="col-md-6 align-self-md-center" />
     </div>
 </div>

@@ -96,6 +96,25 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
+        public async Task The_product_form_puts_its_fields_in_cards_with_units_and_described_help()
+        {
+            Product product = await AddProductAsync("HTTP-FORM-41");
+            HttpClient client = NewClient();
+            await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            HttpResponseMessage response = await client.GetAsync($"/Admin/Product/Edit/{product.Id}", Token);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            string page = await response.Content.ReadAsStringAsync(Token);
+            Assert.DoesNotMatch("<(form-field|display-field|admin-section|page-header)[\\s>]", page);
+            Assert.Equal(9, Regex.Count(page, "<section [^>]*class=\"card mb-4 admin-section\""));
+            Assert.Matches("<input[^>]*aria-describedby=\"Volume-help\"[^>]*id=\"Volume\"|<input[^>]*id=\"Volume\"[^>]*aria-describedby=\"Volume-help\"", page);
+            Assert.Contains("id=\"Volume-help\"", page);
+            Assert.Matches("id=\"Volume\"[^>]*>\\s*<span class=\"input-group-text\">l</span>", page);
+            Assert.Contains("data-section-nav=\"#form\"", page);
+        }
+
+        [Fact]
         public async Task The_admin_downloads_the_label_as_pdf_a_in_the_chosen_language()
         {
             Product product = await AddProductAsync("HTTP-PDF-38", country: "PT");

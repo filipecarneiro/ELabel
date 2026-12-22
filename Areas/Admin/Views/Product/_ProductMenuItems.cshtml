@@ -1,0 +1,23 @@
+@model ELabel.ViewModels.WineProductDetailsDto
+
+@* The actions of a product, shared by the list's menu and the details page. *@
+<li><a class="dropdown-item" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil me-2" aria-hidden="true"></i>Edit</a></li>
+<li><a class="dropdown-item" asp-action="Details" asp-route-id="@Model.Id"><i class="bi bi-card-text me-2" aria-hidden="true"></i>Details</a></li>
+<li><a class="dropdown-item" asp-action="Preview" asp-route-id="@Model.Id" target="_blank" rel="external"><i class="bi bi-eye me-2" aria-hidden="true"></i>Preview</a></li>
+<li>
+    <form method="post" asp-action="Duplicate" asp-route-id="@Model.Id">
+        <button type="submit" class="dropdown-item"><i class="bi bi-copy me-2" aria-hidden="true"></i>Duplicate</button>
+    </form>
+</li>
+<li><hr class="dropdown-divider"></li>
+<li><a class="dropdown-item" asp-action="ChangeImage" asp-route-id="@Model.Id"><i class="bi bi-image me-2" aria-hidden="true"></i>Change image</a></li>
+@if (Model.Images is { Count: > 0 })
+{
+    <li>
+        <form method="post" asp-action="DeleteImage" asp-route-id="@Model.Id" data-confirm="Delete every size of this product's image?">
+            <button type="submit" class="dropdown-item"><i class="bi bi-image-alt me-2" aria-hidden="true"></i>Delete image</button>
+        </form>
+    </li>
+}
+<li><hr class="dropdown-divider"></li>
+<li><a class="dropdown-item text-danger" asp-action="Delete" asp-route-id="@Model.Id"><i class="bi bi-trash me-2" aria-hidden="true"></i>Delete</a></li>

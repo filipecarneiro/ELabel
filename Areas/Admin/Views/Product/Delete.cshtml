@@ -4,18 +4,21 @@
     ViewData["Title"] = "Delete product";
 }
 
-<h1>Delete</h1>
+<page-header title="@(Model.Title ?? Model.Name)" subtitle="Delete product" />
 
-<h3 class="mb-3">Are you sure you want to delete this product?</h3>
-
-<partial name="_DetailsPartial" />
-
-<partial name="_AuditableEntityPartial" />
-
-<div>
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to List</a>
-    </form>
+<div class="alert alert-danger d-flex gap-2" role="alert">
+    <i class="bi bi-exclamation-octagon" aria-hidden="true"></i>
+    <div>The product and its label page are deleted, so QR codes already printed lead nowhere. This cannot be undone.</div>
 </div>
+
+<form asp-action="Delete" class="row g-4">
+    <input type="hidden" asp-for="Id" />
+    <div class="col-lg-8">
+        <partial name="_DetailsPartial" />
+        <partial name="_FormActions" model='new FormActions(Submit: "Delete", BackUrl: Url.Action("Details", new { id = Model.Id })!, BackText: "Cancel", SubmitStyle: "btn-danger", SubmitIcon: "bi-trash")' />
+    </div>
+    <div class="col-lg-4">
+        <partial name="_ImagePartial" />
+        <partial name="_AuditableEntityPartial" />
+    </div>
+</form>

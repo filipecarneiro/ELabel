@@ -1,16 +1,4 @@
 @model Portability
 
-<dl class="row">
-    <dt class="col-sm-2 mb-2">
-        @Html.DisplayNameFor(model => model.ExternalShortUrl)
-    </dt>
-    <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.ExternalShortUrl)
-    </dd>
-    <dt class="col-sm-2 mb-2">
-        @Html.DisplayNameFor(model => model.RedirectUrl)
-    </dt>
-    <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.RedirectUrl)
-    </dd>
-</dl>
+<display-field asp-for="ExternalShortUrl" />
+<display-field asp-for="RedirectUrl" />

@@ -1,61 +1,19 @@
 @model WineInformation
 
-<dl class="row">
-    <dt class="col-sm-2 mb-2">
-        @Html.DisplayNameFor(model => model.Vintage)
-    </dt>
-    <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.Vintage)
-    </dd>
-    <dt class="col-sm-2 mb-2">
-        @Html.DisplayNameFor(model => model.Category)
-    </dt>
-    <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.Category)
-    </dd>
-    <dt class="col-sm-2 mb-2">
-        @Html.DisplayNameFor(model => model.Colour)
-    </dt>
-    <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.Colour)
-    </dd>
-    <dt class="col-sm-2 mb-2">
-        @Html.DisplayNameFor(model => model.SugarContent)
-    </dt>
-    <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.SugarContent)
-    </dd>
-    <dt class="col-sm-2 mb-2">
-        @Html.DisplayNameFor(model => model.Appellation)
-    </dt>
-    <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.Appellation)
-    </dd>
-    <dt class="col-sm-2 mb-2">
-        @Html.DisplayNameFor(model => model.Alcohol)
-    </dt>
-    <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.Alcohol)
-    </dd>
-    <dt class="col-sm-2 mb-2">
-        @Html.DisplayNameFor(model => model.Dealcoholisation)
-    </dt>
-    <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.Dealcoholisation)
-    </dd>
-    @if (Model.Dealcoholisation == Dealcoholisation.PartiallyDealcoholised)
+<display-field asp-for="Category" />
+<display-field asp-for="Colour" />
+<display-field asp-for="Vintage" />
+<display-field asp-for="Alcohol">
+    @if (Model.Alcohol is float alcohol)
     {
-        <dt class="col-sm-2 mb-2">
-            @Html.DisplayNameFor(model => model.GrowingZone)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.GrowingZone)
-        </dd>
-        <dt class="col-sm-2 mb-2">
-            @Html.DisplayNameFor(model => model.ProtectedIndication)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.ProtectedIndication)
-        </dd>
+        @($"{alcohol} % vol.")
     }
-</dl>
+</display-field>
+<display-field asp-for="SugarContent" />
+<display-field asp-for="Appellation" />
+<display-field asp-for="Dealcoholisation" />
+@if (Model.Dealcoholisation == Dealcoholisation.PartiallyDealcoholised)
+{
+    <display-field asp-for="GrowingZone" />
+    <display-field asp-for="ProtectedIndication" />
+}

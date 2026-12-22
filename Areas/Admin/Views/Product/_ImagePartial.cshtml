@@ -1,0 +1,32 @@
+@model ELabel.ViewModels.WineProductDetailsDto
+
+<admin-section id="image" title="Image" layout="Plain">
+    @if (Model.Images is { Count: > 0 })
+    {
+        ImageDto image = Model.Images.SingleOrDefault(i => i.PixelDensity == Image.StandardPixelDensity) ?? Model.Images.First();
+
+        <figure class="figure w-100 text-center mb-0">
+            <img id="image-preview" class="figure-img img-fluid rounded bg-dark p-2" src="@image.Url" width="@image.Width" height="@image.Height" alt="@Model.Name">
+            <figcaption class="figure-caption">
+                <div class="d-inline-flex align-items-center gap-2 my-2">
+                    <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+                    <div class="form-check form-switch m-0">
+                        <input id="checkSwitchImageBackground" class="form-check-input" type="checkbox" role="switch" aria-label="Light background">
+                    </div>
+                    <i class="bi bi-brightness-high-fill" aria-hidden="true"></i>
+                </div>
+                <div class="d-flex flex-wrap justify-content-center gap-2 small">
+                    @foreach (ImageDto size in Model.Images)
+                    {
+                        <a class="link-secondary" href="@size.Url" target="_blank">@size.Width × @size.Height (@size.PixelDensity)</a>
+                    }
+                </div>
+            </figcaption>
+        </figure>
+    }
+    else
+    {
+        <p class="text-body-secondary mb-2">This product has no image.</p>
+    }
+    <a class="btn btn-outline-secondary btn-sm mt-2" asp-action="ChangeImage" asp-route-id="@Model.Id"><i class="bi bi-image" aria-hidden="true"></i> Change image</a>
+</admin-section>

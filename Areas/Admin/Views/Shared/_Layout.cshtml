@@ -16,7 +16,7 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-md bg-body-tertiary">
+        <nav class="navbar navbar-expand-md bg-body-tertiary border-bottom">
             <div class="container">
                 <a class="navbar-brand" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
                     <img src="~/img/icon.svg" alt="Logo" width="30" height="24" class="d-inline-block align-text-top">
@@ -27,12 +27,13 @@
                 </button>
                 <div class="navbar-collapse collapse d-md-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Product" asp-action="Index">Products</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="Admin" asp-controller="Ingredient" asp-action="Index">Ingredients</a>
-                        </li>
+                        @foreach ((string controller, string text) in new[] { ("Product", "Products"), ("Ingredient", "Ingredients") })
+                        {
+                            bool active = string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), controller, StringComparison.OrdinalIgnoreCase);
+                            <li class="nav-item">
+                                <a class="nav-link @(active ? "active" : null)" aria-current="@(active ? "page" : null)" asp-area="Admin" asp-controller="@controller" asp-action="Index">@text</a>
+                            </li>
+                        }
                     </ul>
                     <partial name="~/Areas/Admin/Views/Shared/_LoginPartial.cshtml" />
                 </div>

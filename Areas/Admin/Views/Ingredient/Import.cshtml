@@ -4,55 +4,26 @@
     ViewData["Title"] = "Import";
 }
 
-<h2>Import</h2>
+<page-header title="Import ingredients" />
 
-<h4>Ingredients</h4>
-<hr />
-<div class="row">
-    <div class="col-md-6">
-        <form method="post" enctype="multipart/form-data" asp-action="Import">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            @Html.ValidationMessage("CustomError", new { @class = "text-danger" })
-            <div class="mb-3">
-                <label asp-for="File" class="form-label"></label>
-                <input asp-for="File" class="form-control" accept=".xlsx" aria-describedby="FileHelp" placeholder="elabel-ingredients.xlsx" />
-                <div id="FileHelp" class="form-text">@ViewData.ModelMetadata.Properties.Where(m => m.PropertyName == "File").FirstOrDefault()?.Description</div>
-                <span asp-validation-for="File" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <input type="submit" value="Upload" class="btn btn-primary" />
-            </div>
-        </form>
+<div class="row g-4">
+    <form method="post" enctype="multipart/form-data" asp-action="Import" class="col-lg-7">
+        <partial name="_FormErrors" />
+        <admin-section id="file" title="Excel file">
+            <form-field asp-for="File" input-accept=".xlsx" />
+        </admin-section>
+        <partial name="_FormActions" model='new FormActions(Submit: "Upload", BackUrl: Url.Action("Index")!, SubmitIcon: "bi-upload")' />
+    </form>
+
+    <div class="col-lg-5">
+        <admin-section id="common" title="Common ingredients" layout="Plain">
+            <p>A list of the ingredients common in the wine industry gets you started:</p>
+            <a class="btn btn-outline-secondary btn-sm" href="/elabel-ingredients.xlsx" target="_blank"><i class="bi bi-file-earmark-spreadsheet" aria-hidden="true"></i> elabel-ingredients.xlsx</a>
+        </admin-section>
+        <partial name="_ExcelFormatPartial" />
     </div>
-
-    <div class="col-md-6 col-md-offset-2">
-
-        <div class="p-3 bg-light rounded-3">
-            <h3>Common Ingredients</h3>
-            <p>There's a list of common ingredients in the wine industry available here:</p>
-            <ul>
-                <li><a href="/elabel-ingredients.xlsx" target="_blank">elabel-ingredients.xlsx</a></li>
-            </ul>
-            <p>Use this list to get you started.</p>
-        </div>
-
-        <br/>
-
-        <div class="p-3 bg-light rounded-3">
-            <h3>Excel file</h3>
-            <p>This expects the Excel file to contain a header row with the column names.</p>
-            <p>Objects are read from the first worksheet. If the column names equal the property names (ignoring case) no other configuration is necessary.</p>
-            <p>The format of the Excel file (xlsx or xls) is autodetected.</p>
-        </div>
-
-    </div>
-
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <partial name="_ValidationScriptsPartial" />
 }

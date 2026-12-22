@@ -5,71 +5,30 @@
     ViewData["Name"] = Model.Name;
 }
 
-<h1>Edit</h1>
+<page-header title="@Model.Name" subtitle="Edit ingredient" />
 
-<h4>Ingredient</h4>
-<hr />
-
-<form asp-action="Edit">
-
-    <div class="row">
-        <div class="col-lg-6">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            @Html.ValidationMessage("CustomError", new { @class = "text-danger" })
-
-            <input type="hidden" asp-for="Id" />
-            <input type="hidden" asp-for="Custom" />
-
-            <div class="mb-3">
-                <label asp-for="Name" class="form-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label asp-for="Category" class="form-label"></label>
-                <select asp-for="Category" asp-items="Html.GetIngredientCategorySelectList(Model.Category)" class="form-select"></select>
-                <span asp-validation-for="Category" class="text-danger"></span>
-            </div>
-            <div class="mb-3">
-                <label asp-for="ENumber" class="form-label"></label>
-                <input asp-for="ENumber" class="form-control" />
-                <span asp-validation-for="ENumber" class="text-danger"></span>
-            </div>
-            <div class="mb-3 form-check">
-                <label class="form-check-label">
-                    <input class="form-check-input" asp-for="Allergen" /> @Html.DisplayNameFor(model => model.Allergen)
-                </label>
-            </div>
-        </div>
+<form asp-action="Edit" id="form" class="row g-4">
+    <div class="col-lg-3 sticky-top align-self-start section-nav bg-body py-2">
+        <nav id="section-nav" class="nav nav-pills flex-nowrap flex-lg-column overflow-x-auto small" aria-label="Sections" data-section-nav="#form"></nav>
     </div>
 
-    <div class="row">
-        <div class="col-lg-6">
+    <div class="col-lg-9 col-xl-8">
+        <partial name="_FormErrors" />
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Custom" />
 
-            <h4>Localization</h4>
-            <hr />
+        <admin-section id="ingredient" title="Ingredient">
+            <partial name="_IngredientFields" />
+        </admin-section>
 
+        <admin-section id="localization" title="Localization" description="The name in each language, where the glossary does not give the official one.">
             @Html.EditorFor(model => model.LocalizableStrings)
+        </admin-section>
 
-        </div>
+        <partial name="_FormActions" model='new FormActions(Submit: "Save", BackUrl: Url.Action("Index")!)' />
     </div>
-
-    <div class="row">
-        <div class="col-lg-6">
-            <div class="mb-3">
-                <input type="submit" value="Save" class="btn btn-primary" />
-            </div>
-        </div>
-    </div>
-
 </form>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
-
 @section Scripts {
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+    <partial name="_ValidationScriptsPartial" />
 }

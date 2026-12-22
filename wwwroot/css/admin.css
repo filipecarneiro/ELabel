@@ -31,11 +31,87 @@ a {
     text-decoration: none;
 }
 
-.clickable {
-    cursor: pointer;
-}
-
 /* 24 languages overflow a short window: the menu scrolls. */
 .language-menu {
     max-height: 50vh;
+}
+
+/* Sections scroll under the sticky navigation, not behind it. */
+.admin-section {
+    scroll-margin-top: 4.5rem;
+}
+
+.section-nav {
+    top: 0;
+    z-index: 1010;
+}
+
+/* The pill bar of a narrow screen scrolls sideways without a scrollbar. */
+.section-nav .nav {
+    scrollbar-width: none;
+}
+
+@media (min-width: 992px) {
+    .section-nav {
+        top: 1rem;
+    }
+}
+
+.field-image {
+    max-height: 48px;
+    width: auto;
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+.input-validation-error {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+.form-actions {
+    z-index: 1010;
+}
+
+.qr-code {
+    width: 120px;
+    height: 120px;
+}
+
+/* A table whose rows become stacked cards on a narrow screen; each cell names its column. */
+@media (max-width: 767.98px) {
+    .table-stack thead {
+        display: none;
+    }
+
+    .table-stack tr {
+        display: block;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: var(--bs-border-radius);
+        margin-bottom: 0.75rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .table-stack td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        border: 0;
+        padding: 0.25rem 0;
+    }
+
+    .table-stack td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color);
+    }
+
+    .table-stack td:empty {
+        display: none;
+    }
+}
+
+.text-pre-line {
+    white-space: pre-line;
 }

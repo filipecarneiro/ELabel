@@ -1,0 +1,13 @@
+@model ELabel.ViewModels.FormActions
+
+<div class="form-actions sticky-bottom bg-body border-top py-3 mt-2 d-flex flex-wrap align-items-center gap-2">
+    <button type="submit" class="btn @Model.SubmitStyle"><i class="bi @Model.SubmitIcon" aria-hidden="true"></i> @Model.Submit</button>
+    <a class="btn btn-outline-secondary" href="@Model.BackUrl">@Model.BackText</a>
+    @if (ViewData.ModelState.ErrorCount > 0)
+    {
+        <a class="ms-auto link-danger small" href="#form-errors">
+            <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+            @(ViewData.ModelState.ErrorCount == 1 ? "1 error to fix" : $"{ViewData.ModelState.ErrorCount} errors to fix")
+        </a>
+    }
+</div>

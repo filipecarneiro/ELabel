@@ -5,72 +5,39 @@
     ViewData["Title"] = "Product details";
 }
 
-<h1>Product</h1>
-
-<partial name="_DetailsPartial" />
-
-<div class="mb-3">
-    <h4>QR Code</h4>
-    <hr />
-
-    @Html.DisplayFor(model => model.QrCodeInfo)
-
-</div>
-
-<div class="mb-3">
-    <h4>PDF/A</h4>
-    <hr />
-
+<page-header title="@(Model.Title ?? Model.Name)" subtitle="Product">
+    <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil" aria-hidden="true"></i> Edit</a>
     <div class="dropdown">
-        <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Download PDF/A</button>
-        <ul class="dropdown-menu overflow-auto language-menu">
-            @foreach (System.Globalization.CultureInfo culture in LocalizationOptions.Value.SupportedUICultures!.OrderBy(c => c.NativeName, StringComparer.Create(System.Globalization.CultureInfo.InvariantCulture, true)))
-            {
-                <li><a class="dropdown-item" asp-action="Pdf" asp-route-id="@Model?.Id" asp-route-culture="@culture.Name" lang="@culture.Name">@System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(culture.NativeName)</a></li>
-            }
+        <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">More</button>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <partial name="_ProductMenuItems" />
         </ul>
     </div>
+</page-header>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <partial name="_DetailsPartial" />
+    </div>
+    <div class="col-lg-4">
+        <partial name="_ImagePartial" />
+
+        <admin-section id="qr-code" title="QR code" layout="Plain">
+            @Html.DisplayFor(model => model.QrCodeInfo)
+        </admin-section>
+
+        <admin-section id="pdf" title="PDF/A" description="The label as an A4 PDF/A-2U, for filing with a certification body." layout="Plain">
+            <div class="dropdown">
+                <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Download PDF/A</button>
+                <ul class="dropdown-menu overflow-auto language-menu">
+                    @foreach (System.Globalization.CultureInfo culture in LocalizationOptions.Value.SupportedUICultures!.OrderBy(c => c.NativeName, StringComparer.Create(System.Globalization.CultureInfo.InvariantCulture, true)))
+                    {
+                        <li><a class="dropdown-item" asp-action="Pdf" asp-route-id="@Model.Id" asp-route-culture="@culture.Name" lang="@culture.Name">@System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(culture.NativeName)</a></li>
+                    }
+                </ul>
+            </div>
+        </admin-section>
+
+        <partial name="_AuditableEntityPartial" />
+    </div>
 </div>
-
-<partial name="_AuditableEntityPartial" />
-
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    @if (Model != null && Model.Images != null && Model.Images.Count > 0)
-    {
-        <form class="d-inline" method="post" asp-action="DeleteImage" asp-route-id="@Model?.Id" data-confirm="Delete every size of this product's image?">
-            <button type="submit" class="btn btn-link p-0 align-baseline text-decoration-none">Delete image</button>
-        </form> <span>|</span>
-    }
-    <a asp-action="ChangeImage" asp-route-id="@Model?.Id">Change image</a> |
-    <a asp-action="Delete" asp-route-id="@Model?.Id">Delete</a> |
-    <form class="d-inline" method="post" asp-action="Duplicate" asp-route-id="@Model?.Id">
-        <button type="submit" class="btn btn-link p-0 align-baseline text-decoration-none">Duplicate</button>
-    </form> |
-    <a asp-action="Index">Back to List</a>
-</div>
-
-@section Scripts {
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            var imgElement = document.getElementById('image-preview');
-            var checkSwitchImageBackground = document.getElementById('checkSwitchImageBackground');
-
-            // Products without an image have no preview and no switch.
-            if (!imgElement || !checkSwitchImageBackground) {
-                return;
-            }
-
-            checkSwitchImageBackground.addEventListener('click', function () {
-                if (checkSwitchImageBackground.checked) {
-                    imgElement.classList.remove('bg-dark');
-                    imgElement.classList.add('bg-light');
-                }
-                else {
-                    imgElement.classList.remove('bg-light');
-                    imgElement.classList.add('bg-dark');
-                }
-            });
-        });
-    </script>
-}
