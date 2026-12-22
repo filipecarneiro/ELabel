@@ -1,8 +1,8 @@
 @model ELabel.Models.IAuditableEntity
 
 <admin-section id="audit" title="Audit" layout="List">
-    <display-field asp-for="CreatedOn">@Html.DisplayFor(model => model.CreatedOnToLocalTime)</display-field>
+    <display-field asp-for="CreatedOn"><local-time value="@Model.CreatedOn" /></display-field>
     <display-field asp-for="CreatedBy" />
-    <display-field asp-for="UpdatedOn">@Html.DisplayFor(model => model.UpdatedOnToLocalTime)</display-field>
+    <display-field asp-for="UpdatedOn"><local-time value="@Model.UpdatedOn" /></display-field>
     <display-field asp-for="UpdatedBy" />
 </admin-section>

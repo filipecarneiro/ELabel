@@ -224,3 +224,20 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
 document.querySelectorAll('.toast').forEach(function (toast) {
     bootstrap.Toast.getOrCreateInstance(toast).show();
 });
+
+// The server knows only its own time zone, so a moment stored in UTC is written in the visitor's here.
+(function () {
+    var format = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+
+    document.querySelectorAll('time[data-local-time]').forEach(function (time) {
+        var moment = new Date(time.getAttribute('datetime'));
+
+        if (isNaN(moment)) {
+            console.error('Not a moment:', time.getAttribute('datetime'));
+            return;
+        }
+
+        time.title = time.textContent;
+        time.textContent = format.format(moment);
+    });
+})();

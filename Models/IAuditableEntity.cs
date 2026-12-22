@@ -16,21 +16,5 @@ namespace ELabel.Models
 
         [Display(Name = "Updated by")]
         string UpdatedBy { get; set; }
-
-        DateTime CreatedOnToLocalTime
-        {
-            get
-            {
-                return CreatedOn.ToLocalTime();
-            }
-        }
-
-        DateTime UpdatedOnToLocalTime
-        {
-            get
-            {
-                return UpdatedOn.ToLocalTime();
-            }
-        }
     }
 }

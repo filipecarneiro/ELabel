@@ -287,6 +287,8 @@ namespace ELabel.IntegrationTests
             Assert.Contains("id=\"dashboard-counts\"", dashboard);
             Assert.Matches($"href=\"/Admin/Product/Details/{product.Id}\">{Regex.Escape(product.Name)}</a>\\s*<span class=\"badge text-bg-primary rounded-pill\"", dashboard);
             Assert.Contains($"href=\"/Admin/Product/Edit/{product.Id}#nutrition\">No energy</a>", dashboard);
+            Assert.Matches("<time datetime=\"\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z\" data-local-time", dashboard);
+            Assert.DoesNotContain(" by integration-test", dashboard);
 
             using IServiceScope scope = _factory.Services.CreateScope();
             ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();

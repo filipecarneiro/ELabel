@@ -108,7 +108,7 @@
                     {
                         <li class="list-group-item">
                             <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id">@product.Name</a>
-                            <div class="small text-body-secondary"><time datetime="@DateTime.SpecifyKind(product.UpdatedOn, DateTimeKind.Utc).ToString("o")">@product.UpdatedOn.ToString("d MMM yyyy, HH:mm") UTC</time> by @product.UpdatedBy</div>
+                            <div class="small text-body-secondary"><local-time value="@product.UpdatedOn" /></div>
                         </li>
                     }
                 </ul>
