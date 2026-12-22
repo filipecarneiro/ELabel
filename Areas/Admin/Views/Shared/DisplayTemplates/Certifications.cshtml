@@ -1,0 +1,11 @@
+@model Certifications
+@{
+    (bool Shown, string Property, string Src)[] signs =
+    [
+        (Model.Organic, nameof(Certifications.Organic), "~/img/certification-organic.svg"),
+        (Model.Vegetarian, nameof(Certifications.Vegetarian), "~/img/certification-v-label-vegetarian.svg"),
+        (Model.Vegan, nameof(Certifications.Vegan), "~/img/certification-v-label-vegan.svg"),
+    ];
+}
+
+<partial name="_Signs" model="signs.Where(s => s.Shown).Select(s => (s.Src, ViewData.ModelMetadata.Properties.Single(p => p.PropertyName == s.Property).GetDisplayName()))" />

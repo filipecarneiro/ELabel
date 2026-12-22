@@ -1,0 +1,11 @@
+@model IEnumerable<(string Src, string Text)>
+
+<ul class="list-unstyled d-flex flex-wrap gap-4 mb-0">
+    @foreach ((string src, string text) in Model)
+    {
+        <li class="sign-tile text-center">
+            <img src="@Url.Content(src)" height="56" alt="" loading="lazy">
+            <div class="small mt-2">@text</div>
+        </li>
+    }
+</ul>

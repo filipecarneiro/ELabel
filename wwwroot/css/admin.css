@@ -131,3 +131,12 @@ a {
     font-weight: 400;
     color: var(--bs-secondary-color);
 }
+
+.sign-tile {
+    width: 8.5rem;
+}
+
+.sign-tile img {
+    max-width: 100%;
+    object-fit: contain;
+}

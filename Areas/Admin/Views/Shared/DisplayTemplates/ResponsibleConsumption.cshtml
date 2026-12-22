@@ -1,0 +1,11 @@
+@model ResponsibleConsumption
+@{
+    (bool Shown, string Property, string Src)[] signs =
+    [
+        (Model.WarningDrinkingDuringPregnancy, nameof(ResponsibleConsumption.WarningDrinkingDuringPregnancy), "~/img/warning-drinking-during-pregnancy.svg"),
+        (Model.WarningDrinkingBelowLegalAge, nameof(ResponsibleConsumption.WarningDrinkingBelowLegalAge), "~/img/warning-drinking-below-legal-age.svg"),
+        (Model.WarningDrinkingWhenDriving, nameof(ResponsibleConsumption.WarningDrinkingWhenDriving), "~/img/warning-drinking-when-driving.svg"),
+    ];
+}
+
+<partial name="_Signs" model="signs.Where(s => s.Shown).Select(s => (s.Src, ViewData.ModelMetadata.Properties.Single(p => p.PropertyName == s.Property).GetDisplayName()))" />
