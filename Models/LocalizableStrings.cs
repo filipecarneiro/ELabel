@@ -138,6 +138,9 @@ namespace ELabel.Models
                     property => property.GetMethod!.CreateDelegate<Func<LocalizableStrings, string?>>(),
                     StringComparer.Ordinal);
 
+        /// <summary>The ISO 639-1 codes of the 24 official languages, one per translation.</summary>
+        public static IReadOnlyCollection<string> LanguageCodes() => TranslationsByLanguage.Keys;
+
         public string? GetLocalized(string isoLanguageCode)
         {
             return TranslationsByLanguage.TryGetValue(isoLanguageCode, out Func<LocalizableStrings, string?>? translation) ? translation(this) : null;

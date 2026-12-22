@@ -1,3 +1,4 @@
+using ELabel.Data;
 using ELabel.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,18 +10,16 @@ namespace ELabel.Areas.Admin.Controllers
     [Authorize()]
     public class DashboardController : Controller
     {
-        private readonly ILogger<DashboardController> _logger;
+        private readonly DashboardReader _dashboardReader;
 
-        public DashboardController(ILogger<DashboardController> logger)
+        public DashboardController(DashboardReader dashboardReader)
         {
-            _logger = logger;
+            _dashboardReader = dashboardReader;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            //return View(); TODO: Admin Dashboard
-
-            return RedirectToAction("Index", "Product");
+            return View(await _dashboardReader.ReadAsync(DateOnly.FromDateTime(DateTime.UtcNow), HttpContext.RequestAborted));
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

@@ -1,23 +1,118 @@
+@using ELabel.Areas.Admin.Components
+@model ELabel.ViewModels.DashboardDto
 @{
-    ViewData["Title"] = "Admin Dashboard";
+    ViewData["Title"] = "Dashboard";
+
+    (string Text, string Action, string? Fragment) GapLink(LabelGap gap) => gap switch
+    {
+        LabelGap.NoEnergy => ("No energy", "Edit", "nutrition"),
+        LabelGap.NoIngredients => ("No ingredients", "Edit", "ingredients"),
+        LabelGap.NoImage => ("No image", "ChangeImage", null),
+        LabelGap.NoEan => ("No EAN", "Edit", "logistics"),
+        _ => ("", "Edit", null),
+    };
 }
 
-<page-header title="Welcome" subtitle="Manage the electronic labels of your wines." />
+<page-header title="Dashboard" subtitle="Manage the electronic labels of your wines." />
 
-<div class="row g-4">
-    @foreach ((string controller, string icon, string title, string text) in new[]
+<component type="typeof(GetStarted)" render-mode="ServerPrerendered" />
+
+<div class="row row-cols-2 row-cols-lg-4 g-3 mb-4" id="dashboard-counts">
+    @foreach ((string title, int count, string icon, string href) in new[]
     {
-        ("Product", "bi-box-seam", "Products", "Create the products, fill in their particulars and download their QR codes and PDF labels."),
-        ("Ingredient", "bi-list-ul", "Ingredients", "Keep the ingredients your products list, with their category, E number and translations."),
+        ("Products", Model.Products, "bi-box-seam", Url.Action("Index", "Product")!),
+        ("Ingredients", Model.Ingredients, "bi-list-ul", Url.Action("Index", "Ingredient")!),
+        ("Labels to complete", Model.Incomplete.Count, "bi-exclamation-circle", "#incomplete"),
+        ($"Visits, last {Model.RecentDays} days", Model.RecentVisits, "bi-qr-code-scan", "#visits"),
     })
     {
-        <div class="col-md-6">
-            <a class="card h-100 text-reset shadow-sm" asp-controller="@controller" asp-action="Index">
+        <div class="col">
+            <a class="card h-100 text-reset shadow-sm" href="@href">
                 <div class="card-body">
-                    <h2 class="h5"><i class="bi @icon me-2" aria-hidden="true"></i>@title</h2>
-                    <p class="card-text text-body-secondary mb-0">@text</p>
+                    <p class="text-body-secondary small mb-1"><i class="bi @icon me-1" aria-hidden="true"></i>@title</p>
+                    <p class="h3 mb-0">@count.ToString("N0")</p>
                 </div>
             </a>
         </div>
     }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <section class="card shadow-sm h-100" id="incomplete" aria-labelledby="incomplete-title">
+            <div class="card-header bg-transparent"><h2 class="h5 mb-0" id="incomplete-title">Labels to complete</h2></div>
+            @if (Model.Incomplete.Count == 0)
+            {
+                <div class="card-body text-body-secondary">Every label has its energy, ingredients, translations, image and EAN.</div>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (IncompleteLabel label in Model.Incomplete)
+                    {
+                        <li class="list-group-item">
+                            <a class="fw-semibold" asp-controller="Product" asp-action="Edit" asp-route-id="@label.Id">@label.Name</a>
+                            <div class="d-flex flex-wrap gap-1 mt-1">
+                                @foreach (LabelGap gap in label.Gaps.Where(g => g != LabelGap.MissingTranslations))
+                                {
+                                    (string text, string action, string? fragment) = GapLink(gap);
+                                    <a class="badge rounded-pill text-bg-warning" href="@Url.Action(action, "Product", new { id = label.Id }, null, null, fragment)">@text</a>
+                                }
+                                @foreach (UntranslatedIngredient ingredient in label.Untranslated)
+                                {
+                                    <a class="badge rounded-pill text-bg-light border" asp-controller="Ingredient" asp-action="Edit" asp-route-id="@ingredient.Id" asp-fragment="localization" title="@string.Join(", ", ingredient.Languages)">@ingredient.Name: @ingredient.Languages.Count of @LocalizableStrings.LanguageCodes().Count languages missing</a>
+                                }
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    </div>
+
+    <div class="col-lg-5 d-flex flex-column gap-4">
+        <section class="card shadow-sm" id="visits" aria-labelledby="visits-title">
+            <div class="card-header bg-transparent d-flex justify-content-between align-items-baseline">
+                <h2 class="h5 mb-0" id="visits-title">Most visited labels</h2>
+                <span class="small text-body-secondary">@Model.TotalVisits.ToString("N0") in all</span>
+            </div>
+            @if (Model.MostVisited.Count == 0)
+            {
+                <div class="card-body text-body-secondary">No visits in the last @Model.RecentDays days.</div>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (VisitedLabel label in Model.MostVisited)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+                            <a asp-controller="Product" asp-action="Details" asp-route-id="@label.Id">@label.Name</a>
+                            <span class="badge text-bg-primary rounded-pill" title="@label.Total.ToString("N0") in all">@label.Recent.ToString("N0")</span>
+                        </li>
+                    }
+                </ul>
+            }
+            <div class="card-footer bg-transparent small text-body-secondary">Counted per day, without addresses or cookies. Crawlers, link previews and signed-in users are left out.</div>
+        </section>
+
+        <section class="card shadow-sm" id="recent" aria-labelledby="recent-title">
+            <div class="card-header bg-transparent"><h2 class="h5 mb-0" id="recent-title">Recently changed</h2></div>
+            @if (Model.RecentlyChanged.Count == 0)
+            {
+                <div class="card-body text-body-secondary">No products yet.</div>
+            }
+            else
+            {
+                <ul class="list-group list-group-flush">
+                    @foreach (RecentProduct product in Model.RecentlyChanged)
+                    {
+                        <li class="list-group-item">
+                            <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id">@product.Name</a>
+                            <div class="small text-body-secondary"><time datetime="@DateTime.SpecifyKind(product.UpdatedOn, DateTimeKind.Utc).ToString("o")">@product.UpdatedOn.ToString("d MMM yyyy, HH:mm") UTC</time> by @product.UpdatedBy</div>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    </div>
 </div>

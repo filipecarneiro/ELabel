@@ -55,6 +55,7 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IBaseUrlProvider, RequestBaseUrlProvider>();
 builder.Services.AddScoped<ELabel.Labels.LabelReader>();
 builder.Services.AddScoped<ELabel.Labels.LabelPdf>();
+builder.Services.AddScoped<ELabel.Data.DashboardReader>();
 
 builder.Services.AddRazorPages(IdentitySetup.RequireSignedInUser);
 

@@ -272,6 +272,28 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
+        public async Task A_visit_to_the_label_shows_on_the_dashboard_and_the_admin_lands_there()
+        {
+            Product product = await AddProductAsync("HTTP-VISIT-45");
+            HttpRequestMessage visit = new(HttpMethod.Get, "/l/HTTP-VISIT-45");
+            visit.Headers.UserAgent.ParseAdd("Mozilla/5.0 (Linux; Android 15) Mobile Safari/537.36");
+
+            Assert.Equal(HttpStatusCode.OK, (await NewClient().SendAsync(visit, Token)).StatusCode);
+            HttpClient client = NewClient();
+            HttpResponseMessage login = await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+            Assert.Equal("/Admin/", login.Headers.Location!.OriginalString);
+            string dashboard = await client.GetStringAsync("/Admin/", Token);
+
+            Assert.Contains("id=\"dashboard-counts\"", dashboard);
+            Assert.Matches($"href=\"/Admin/Product/Details/{product.Id}\">{Regex.Escape(product.Name)}</a>\\s*<span class=\"badge text-bg-primary rounded-pill\"", dashboard);
+            Assert.Contains($"href=\"/Admin/Product/Edit/{product.Id}#nutrition\">No energy</a>", dashboard);
+
+            using IServiceScope scope = _factory.Services.CreateScope();
+            ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+            Assert.True(await context.LabelVisit.AnyAsync(v => v.ProductId == product.Id && v.Count > 0, Token));
+        }
+
+        [Fact]
         public async Task The_theme_and_language_controls_are_named_in_the_label_language()
         {
             await AddProductAsync("HTTP-CONTROLS-41");

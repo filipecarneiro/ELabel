@@ -88,6 +88,22 @@ namespace ELabel.Data.Migrations
                     b.ToTable("Ingredient");
                 });
 
+            modelBuilder.Entity("ELabel.Models.LabelVisit", b =>
+                {
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("int");
+
+                    b.HasKey("ProductId", "Day");
+
+                    b.ToTable("LabelVisit");
+                });
+
             modelBuilder.Entity("ELabel.Models.Product", b =>
                 {
                     b.Property<Guid>("Id")
@@ -460,6 +476,17 @@ namespace ELabel.Data.Migrations
 
                     b.Navigation("LocalizableStrings")
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ELabel.Models.LabelVisit", b =>
+                {
+                    b.HasOne("ELabel.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("ELabel.Models.Product", b =>

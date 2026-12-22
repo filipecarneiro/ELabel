@@ -21,6 +21,8 @@ namespace ELabel.Data
 
         public DbSet<ProductIngredient> ProductIngredient { get; set; }
 
+        public DbSet<LabelVisit> LabelVisit { get; set; }
+
         public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         {
             ApplyAuditing();
@@ -82,6 +84,11 @@ namespace ELabel.Data
                 {
                     builder.HasIndex(logistics => logistics.Sku).IsUnique();
                 });
+
+            modelBuilder.Entity<LabelVisit>()
+                .HasOne(visit => visit.Product)
+                .WithMany()
+                .OnDelete(DeleteBehavior.Cascade);
 
             modelBuilder.Entity<Ingredient>().OwnsOne(
                 ingredient => ingredient.LocalizableStrings, builder =>
