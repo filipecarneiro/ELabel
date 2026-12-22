@@ -528,6 +528,11 @@ namespace ELabel.Data.Migrations
                                 .HasColumnType("nvarchar(100)")
                                 .HasColumnName("FBOAddress");
 
+                            b1.Property<string>("Contact")
+                                .HasMaxLength(100)
+                                .HasColumnType("nvarchar(100)")
+                                .HasColumnName("FBOContact");
+
                             b1.Property<string>("Name")
                                 .HasMaxLength(100)
                                 .HasColumnType("nvarchar(100)")
@@ -630,6 +635,42 @@ namespace ELabel.Data.Migrations
 
                             b1.Navigation("Energy")
                                 .IsRequired();
+                        });
+
+                    b.OwnsOne("ELabel.Models.PackagingOperator", "PackagingOperator", b1 =>
+                        {
+                            b1.Property<Guid>("ProductId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<string>("Address")
+                                .HasMaxLength(200)
+                                .HasColumnType("nvarchar(200)")
+                                .HasColumnName("PackagingOperatorAddress");
+
+                            b1.Property<string>("Contact")
+                                .HasMaxLength(100)
+                                .HasColumnType("nvarchar(100)")
+                                .HasColumnName("PackagingOperatorContact");
+
+                            b1.Property<string>("Name")
+                                .HasMaxLength(100)
+                                .HasColumnType("nvarchar(100)")
+                                .HasColumnName("PackagingOperatorName");
+
+                            b1.Property<int>("Role")
+                                .HasColumnType("int")
+                                .HasColumnName("PackagingOperatorRole");
+
+                            b1.Property<bool>("SameAsOperator")
+                                .HasColumnType("bit")
+                                .HasColumnName("PackagingOperatorSameAsFBO");
+
+                            b1.HasKey("ProductId");
+
+                            b1.ToTable("Product");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ProductId");
                         });
 
                     b.OwnsOne("ELabel.Models.Portability", "Portability", b1 =>
@@ -737,6 +778,9 @@ namespace ELabel.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("NutritionInformation")
+                        .IsRequired();
+
+                    b.Navigation("PackagingOperator")
                         .IsRequired();
 
                     b.Navigation("Portability")

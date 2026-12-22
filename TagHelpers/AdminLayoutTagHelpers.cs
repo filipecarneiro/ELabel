@@ -72,7 +72,7 @@ namespace ELabel.TagHelpers
             {
                 TagBuilder text = new("p");
                 text.AddCssClass("small text-body-secondary mb-0 mt-1");
-                text.InnerHtml.Append(description);
+                text.InnerHtml.AppendHtml(LegalCitations.Link(description));
                 header.InnerHtml.AppendHtml(text);
             }
 

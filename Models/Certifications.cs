@@ -7,6 +7,7 @@ namespace ELabel.Models
     // Sustainability & other certifications (Certifications, Sustainability message)
 
     [Owned]
+    [Display(Description = "Organic only for a wine certified under Regulation (EU) 2018/848, whose bottle must also carry the indications of Article 32 of Regulation (EU) 2018/848, such as the code of the control body. Vegetarian and vegan are private V-Label certifications that no EU act defines.")]
     public class Certifications
     {
         [Display(Name = "Organic", Description = "Certified organic based on EU-Guidelines")]

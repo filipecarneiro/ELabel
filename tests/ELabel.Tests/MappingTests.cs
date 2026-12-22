@@ -161,6 +161,7 @@ namespace ELabel.Tests
                 ResponsibleConsumption = new ResponsibleConsumption(),
                 Certifications = new Certifications(),
                 FoodBusinessOperator = new FoodBusinessOperator { Name = "Producer" },
+                PackagingOperator = new PackagingOperator(),
                 Logistics = new Logistics { Sku = "0849-25", Ean = 5601234560849 },
                 Portability = new Portability { RedirectUrl = "https://example.test/alvarinho" }
             };

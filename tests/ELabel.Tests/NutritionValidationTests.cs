@@ -86,6 +86,7 @@ namespace ELabel.Tests
                 ResponsibleConsumption = product.ResponsibleConsumption,
                 Certifications = product.Certifications,
                 FoodBusinessOperator = product.FoodBusinessOperator,
+                PackagingOperator = product.PackagingOperator,
                 Logistics = product.Logistics,
                 Portability = product.Portability,
                 CreatedOn = product.CreatedOn,

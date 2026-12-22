@@ -1,0 +1,35 @@
+{
+  "source": "Regulation (EU) 2025/40, Article 3(1), points (13) and (17), OJ L, 2025/40, 22.1.2025",
+  "read": "2026-12-22 on eur-lex.europa.eu (ELI /eli/reg/2025/40/oj/{language}): the term each point defines, without its quotation marks; 'nominative' holds the nominative singular where the definition puts the term in another case (the Czech instrumental, the Finnish adessive). The Lithuanian and Swedish texts put no quotes around the term; the Portuguese capitalises it; the Lithuanian point (13) defines 'fizinis gamintojas'",
+  "terms": ["manufacturer", "importer"],
+  "defined": {
+    "bg": ["произвеждащ оператор", "вносител"],
+    "es": ["fabricante", "importador"],
+    "cs": ["výrobcem", "dovozcem"],
+    "da": ["fabrikant", "importør"],
+    "de": ["Erzeuger", "Importeur"],
+    "et": ["valmistaja", "importija"],
+    "el": ["κατασκευαστής", "εισαγωγέας"],
+    "en": ["manufacturer", "importer"],
+    "fr": ["fabricant", "importateur"],
+    "ga": ["monaróir", "allmhaireoir"],
+    "hr": ["izrađivač", "uvoznik"],
+    "it": ["fabbricante", "importatore"],
+    "lv": ["izgatavotājs", "importētājs"],
+    "lt": ["fizinis gamintojas", "importuotojas"],
+    "hu": ["előállító", "importőr"],
+    "mt": ["manifattur", "importatur"],
+    "nl": ["fabrikant", "importeur"],
+    "pl": ["wytwórca", "importer"],
+    "pt": ["Fabricante", "Importador"],
+    "ro": ["fabricant", "importator"],
+    "sk": ["zhotoviteľ", "dovozca"],
+    "sl": ["izdelovalec", "uvoznik"],
+    "fi": ["valmistajalla", "maahantuojalla"],
+    "sv": ["tillverkare", "importör"]
+  },
+  "nominative": {
+    "cs": ["výrobce", "dovozce"],
+    "fi": ["valmistaja", "maahantuoja"]
+  }
+}

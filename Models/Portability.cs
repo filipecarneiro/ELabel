@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace ELabel.Models
 {
     [Owned]
-    [Display(Name = "Portability")]
+    [Display(Name = "Portability", Description = "Keeps QR codes already printed working, through their external short link or by sending this e-label to another site. Wherever it is hosted, Article 119(4) and (5) of Regulation (EU) No 1308/2013 forbid tracking visitors or showing sales content beside the ingredients and nutrition declaration.")]
     public class Portability
     {
         [Column("ExternalShortUrl")]

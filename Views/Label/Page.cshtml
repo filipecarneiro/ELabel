@@ -1,6 +1,7 @@
 @model ELabel.ViewModels.LabelDto
 @using System.Globalization
 @using ELabel.Localization
+@using ELabel.Labels
 @inject IHtmlLocalizer<SharedResource> Localizer
 @inject IGlossary Glossary
 @inject ICountryNames CountryNames
@@ -148,33 +149,11 @@
     </div>
 }
 
-@if (Model.FoodBusinessOperator is not null)
+@foreach (LabelContact contact in LabelOperators.Blocks(Model, Glossary, CultureInfo.CurrentCulture.TwoLetterISOLanguageName))
 {
     <div class="pb-3">
         <div class="text-center text-body-secondary">
-
-            @if (OperatorTerms.GlossaryTerm(Model.FoodBusinessOperator.Type) is string indication)
-            {
-                <h2 class="fs-4 first-letter-upper">@Glossary.GetOfficial(indication, CultureInfo.CurrentCulture.TwoLetterISOLanguageName)</h2>
-            }
-
-            <p>
-                @if (!String.IsNullOrWhiteSpace(Model.FoodBusinessOperator.Name))
-                {
-                    <span>@Model.FoodBusinessOperator.Name</span>
-                    <br>
-                }
-                @if (!String.IsNullOrWhiteSpace(Model.FoodBusinessOperator.Address))
-                {
-                    <span>@Model.FoodBusinessOperator.Address</span>
-                    <br>
-                }
-            </p>
-            @if (!String.IsNullOrWhiteSpace(Model.FoodBusinessOperator.AdditionalInfo))
-            {
-                <pre>@Model.FoodBusinessOperator.AdditionalInfo</pre>
-            }
-
+            <partial name="_OperatorContact" model="contact" />
         </div>
     </div>
 }

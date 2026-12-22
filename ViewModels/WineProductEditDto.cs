@@ -36,9 +36,10 @@ namespace ELabel.ViewModels
          * Ingredients
          */
 
+        [Display(Description = "The list of ingredients of Article 119(1)(i) of Regulation (EU) No 1308/2013. It may be given on the e-label alone, but the allergens, after the word contains, must also be on the bottle (Article 119(5) of Regulation (EU) No 1308/2013).")]
         public List<ProductIngredientDto> ProductIngredients { get; } = new();
 
-        [Display(Name = "Packaging gases", Description = "Select an option for botteling atmosphere.")]
+        [Display(Name = "Packaging gases", Description = "The particular of Article 48a(6) of Delegated Regulation (EU) 2019/33 for gases used in packaging, such as bottled in a protective atmosphere.")]
         [EnumDataType(typeof(PackagingGases))]
         public required PackagingGases PackagingGases { get; set; }
 
@@ -53,6 +54,8 @@ namespace ELabel.ViewModels
         public required Certifications Certifications { get; set; } = new();
 
         public required FoodBusinessOperator FoodBusinessOperator { get; set; } = new();
+
+        public required PackagingOperator PackagingOperator { get; set; } = new();
 
         public required Logistics Logistics { get; set; } = new();
 

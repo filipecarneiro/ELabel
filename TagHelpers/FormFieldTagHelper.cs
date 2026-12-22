@@ -214,14 +214,15 @@ namespace ELabel.TagHelpers
 
         private TagBuilder PopoverButton(ModelExpression expression)
         {
-            // An anchor with tabindex, as Bootstrap advises, so the focus trigger closes the popover on the next click anywhere.
+            // admin.js opens it on click and closes it on a click outside, so the links inside it can be followed.
             TagBuilder button = new("a");
             button.AddCssClass("link-secondary lh-1 field-help");
             button.Attributes["role"] = "button";
             button.Attributes["tabindex"] = "0";
             button.Attributes["data-bs-toggle"] = "popover";
-            button.Attributes["data-bs-trigger"] = "focus";
-            button.Attributes["data-bs-content"] = Description;
+            button.Attributes["data-bs-trigger"] = "click";
+            button.Attributes["data-bs-html"] = "true";
+            button.Attributes["data-bs-content"] = LegalCitations.LinkToString(Description!);
             button.Attributes["aria-label"] = $"About {expression.Metadata.GetDisplayName()}";
             button.InnerHtml.AppendHtml("<i class=\"bi bi-info-circle\" aria-hidden=\"true\"></i>");
             return button;
@@ -235,7 +236,7 @@ namespace ELabel.TagHelpers
             TagBuilder help = new(popover ? "span" : "div");
             help.AddCssClass(popover ? "visually-hidden" : "form-text mt-1");
             help.Attributes["id"] = HelpId;
-            help.InnerHtml.Append(Description);
+            help.InnerHtml.AppendHtml(LegalCitations.Link(Description));
             return help;
         }
 

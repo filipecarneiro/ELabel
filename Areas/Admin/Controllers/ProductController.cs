@@ -277,7 +277,7 @@ namespace ELabel.Areas.Admin.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(Guid id, [Bind("Id,Name,Brand,Volume,Weight,Kind,WineInformation,ProductIngredients,PackagingGases,NutritionInformation,ResponsibleConsumption,Certifications,FoodBusinessOperator,Logistics,Portability")] WineProductEditDto wineProductEditDto)
+        public async Task<IActionResult> Edit(Guid id, [Bind("Id,Name,Brand,Volume,Weight,Kind,WineInformation,ProductIngredients,PackagingGases,NutritionInformation,ResponsibleConsumption,Certifications,FoodBusinessOperator,PackagingOperator,Logistics,Portability")] WineProductEditDto wineProductEditDto)
         {
             if (id != wineProductEditDto.Id)
             {
@@ -303,6 +303,11 @@ namespace ELabel.Areas.Admin.Controllers
             if (await _context.IsSkuInUseAsync(wineProductEditDto.Logistics.Sku, id))
             {
                 ModelState.AddModelError("Logistics.Sku", $"SKU '{wineProductEditDto.Logistics.Sku}' is already used by another product. Each label needs its own SKU (for example, add the vintage: 0849-25).");
+            }
+
+            if (wineProductEditDto.PackagingOperator.SameAsOperatorError(wineProductEditDto.FoodBusinessOperator) is string sameAsOperatorError)
+            {
+                ModelState.AddModelError("FoodBusinessOperator.Address", sameAsOperatorError);
             }
 
             if (FindRepeatedIngredientIds(wineProductEditDto.ProductIngredients).Count > 0)
@@ -522,8 +527,11 @@ namespace ELabel.Areas.Admin.Controllers
                 if (product.Volume != null && !volumeRange.IsValid(product.Volume))
                     results.Add(new ValidationResult(Product.VolumeRangeMessage));
 
-                foreach (object part in new object?[] { product.WineInformation, product.NutritionInformation, product.NutritionInformation?.Energy, product.Logistics, product.FoodBusinessOperator, product.Portability }.OfType<object>())
+                foreach (object part in new object?[] { product.WineInformation, product.NutritionInformation, product.NutritionInformation?.Energy, product.Logistics, product.FoodBusinessOperator, product.PackagingOperator, product.Portability }.OfType<object>())
                     Validator.TryValidateObject(part, new ValidationContext(part), results, validateAllProperties: true);
+
+                if (product.PackagingOperator.SameAsOperatorError(product.FoodBusinessOperator) is string sameAsOperatorError)
+                    results.Add(new ValidationResult(sameAsOperatorError));
 
                 errors.AddRange(results.Select(result => $"Row {row} ('{product.Name}'): {result.ErrorMessage}"));
             }

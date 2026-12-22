@@ -6,6 +6,7 @@ using System.Globalization;
 namespace ELabel.Models
 {
     [Owned]
+    [Display(Description = "Compulsory particulars of Article 119(1) of Regulation (EU) No 1308/2013 (category, PDO or PGI, actual alcoholic strength, sugar content of sparkling wines) and optional ones of Article 120 of Regulation (EU) No 1308/2013, such as the vintage. They stay compulsory on the bottle; the e-label repeats them.")]
     public class WineInformation : IValidatableObject
     {
         [Column("WineVintage")]
@@ -25,7 +26,7 @@ namespace ELabel.Models
         public WineColour? Colour { get; set; }
 
         [Column("WineSugarContent")]
-        [Display(Name = "Sugar content", Description = "Sugar content of the wine product, according to EU Regulation No 2019/33, ANNEX III.")]
+        [Display(Name = "Sugar content", Description = "Term of Annex III of Delegated Regulation (EU) 2019/33: compulsory for sparkling wines, optional for the others.")]
         [EnumDataType(typeof(WineSugarContent))]
         public WineSugarContent? SugarContent { get; set; }
 

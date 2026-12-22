@@ -81,8 +81,8 @@ Commission Delegated Regulations:
 ### Packaging and packaging waste
 
 - [EU 2025/40](https://eur-lex.europa.eu/eli/reg/2025/40/oj/eng) on packaging and packaging waste (**PPWR**), applicable since 12 August 2026 and repealing Directive 94/62/EC:
-	- Article 15(6): the packaging manufacturer's name, registered trade name or trademark, postal address and, where available, electronic contact, shown on the packaging or through a QR code or another data carrier
-	- Article 12: harmonised material composition (sorting) label, mandatory from 12 August 2028 at the earliest, once the Commission adopts the implementing acts on label formats and digital marking
+	- Articles 15(6) and 18(3): the manufacturer's (or importer's) name, registered trade name or trademark, a single postal address and, where available, an electronic contact, shown on the packaging or through a QR code or another data carrier. The e-label shows them in their own block, headed by the term Article 3(1), point (13) or (17), defines in each language, apart from the food business operator as Article 15(7) requires; the product form can reuse the operator's details when both are the same company
+	- Article 12: harmonised material composition (sorting) label, printed on the packaging from 12 August 2028 or 24 months after the implementing act, whichever is later. The act, due by 12 August 2026, is not adopted yet, so ELabel does not model it; national sorting labels such as Italy's must give way to it
 	- Article 12(5): information given through a data carrier must not be shown with sales or marketing content, and only the personal data needed to give access to it may be collected
 
 ### Notes
@@ -92,6 +92,7 @@ Commission Delegated Regulations:
 - [Guidance document](https://food.ec.europa.eu/system/files/2016-10/labelling_nutrition-vitamins_minerals-guidance_tolerances_1212_en.pdf) Guidance document on the tolerances for nutrition labelling purposes
 - [Guidance table](https://food.ec.europa.eu/system/files/2016-10/labelling_nutrition-vitamins_minerals-guidance_tolerances_summary_table_012013_en.pdf) Guidance document tolerances: Simplified summary table
 - [PPWR FAQ](https://environment.ec.europa.eu/publications/faq-packaging-and-packaging-waste-regulation-ppwr_en) Frequently asked questions on the Packaging and Packaging Waste Regulation
+- [C/2026/3084](https://eur-lex.europa.eu/eli/C/2026/3084/oj/eng) Guidance document for Regulation (EU) 2025/40 on packaging and packaging waste (who the manufacturer is; scope of the harmonised labelling)
 
 ## 📱 How to Use
 
@@ -196,6 +197,7 @@ The tests check, in every language, each group of terms against the official tex
 | Sugar content | Annex III of Delegated Regulation 2019/33 | [official-sugar-content.json](https://github.com/filipecarneiro/ELabel/blob/main/tests/ELabel.Tests/Data/official-sugar-content.json) |
 | Allergens | Annex I Part A of Delegated Regulation 2019/33 | [official-allergen-terms.json](https://github.com/filipecarneiro/ELabel/blob/main/tests/ELabel.Tests/Data/official-allergen-terms.json) |
 | Bottler, packager, producer, vendor and importer indications | Article 46 of Delegated Regulation 2019/33 | [official-operators.json](https://github.com/filipecarneiro/ELabel/blob/main/tests/ELabel.Tests/Data/official-operators.json) |
+| Manufacturer and importer heading the packaging contact | Article 3(1), points (13) and (17), of Regulation 2025/40; the nominative where the Czech and Finnish definitions use another case | [official-ppwr-operators.json](https://github.com/filipecarneiro/ELabel/blob/main/tests/ELabel.Tests/Data/official-ppwr-operators.json) |
 | Raw materials | Article 48a of Delegated Regulation 2019/33 | [official-raw-materials.json](https://github.com/filipecarneiro/ELabel/blob/main/tests/ELabel.Tests/Data/official-raw-materials.json) |
 | Packaging gases particulars | Article 48a(6) of Delegated Regulation 2019/33 | [official-packaging-gases.json](https://github.com/filipecarneiro/ELabel/blob/main/tests/ELabel.Tests/Data/official-packaging-gases.json) |
 | Organic certification | Annex IV of Regulation 2018/848 | [official-organic-terms.json](https://github.com/filipecarneiro/ELabel/blob/main/tests/ELabel.Tests/Data/official-organic-terms.json) |

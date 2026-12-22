@@ -35,7 +35,7 @@ namespace ELabel.Models
          * Other details
          */
 
-        // TODO: Packaging & Recycling (Mandatory in Italy)
+        // TODO: the harmonised sorting label of Article 12 of Regulation (EU) 2025/40, once its implementing act is adopted.
 
         /*
          * Nutrition declaration
@@ -52,6 +52,8 @@ namespace ELabel.Models
         public required Certifications Certifications { get; set; } = new();
 
         public required FoodBusinessOperator FoodBusinessOperator { get; set; } = new();
+
+        public required PackagingOperator PackagingOperator { get; set; } = new();
 
         public required Logistics Logistics { get; set; } = new();
 
@@ -77,6 +79,7 @@ namespace ELabel.Models
             other.ResponsibleConsumption = this.ResponsibleConsumption.DeepCopy();
             other.Certifications = this.Certifications.DeepCopy();
             other.FoodBusinessOperator = this.FoodBusinessOperator.DeepCopy();
+            other.PackagingOperator = this.PackagingOperator.DeepCopy();
             other.Logistics = this.Logistics.DeepCopy();
             other.Portability = this.Portability.DeepCopy();
 

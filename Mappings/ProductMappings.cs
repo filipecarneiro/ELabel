@@ -28,6 +28,7 @@ namespace ELabel.Mappings
                 ResponsibleConsumption = product.ResponsibleConsumption,
                 Certifications = product.Certifications,
                 FoodBusinessOperator = product.FoodBusinessOperator,
+                PackagingOperator = product.PackagingOperator,
                 Logistics = product.Logistics,
                 Portability = product.Portability,
                 Title = product.GetTitle(),
@@ -51,6 +52,7 @@ namespace ELabel.Mappings
                 ResponsibleConsumption = product.ResponsibleConsumption,
                 Certifications = product.Certifications,
                 FoodBusinessOperator = product.FoodBusinessOperator,
+                PackagingOperator = product.PackagingOperator,
                 Logistics = product.Logistics,
                 Portability = product.Portability,
                 Title = product.GetTitle()
@@ -71,6 +73,7 @@ namespace ELabel.Mappings
                 ResponsibleConsumption = product.ResponsibleConsumption,
                 Certifications = product.Certifications,
                 FoodBusinessOperator = product.FoodBusinessOperator,
+                PackagingOperator = product.PackagingOperator,
                 Logistics = product.Logistics,
                 Portability = product.Portability
             };
@@ -94,6 +97,7 @@ namespace ELabel.Mappings
             product.ResponsibleConsumption = editDto.ResponsibleConsumption;
             product.Certifications = editDto.Certifications;
             product.FoodBusinessOperator = editDto.FoodBusinessOperator;
+            product.PackagingOperator = editDto.PackagingOperator;
             product.Logistics = editDto.Logistics;
             product.Portability = editDto.Portability;
         }
@@ -119,6 +123,7 @@ namespace ELabel.Mappings
                 ResponsibleConsumption = new(),
                 Certifications = new(),
                 FoodBusinessOperator = new(),
+                PackagingOperator = new(),
                 Logistics = new(),
                 Portability = new()
             };
@@ -144,6 +149,7 @@ namespace ELabel.Mappings
                 ResponsibleConsumption = product.ResponsibleConsumption,
                 Certifications = product.Certifications,
                 FoodBusinessOperator = product.FoodBusinessOperator,
+                PackagingOperator = product.PackagingOperator,
                 Logistics = product.Logistics,
                 Portability = product.Portability,
                 Code = product.GetCode()
@@ -172,6 +178,7 @@ namespace ELabel.Mappings
                 ResponsibleConsumption = excelDto.ResponsibleConsumption,
                 Certifications = excelDto.Certifications,
                 FoodBusinessOperator = excelDto.FoodBusinessOperator,
+                PackagingOperator = excelDto.PackagingOperator,
                 Logistics = excelDto.Logistics,
                 Portability = excelDto.Portability
             };

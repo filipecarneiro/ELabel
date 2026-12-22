@@ -1,0 +1,18 @@
+@model PackagingOperator
+
+<display-field asp-for="Role" />
+@if (Model.SameAsOperator)
+{
+    <display-field asp-for="SameAsOperator">Yes</display-field>
+}
+else
+{
+    <display-field asp-for="Name" />
+    <display-field asp-for="Address">
+        @if (!string.IsNullOrWhiteSpace(Model.Address))
+        {
+            <span class="text-pre-line">@Model.Address</span>
+        }
+    </display-field>
+    <display-field asp-for="Contact" />
+}

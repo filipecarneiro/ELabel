@@ -5,6 +5,7 @@
     @(string.IsNullOrWhiteSpace(Model.Name) ? ViewBag.ProducerName : Model.Name)
 </display-field>
 <display-field asp-for="Address" />
+<display-field asp-for="Contact" />
 <display-field asp-for="AdditionalInfo">
     @if (!string.IsNullOrWhiteSpace(Model.AdditionalInfo))
     {

@@ -66,6 +66,7 @@ namespace ELabel.Models
     }
 
     [Owned]
+    [Display(Description = "The nutrition declaration of Article 119(1)(h) of Regulation (EU) No 1308/2013, per 100 ml. The bottle may show only the energy value, as E, when the full declaration is on the e-label (Article 119(4) of Regulation (EU) No 1308/2013).")]
     public class NutritionInformation
     {
         // From a sip to a litre; zero would divide the per-100 ml column by nothing, a negative one flips every sign.

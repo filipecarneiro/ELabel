@@ -6,6 +6,7 @@ namespace ELabel.Models
     // Responsible consumption (pictogram warning against drinking during pregnancy and a generic message are Mandatory)
 
     [Owned]
+    [Display(Description = "Voluntary warnings, shown as pictograms. No EU act requires them for wine, but some Member States make a warning compulsory on the bottle, so check the rules of each market.")]
     public class ResponsibleConsumption
     {
         [Display(Name = "Warning against drinking during pregnancy", Description = "Don't drink during pregnancy and breastfeeding")]

@@ -34,6 +34,8 @@ namespace ELabel.Labels
             if (label.FoodBusinessOperator != null && string.IsNullOrWhiteSpace(label.FoodBusinessOperator.Name))
                 label.FoodBusinessOperator.Name = producer.Value.Name;
 
+            label.PackagingOperator = product.PackagingOperator.Resolve(label.FoodBusinessOperator);
+
             string baseUrl = baseUrlProvider.GetBaseUrl();
             label.LabelUrl = product.GetAbsoluteLabelUrl(baseUrl, false, false);
             label.ShareImageUrl = baseUrl + "/img/icon.png";

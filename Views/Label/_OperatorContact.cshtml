@@ -1,0 +1,45 @@
+@model LabelContact
+@using ELabel.Labels
+
+@if (Model.Headings.Count == 1)
+{
+    <h2 class="fs-4 first-letter-upper">@Model.Headings[0]</h2>
+}
+else if (Model.Headings.Count > 1)
+{
+    <h2 class="fs-4">
+        @foreach (string heading in Model.Headings)
+        {
+            <span class="d-block first-letter-upper">@heading</span>
+        }
+    </h2>
+}
+
+<p>
+    @if (!String.IsNullOrWhiteSpace(Model.Name))
+    {
+        <span>@Model.Name</span>
+        <br>
+    }
+    @foreach (string line in Model.AddressLines)
+    {
+        <span>@line</span>
+        <br>
+    }
+    @if (!String.IsNullOrWhiteSpace(Model.Contact))
+    {
+        @if (ContactLink.Href(Model.Contact) is string href)
+        {
+            <a href="@href" class="link-secondary">@Model.Contact.Trim()</a>
+        }
+        else
+        {
+            <span>@Model.Contact</span>
+        }
+        <br>
+    }
+</p>
+@if (!String.IsNullOrWhiteSpace(Model.AdditionalInfo))
+{
+    <pre>@Model.AdditionalInfo</pre>
+}

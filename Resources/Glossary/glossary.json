@@ -20,7 +20,8 @@
     "reg-1169-2011-art-33": "Regulation (EU) No 1169/2011, title of Article 33, consolidated version CELEX 02011R1169-20250401",
     "reg-1169-2011-art-34-5": "Regulation (EU) No 1169/2011, Article 34(5), consolidated version CELEX 02011R1169-20250401",
     "reg-2018-848-annex-iv": "Regulation (EU) 2018/848, Annex IV (terms referred to in Article 30), consolidated version CELEX 02018R0848-20250325",
-    "reg-2019-33-art-45": "Commission Delegated Regulation (EU) 2019/33, title of Article 45, consolidated version CELEX 02019R0033-20250118"
+    "reg-2019-33-art-45": "Commission Delegated Regulation (EU) 2019/33, title of Article 45, consolidated version CELEX 02019R0033-20250118",
+    "reg-2025-40-art-3-1": "Regulation (EU) 2025/40, Article 3(1), points (13) and (17), the term each defines; where the definition puts it in another case, its nominative singular"
   },
   "terms": {
     "Acidity regulator": {
@@ -2892,6 +2893,64 @@
         "sl": {"official": "invariable", "forms": {"invariable": "Označba izvora"}},
         "es": {"official": "invariable", "forms": {"invariable": "Indicación de la procedencia"}},
         "sv": {"official": "invariable", "forms": {"invariable": "Ursprungsbeteckning"}}
+      }
+    },
+    "manufacturer": {
+      "source": "reg-2025-40-art-3-1",
+      "languages": {
+        "bg": {"official": "singular", "forms": {"singular": "произвеждащ оператор"}},
+        "hr": {"official": "singular", "forms": {"singular": "izrađivač"}},
+        "cs": {"official": "singular", "forms": {"singular": "výrobce"}, "note": "Article 3(1) defines the term in the instrumental, 'výrobcem'; the nominative singular is used"},
+        "da": {"official": "singular", "forms": {"singular": "fabrikant"}},
+        "nl": {"official": "singular", "forms": {"singular": "fabrikant"}},
+        "en": {"official": "singular", "forms": {"singular": "manufacturer"}},
+        "et": {"official": "singular", "forms": {"singular": "valmistaja"}},
+        "fi": {"official": "singular", "forms": {"singular": "valmistaja"}, "note": "Article 3(1) defines the term in the adessive, 'valmistajalla'; the nominative singular is used"},
+        "fr": {"official": "singular", "forms": {"singular": "fabricant"}},
+        "de": {"official": "singular", "forms": {"singular": "Erzeuger"}},
+        "el": {"official": "singular", "forms": {"singular": "κατασκευαστής"}},
+        "hu": {"official": "singular", "forms": {"singular": "előállító"}},
+        "ga": {"official": "singular", "forms": {"singular": "monaróir"}},
+        "it": {"official": "singular", "forms": {"singular": "fabbricante"}},
+        "lv": {"official": "singular", "forms": {"singular": "izgatavotājs"}},
+        "lt": {"official": "singular", "forms": {"singular": "fizinis gamintojas"}},
+        "mt": {"official": "singular", "forms": {"singular": "manifattur"}},
+        "pl": {"official": "singular", "forms": {"singular": "wytwórca"}},
+        "pt": {"official": "singular", "forms": {"singular": "Fabricante"}},
+        "ro": {"official": "singular", "forms": {"singular": "fabricant"}},
+        "sk": {"official": "singular", "forms": {"singular": "zhotoviteľ"}},
+        "sl": {"official": "singular", "forms": {"singular": "izdelovalec"}},
+        "es": {"official": "singular", "forms": {"singular": "fabricante"}},
+        "sv": {"official": "singular", "forms": {"singular": "tillverkare"}}
+      }
+    },
+    "importer": {
+      "source": "reg-2025-40-art-3-1",
+      "languages": {
+        "bg": {"official": "singular", "forms": {"singular": "вносител"}},
+        "hr": {"official": "singular", "forms": {"singular": "uvoznik"}},
+        "cs": {"official": "singular", "forms": {"singular": "dovozce"}, "note": "Article 3(1) defines the term in the instrumental, 'dovozcem'; the nominative singular is used"},
+        "da": {"official": "singular", "forms": {"singular": "importør"}},
+        "nl": {"official": "singular", "forms": {"singular": "importeur"}},
+        "en": {"official": "singular", "forms": {"singular": "importer"}},
+        "et": {"official": "singular", "forms": {"singular": "importija"}},
+        "fi": {"official": "singular", "forms": {"singular": "maahantuoja"}, "note": "Article 3(1) defines the term in the adessive, 'maahantuojalla'; the nominative singular is used"},
+        "fr": {"official": "singular", "forms": {"singular": "importateur"}},
+        "de": {"official": "singular", "forms": {"singular": "Importeur"}},
+        "el": {"official": "singular", "forms": {"singular": "εισαγωγέας"}},
+        "hu": {"official": "singular", "forms": {"singular": "importőr"}},
+        "ga": {"official": "singular", "forms": {"singular": "allmhaireoir"}},
+        "it": {"official": "singular", "forms": {"singular": "importatore"}},
+        "lv": {"official": "singular", "forms": {"singular": "importētājs"}},
+        "lt": {"official": "singular", "forms": {"singular": "importuotojas"}},
+        "mt": {"official": "singular", "forms": {"singular": "importatur"}},
+        "pl": {"official": "singular", "forms": {"singular": "importer"}},
+        "pt": {"official": "singular", "forms": {"singular": "Importador"}},
+        "ro": {"official": "singular", "forms": {"singular": "importator"}},
+        "sk": {"official": "singular", "forms": {"singular": "dovozca"}},
+        "sl": {"official": "singular", "forms": {"singular": "uvoznik"}},
+        "es": {"official": "singular", "forms": {"singular": "importador"}},
+        "sv": {"official": "singular", "forms": {"singular": "importör"}}
       }
     }
   }

@@ -19,7 +19,7 @@ namespace ELabel.Models
         [Display(Name = "Bottler", Description = "Bottled by")]
         Bottler = 1,
 
-        [Display(Name = "Packager", Description = "Packaged by")]
+        [Display(Name = "Packager (not in bottles)", Description = "Packaged by: replaces bottled by for containers other than bottles, such as a bag-in-box, a can or a keg (Article 46(2)).")]
         Packager = 2,
 
         [Display(Name = "Producer", Description = "Produced by")]

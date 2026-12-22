@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace ELabel.Models
 {
     [Owned]
-    [Display(Name = "Logistics")]
+    [Display(Name = "Logistics", Description = "The country of origin gives the indication of provenance of Article 45 of Delegated Regulation (EU) 2019/33. The e-label shows the EAN/GTIN; the SKU stays in the admin.")]
     public class Logistics
     {
         public const string CountryCodeMessage = "Enter the two-letter ISO 3166-1 code in capitals, such as PT.";

@@ -7,27 +7,50 @@ document.addEventListener('submit', function (event) {
     }
 });
 
-// Shows a block only while a select holds one value; without JavaScript the block stays visible.
+// Shows a block only while a select holds one value, or a switch is on ("true") or off ("false"); without JavaScript the block stays visible.
 document.querySelectorAll('[data-shown-by]').forEach(function (block) {
-    var select = document.getElementById(block.getAttribute('data-shown-by'));
+    var field = document.getElementById(block.getAttribute('data-shown-by'));
 
-    if (!select) {
-        console.error('No select for the block shown by', block.getAttribute('data-shown-by'));
+    if (!field) {
+        console.error('No field for the block shown by', block.getAttribute('data-shown-by'));
         return;
     }
 
     function update() {
-        block.classList.toggle('d-none', select.value !== block.getAttribute('data-shown-for'));
+        var value = field.type === 'checkbox' ? String(field.checked) : field.value;
+        block.classList.toggle('d-none', value !== block.getAttribute('data-shown-for'));
     }
 
-    select.addEventListener('change', update);
+    field.addEventListener('change', update);
     update();
 });
 
-// Help that is too long to show under its field opens in a popover.
-document.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (element) {
-    bootstrap.Popover.getOrCreateInstance(element);
-});
+// Help that is too long to show under its field opens in a popover, which a click outside it or Escape closes.
+(function () {
+    var triggers = document.querySelectorAll('[data-bs-toggle="popover"]');
+    triggers.forEach(function (element) {
+        bootstrap.Popover.getOrCreateInstance(element);
+    });
+
+    function closeAll(except) {
+        triggers.forEach(function (element) {
+            var popover = bootstrap.Popover.getInstance(element);
+            var tip = popover && popover.tip;
+            if (element !== except && tip && !tip.contains(except)) {
+                popover.hide();
+            }
+        });
+    }
+
+    document.addEventListener('click', function (event) {
+        closeAll(event.target.closest('[data-bs-toggle="popover"]') || event.target);
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeAll(null);
+        }
+    });
+})();
 
 // The section navigation, written by the server, follows the section in view.
 (function () {

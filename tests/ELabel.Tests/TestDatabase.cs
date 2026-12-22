@@ -98,6 +98,7 @@ namespace ELabel.Tests
                 ResponsibleConsumption = new ResponsibleConsumption(),
                 Certifications = new Certifications(),
                 FoodBusinessOperator = new FoodBusinessOperator(),
+                PackagingOperator = new PackagingOperator(),
                 Logistics = new Logistics { Sku = sku, Ean = ean },
                 Portability = new Portability(),
                 CreatedOn = DateTime.UtcNow,

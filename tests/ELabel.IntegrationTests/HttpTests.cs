@@ -121,14 +121,18 @@ namespace ELabel.IntegrationTests
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
             string page = await response.Content.ReadAsStringAsync(Token);
             Assert.DoesNotMatch("<(form-field|display-field|admin-section|page-header)[\\s>]", page);
-            Assert.Equal(9, Regex.Count(page, "<section [^>]*class=\"card mb-4 admin-section\""));
+            Assert.Equal(10, Regex.Count(page, "<section [^>]*class=\"card mb-4 admin-section\""));
             Assert.Matches("<input[^>]*aria-describedby=\"Volume-help\"[^>]*id=\"Volume\"|<input[^>]*id=\"Volume\"[^>]*aria-describedby=\"Volume-help\"", page);
             Assert.Contains("id=\"Volume-help\"", page);
             Assert.Matches("id=\"Volume\"[^>]*>\\s*<span class=\"input-group-text\">l</span>", page);
             Match nav = Regex.Match(page, "<nav [^>]*id=\"section-nav\"[^>]*>(.*?)</nav>", RegexOptions.Singleline);
             Assert.True(nav.Success);
-            Assert.Equal(9, Regex.Count(nav.Groups[1].Value, "<a class=\"nav-link text-nowrap\" href=\"#[a-z]+\">"));
+            Assert.Equal(10, Regex.Count(nav.Groups[1].Value, "<a class=\"nav-link text-nowrap\" href=\"#[a-z]+\">"));
+            Assert.Matches("data-shown-by=\"PackagingOperator_SameAsOperator\" data-shown-for=\"false\"", page);
             Assert.Contains("href=\"#nutrition\">Nutrition information</a>", nav.Groups[1].Value);
+            Assert.Equal(10, Regex.Matches(page, "<div class=\"card-header[^\"]*\">.*?</div>", RegexOptions.Singleline).Count(header => header.Value.Contains("<p ")));
+            Assert.Matches("<p class=\"small text-body-secondary mb-0 mt-1\">[^<]*<a href=\"https://eur-lex\\.europa\\.eu/legal-content/EN/TXT/\\?uri=CELEX:02013R1308-20260818#art_119\" rel=\"noopener\" target=\"_blank\">Article 119\\(1\\) of Regulation \\(EU\\) No 1308/2013</a>", page);
+            Assert.Matches("data-bs-content=\"[^\"]*&lt;a href=&quot;https://eur-lex\\.europa\\.eu/[^\"]*#art_46&quot;[^\"]*\" data-bs-html=\"true\"", page);
             Assert.DoesNotMatch("<input(?=[^>]*id=\"NutritionInformation_labAnalysis_Alcohol\")[^>]*value=\"0\"", page);
             Assert.Matches("<button id=\"button-update-energy\"[^>]*disabled", page);
             Assert.Matches("id=\"calculateEnergyModal\"[^>]*data-kcal-organic-acid=\"3\"[^>]*data-kj-organic-acid=\"13\"", page);
@@ -653,6 +657,55 @@ namespace ELabel.IntegrationTests
         }
 
         [Theory]
+        [InlineData("pt", PackagingOperatorRole.Manufacturer, "Fabricante")]
+        [InlineData("ga", PackagingOperatorRole.Manufacturer, "monaróir")]
+        [InlineData("en", PackagingOperatorRole.Importer, "importer")]
+        public async Task The_packaging_operator_is_headed_by_the_term_the_ppwr_defines_apart_from_the_food_business_operator(string language, PackagingOperatorRole role, string term)
+        {
+            string sku = $"HTTP-PPWR-{(int)role}-25";
+            await AddProductAsync(sku, operatorType: FoodBusinessOperatorType.Bottler, configure: product =>
+                product.PackagingOperator = new PackagingOperator { Role = role, Name = "Garrafeira Lda", Address = "Zona Industrial\nLote 2, Leiria", Contact = "info@garrafeira.test" });
+            HttpRequestMessage request = new(HttpMethod.Get, $"/l/{sku}");
+            request.Headers.AcceptLanguage.ParseAdd(language);
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Matches($"<h2 class=\"fs-4 first-letter-upper\">{term}</h2>\\s*<p>\\s*<span>Garrafeira Lda</span>\\s*<br>\\s*<span>Zona Industrial</span>\\s*<br>\\s*<span>Lote 2, Leiria</span>\\s*<br>\\s*<a href=\"mailto:info@garrafeira.test\"", page);
+            Assert.True(page.IndexOf("Quinta de Teste", StringComparison.Ordinal) < page.IndexOf("Garrafeira Lda", StringComparison.Ordinal));
+        }
+
+        [Fact]
+        public async Task The_same_company_shows_its_contact_once_under_both_indications()
+        {
+            await AddProductAsync("HTTP-PPWR-SAME-25", operatorType: FoodBusinessOperatorType.ProducerAndBottler, configure: product =>
+            {
+                product.FoodBusinessOperator.Address = "Rua do Teste 1, Porto";
+                product.FoodBusinessOperator.Contact = "+351 220 000 000";
+                product.PackagingOperator = new PackagingOperator { Role = PackagingOperatorRole.Manufacturer, SameAsOperator = true, Name = "Ignored" };
+            });
+            HttpRequestMessage request = new(HttpMethod.Get, "/l/HTTP-PPWR-SAME-25");
+            request.Headers.AcceptLanguage.ParseAdd("pt");
+
+            string page = System.Net.WebUtility.HtmlDecode(await (await NewClient().SendAsync(request, Token)).Content.ReadAsStringAsync(Token));
+
+            Assert.Matches("<h2 class=\"fs-4\">\\s*<span class=\"d-block first-letter-upper\">produzido e engarrafado por</span>\\s*<span class=\"d-block first-letter-upper\">Fabricante</span>\\s*</h2>", page);
+            Assert.Single(Regex.Matches(page, "<span>Rua do Teste 1, Porto</span>"));
+            Assert.Single(Regex.Matches(page, "<a href=\"tel:\\+351220000000\" class=\"link-secondary\">\\+351 220 000 000</a>"));
+            Assert.DoesNotContain("Ignored", page);
+        }
+
+        [Fact]
+        public async Task Without_a_role_the_label_shows_no_packaging_operator()
+        {
+            await AddProductAsync("HTTP-PPWR-NONE-25", configure: product =>
+                product.PackagingOperator = new PackagingOperator { Name = "Garrafeira sem papel", Address = "Leiria" });
+
+            string page = await NewClient().GetStringAsync("/l/HTTP-PPWR-NONE-25", Token);
+
+            Assert.DoesNotContain("Garrafeira sem papel", page);
+        }
+
+        [Theory]
         [InlineData("pt", PackagingGases.BottledInAProtectiveAtmosphere, "Engarrafado em atmosfera protetora")]
         [InlineData("de", PackagingGases.BottledInAProtectiveAtmosphere, "unter Schutzatmosphäre abgefüllt")]
         [InlineData("en", PackagingGases.BottlingMayHappenInAProtectiveAtmosphere, "Bottling may happen in a protective atmosphere")]
@@ -944,7 +997,7 @@ namespace ELabel.IntegrationTests
             await context.SaveChangesAsync(Token);
         }
 
-        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, NutritionInformation? nutrition = null, ulong? ean = null, Certifications? certifications = null, string? country = null, string? brand = null)
+        private async Task<Product> AddProductAsync(string sku, WineInformation? wine = null, FoodBusinessOperatorType operatorType = FoodBusinessOperatorType.None, PackagingGases gases = PackagingGases.None, NutritionInformation? nutrition = null, ulong? ean = null, Certifications? certifications = null, string? country = null, string? brand = null, Action<Product>? configure = null)
         {
             using IServiceScope scope = _factory.Services.CreateScope();
             ApplicationDbContext context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
@@ -965,6 +1018,7 @@ namespace ELabel.IntegrationTests
                 ResponsibleConsumption = new ResponsibleConsumption(),
                 Certifications = certifications ?? new Certifications(),
                 FoodBusinessOperator = new FoodBusinessOperator { Type = operatorType, Name = "Quinta de Teste" },
+                PackagingOperator = new PackagingOperator(),
                 Logistics = new Logistics { Sku = sku, Ean = ean, Country = country },
                 Portability = new Portability(),
                 CreatedOn = DateTime.UtcNow,
@@ -972,6 +1026,7 @@ namespace ELabel.IntegrationTests
                 UpdatedOn = DateTime.UtcNow,
                 UpdatedBy = "integration-test"
             };
+            configure?.Invoke(product);
             context.Add(product);
             await context.SaveChangesAsync(Token);
 

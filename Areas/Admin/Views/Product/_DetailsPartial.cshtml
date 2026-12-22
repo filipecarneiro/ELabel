@@ -50,6 +50,13 @@
     </admin-section>
 }
 
+@if (Model.PackagingOperator != null)
+{
+    <admin-section id="packaging" title="Packaging manufacturer" layout="List">
+        @Html.DisplayFor(model => model.PackagingOperator)
+    </admin-section>
+}
+
 @if (Model.Logistics != null)
 {
     <admin-section id="logistics" title="Logistics" layout="List">

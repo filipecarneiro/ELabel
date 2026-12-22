@@ -58,6 +58,8 @@ namespace ELabel.ViewModels
 
         public FoodBusinessOperator? FoodBusinessOperator { get; set; }
 
+        public PackagingOperator? PackagingOperator { get; set; }
+
         public Logistics? Logistics { get; set; }
 
         public Portability? Portability { get; set; }

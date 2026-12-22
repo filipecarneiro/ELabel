@@ -122,7 +122,7 @@ namespace ELabel.Labels
             column.Item().PreventPageBreak().Column(section => ComposeNutrition(section, label, culture, language));
             column.Item().PreventPageBreak().Column(section => ComposeSigns(section, localizer["Responsible Consumption"], ResponsibleConsumptionSigns(label.ResponsibleConsumption), rule: true));
             column.Item().PreventPageBreak().Column(section => ComposeSigns(section, localizer["Certifications"], CertificationSigns(label.Certifications), rule: false));
-            ComposeOperator(column, label, language);
+            ComposeOperators(column, label, language);
             ComposeLogistics(column, label, language);
             ComposeFooter(column);
         }
@@ -353,23 +353,30 @@ namespace ELabel.Labels
             return reader.ReadToEnd();
         }
 
-        private void ComposeOperator(ColumnDescriptor column, LabelDto label, string language)
+        private void ComposeOperators(ColumnDescriptor column, LabelDto label, string language)
         {
-            FoodBusinessOperator? foodBusinessOperator = label.FoodBusinessOperator;
-            if (foodBusinessOperator is null)
-                return;
+            foreach (LabelContact contact in LabelOperators.Blocks(label, glossary, language))
+                column.Item().PaddingBottom(Gap).DefaultTextStyle(style => style.FontColor(Secondary)).Column(block => ComposeContact(block, contact));
+        }
 
-            column.Item().PaddingBottom(Gap).DefaultTextStyle(style => style.FontColor(Secondary)).Column(block =>
+        private static void ComposeContact(ColumnDescriptor block, LabelContact contact)
+        {
+            for (int index = 0; index < contact.Headings.Count; index++)
+                block.Item().PaddingBottom(index == contact.Headings.Count - 1 ? 8 * Px : 0).AlignCenter().Text(TextCase.UpperFirst(contact.Headings[index], CultureInfo.CurrentCulture)).FontSize(OperatorHeadingSize);
+            if (!string.IsNullOrWhiteSpace(contact.Name))
+                block.Item().AlignCenter().Text(contact.Name);
+            foreach (string line in contact.AddressLines)
+                block.Item().AlignCenter().Text(line);
+            if (!string.IsNullOrWhiteSpace(contact.Contact))
             {
-                if (OperatorTerms.GlossaryTerm(foodBusinessOperator.Type) is string indication)
-                    block.Item().PaddingBottom(8 * Px).AlignCenter().Text(TextCase.UpperFirst(glossary.GetOfficial(indication, language), CultureInfo.CurrentCulture)).FontSize(OperatorHeadingSize);
-                if (!string.IsNullOrWhiteSpace(foodBusinessOperator.Name))
-                    block.Item().AlignCenter().Text(foodBusinessOperator.Name);
-                if (!string.IsNullOrWhiteSpace(foodBusinessOperator.Address))
-                    block.Item().AlignCenter().Text(foodBusinessOperator.Address);
-                if (!string.IsNullOrWhiteSpace(foodBusinessOperator.AdditionalInfo))
-                    block.Item().PaddingTop(Gap).AlignCenter().Text(foodBusinessOperator.AdditionalInfo).FontFamily(LabelPdfSetup.Mono).FontSize(14 * Px);
-            });
+                string text = contact.Contact.Trim();
+                if (ContactLink.Href(text) is string href)
+                    block.Item().AlignCenter().Hyperlink(href).Text(text);
+                else
+                    block.Item().AlignCenter().Text(text);
+            }
+            if (!string.IsNullOrWhiteSpace(contact.AdditionalInfo))
+                block.Item().PaddingTop(Gap).AlignCenter().Text(contact.AdditionalInfo).FontFamily(LabelPdfSetup.Mono).FontSize(14 * Px);
         }
 
         private void ComposeLogistics(ColumnDescriptor column, LabelDto label, string language)
