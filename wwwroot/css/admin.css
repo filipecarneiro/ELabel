@@ -115,3 +115,8 @@ a {
 .text-pre-line {
     white-space: pre-line;
 }
+
+/* Bootstrap has no utility for it: lets a flex item shrink below its content, so a long link truncates. */
+.min-w-0 {
+    min-width: 0;
+}
