@@ -7,15 +7,38 @@ using System.Text.Json;
 namespace ELabel.Validation
 {
     /// <summary>
-    /// Requires the property while every condition on a sibling property holds, on the server and, through required-fields.js, in the browser.
-    /// A condition is "Other" (filled), "Other=Value" or "Other!=Value", with an enum member by name.
+    /// Requires the property while every condition of one group holds, on the server and, through required-fields.js, in the browser.
+    /// A condition is "Other" (filled), "Other=Value" or "Other!=Value", with an enum member by name and "A|B" for any of several;
+    /// <see cref="Or"/> starts another group.
     /// </summary>
     [AttributeUsage(AttributeTargets.Property, AllowMultiple = false)]
-    public sealed class RequiredIfAttribute(params string[] conditions) : ValidationAttribute("The {0} field is required."), IClientModelValidator
+    public sealed class RequiredIfAttribute : ValidationAttribute, IClientModelValidator
     {
-        public IReadOnlyList<RequiredIfCondition> Conditions { get; } = [.. conditions.Select(RequiredIfCondition.Parse)];
+        public const string Or = "||";
 
-        public bool AppliesTo(object? container) => container is not null && Conditions.All(condition => condition.Holds(container));
+        public RequiredIfAttribute(params string[] conditions) : base("The {0} field is required.")
+        {
+            List<List<RequiredIfCondition>> groups = [[]];
+            foreach (string condition in conditions)
+            {
+                if (condition == Or)
+                    groups.Add([]);
+                else
+                    groups[^1].Add(RequiredIfCondition.Parse(condition));
+            }
+
+            if (groups.Any(group => group.Count == 0))
+                throw new ArgumentException("Every group of a required-if needs a condition.", nameof(conditions));
+
+            Groups = groups;
+        }
+
+        public IReadOnlyList<IReadOnlyList<RequiredIfCondition>> Groups { get; }
+
+        public IEnumerable<RequiredIfCondition> Conditions => Groups.SelectMany(group => group);
+
+        public bool AppliesTo(object? container) =>
+            container is not null && Groups.Any(group => group.All(condition => condition.Holds(container)));
 
         protected override ValidationResult? IsValid(object? value, ValidationContext validationContext)
         {
@@ -32,7 +55,7 @@ namespace ELabel.Validation
 
             context.Attributes.TryAdd("data-val", "true");
             context.Attributes.TryAdd("data-val-requiredif", FormatErrorMessage(context.ModelMetadata.GetDisplayName()));
-            context.Attributes.TryAdd("data-val-requiredif-conditions", JsonSerializer.Serialize(Conditions.Select(condition => condition.ForBrowser(container))));
+            context.Attributes.TryAdd("data-val-requiredif-groups", JsonSerializer.Serialize(Groups.Select(group => group.Select(condition => condition.ForBrowser(container)))));
         }
     }
 
@@ -43,25 +66,25 @@ namespace ELabel.Validation
         NotEquals,
     }
 
-    public sealed record RequiredIfCondition(string Property, RequiredIfOperator Operator, string? Value)
+    public sealed record RequiredIfCondition(string Property, RequiredIfOperator Operator, IReadOnlyList<string> Values)
     {
         public static RequiredIfCondition Parse(string condition)
         {
             int notEquals = condition.IndexOf("!=", StringComparison.Ordinal);
             if (notEquals > 0)
-                return new(condition[..notEquals].Trim(), RequiredIfOperator.NotEquals, condition[(notEquals + 2)..].Trim());
+                return new(condition[..notEquals].Trim(), RequiredIfOperator.NotEquals, ValuesOf(condition[(notEquals + 2)..]));
 
             int equals = condition.IndexOf('=');
             return equals > 0
-                ? new(condition[..equals].Trim(), RequiredIfOperator.Equals, condition[(equals + 1)..].Trim())
-                : new(condition.Trim(), RequiredIfOperator.Filled, null);
+                ? new(condition[..equals].Trim(), RequiredIfOperator.Equals, ValuesOf(condition[(equals + 1)..]))
+                : new(condition.Trim(), RequiredIfOperator.Filled, []);
         }
 
         public static bool IsFilled(object? value) => value is string text ? !string.IsNullOrWhiteSpace(text) : value is not null;
 
         public bool Holds(object container)
         {
-            object? value = PropertyOf(container.GetType()).GetValue(container);
+            object? value = PropertyOf(container.GetType(), Property).GetValue(container);
             return Operator switch
             {
                 RequiredIfOperator.Filled => IsFilled(value),
@@ -73,19 +96,23 @@ namespace ELabel.Validation
         /// <summary>The condition as the browser reads its controls: an enum select holds the member's number, a switch "true" or "false".</summary>
         public object ForBrowser(Type container)
         {
-            Type type = Nullable.GetUnderlyingType(PropertyOf(container).PropertyType) ?? PropertyOf(container).PropertyType;
-            string? value = Value is null ? null
-                : type.IsEnum ? Convert.ToInt64(Enum.Parse(type, Value), CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture)
-                : type == typeof(bool) ? bool.Parse(Value).ToString().ToLowerInvariant()
-                : Value;
+            Type declared = PropertyOf(container, Property).PropertyType;
+            Type type = Nullable.GetUnderlyingType(declared) ?? declared;
 
-            return new { property = Property, @operator = Operator.ToString().ToLowerInvariant(), value };
+            return new { property = Property, @operator = Operator.ToString().ToLowerInvariant(), values = Values.Select(value => BrowserValue(type, value)) };
         }
 
-        private bool Matches(object? value) =>
-            value is not null && string.Equals(Convert.ToString(value, CultureInfo.InvariantCulture), Value, StringComparison.OrdinalIgnoreCase);
+        private static IReadOnlyList<string> ValuesOf(string text) => [.. text.Split('|', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)];
 
-        private PropertyInfo PropertyOf(Type container) =>
-            container.GetProperty(Property) ?? throw new InvalidOperationException($"{container.Name} has no property {Property} for a required-if condition.");
+        private static string BrowserValue(Type type, string value) =>
+            type.IsEnum ? Convert.ToInt64(Enum.Parse(type, value), CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture)
+            : type == typeof(bool) ? bool.Parse(value).ToString().ToLowerInvariant()
+            : value;
+
+        private bool Matches(object? value) =>
+            value is not null && Values.Contains(Convert.ToString(value, CultureInfo.InvariantCulture), StringComparer.OrdinalIgnoreCase);
+
+        private static PropertyInfo PropertyOf(Type owner, string name) =>
+            owner.GetProperty(name) ?? throw new InvalidOperationException($"{owner.Name} has no property {name} for a required-if condition.");
     }
 }

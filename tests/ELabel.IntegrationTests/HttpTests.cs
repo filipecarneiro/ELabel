@@ -123,7 +123,9 @@ namespace ELabel.IntegrationTests
             Assert.Matches("<input[^>]*aria-required=\"true\"[^>]*id=\"Name\"", page);
             Assert.Contains("for=\"PackagingOperator_Address\">Postal address<span aria-hidden=\"true\" class=\"required-mark text-danger ms-1\">*</span>", page);
             Assert.Contains("for=\"PackagingOperator_TradeName\">Registered trade name or trademark<span aria-hidden=\"true\" class=\"required-mark text-danger ms-1 d-none\">*</span>", page);
-            Assert.Contains("data-val-requiredif-conditions=\"[{&quot;property&quot;:&quot;Role&quot;,&quot;operator&quot;:&quot;equals&quot;,&quot;value&quot;:&quot;2&quot;}]\"", page);
+            Assert.Contains("data-val-requiredif-groups=\"[[{&quot;property&quot;:&quot;Role&quot;,&quot;operator&quot;:&quot;equals&quot;,&quot;values&quot;:[&quot;2&quot;]}]]\"", page);
+            Assert.Contains("for=\"WineInformation_Category\">Category<span aria-hidden=\"true\" class=\"required-mark text-danger ms-1\">*</span>", page);
+            Assert.Matches("<select[^>]*data-val-compulsory-none=\"0\"[^>]*id=\"FoodBusinessOperator_Type\"", page);
             Assert.Contains("data-required-counter", page);
             Assert.Contains("/js/required-fields.js", page);
         }

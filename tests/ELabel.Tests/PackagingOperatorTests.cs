@@ -99,28 +99,6 @@ namespace ELabel.Tests
             Assert.Equal([nameof(PackagingOperator.Name), nameof(PackagingOperator.Address)], results.SelectMany(result => result.MemberNames));
         }
 
-        [Theory]
-        [InlineData(PackagingOperatorRole.None, false)]
-        [InlineData(PackagingOperatorRole.Manufacturer, true)]
-        public void A_shared_contact_needs_the_operator_address(PackagingOperatorRole role, bool error)
-        {
-            PackagingOperator packaging = new() { Role = role, SameAsOperator = true };
-
-            Assert.Equal(error, packaging.SameAsOperatorError(new FoodBusinessOperator { Name = "Quinta" }) is not null);
-            Assert.Null(packaging.SameAsOperatorError(Winery));
-        }
-
-        [Fact]
-        public void An_imported_row_sharing_the_operator_without_its_address_is_reported()
-        {
-            Product product = TestDatabase.NewProduct("Shared", 2025, "SHARED-25");
-            product.PackagingOperator = new PackagingOperator { Role = PackagingOperatorRole.Manufacturer, SameAsOperator = true };
-
-            List<string> errors = ProductController.ValidateImportedProducts([product.ToExcelDto()]);
-
-            Assert.Equal("Row 2 ('Shared'): The packaging manufacturer is the same as the food business operator, so give the operator's address.", Assert.Single(errors));
-        }
-
         [Fact]
         public void A_duplicate_gets_its_own_copy_of_the_packaging_operator()
         {

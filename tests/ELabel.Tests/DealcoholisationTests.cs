@@ -82,7 +82,7 @@ namespace ELabel.Tests
         [InlineData(WineCategory.LiqueurWine, Dealcoholisation.None, 18f, null, false, null)]
         public void A_de_alcoholised_wine_is_checked_against_the_band_of_its_term(WineCategory category, Dealcoholisation dealcoholisation, float alcohol, WineGrowingZone? zone, bool protectedIndication, string? invalidMember)
         {
-            WineInformation wine = new() { Category = category, Dealcoholisation = dealcoholisation, Alcohol = alcohol, GrowingZone = zone, ProtectedIndication = protectedIndication };
+            WineInformation wine = new() { Category = category, SugarContent = WineSugarContent.Brut, Dealcoholisation = dealcoholisation, Alcohol = alcohol, GrowingZone = zone, ProtectedIndication = protectedIndication };
             List<ValidationResult> results = [];
 
             bool valid = Validator.TryValidateObject(wine, new ValidationContext(wine), results, validateAllProperties: true);

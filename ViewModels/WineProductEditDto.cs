@@ -1,4 +1,5 @@
 using ELabel.Models;
+using ELabel.Validation;
 using System.ComponentModel.DataAnnotations;
 
 namespace ELabel.ViewModels
@@ -21,6 +22,7 @@ namespace ELabel.ViewModels
         public string? Brand { get; set; }
 
         [Display(Name = "Net volume", Description = "Enter the volume of the liquid in liters.")]
+        [Compulsory(ErrorMessage = Product.VolumeRequiredMessage)]
         [Range(typeof(float), Product.MinVolume, Product.MaxVolume, ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true, ErrorMessage = Product.VolumeRangeMessage)]
         public float? Volume { get; set; }
 

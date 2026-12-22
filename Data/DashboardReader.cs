@@ -27,7 +27,7 @@ namespace ELabel.Data
                                             p.Id,
                                             p.Name,
                                             p.NutritionInformation.Energy.Kilocalorie,
-                                            Particulars = new LabelParticulars(p.WineInformation.Category, p.WineInformation.Alcohol, p.Volume, p.FoodBusinessOperator.Type, p.FoodBusinessOperator.Address),
+                                            Particulars = new LabelParticulars(p.WineInformation.Category, p.WineInformation.SugarContent, p.WineInformation.Alcohol, p.Volume, p.FoodBusinessOperator.Type, p.FoodBusinessOperator.Address),
                                             p.Logistics.Ean,
                                             p.UpdatedOn,
                                             ImageId = p.Images.OrderBy(i => i.Width).Select(i => (Guid?)i.Id).FirstOrDefault(),
@@ -102,7 +102,7 @@ namespace ELabel.Data
         }
 
         /// <summary>The compulsory particulars of Article 40 of Delegated Regulation (EU) 2019/33 the e-label repeats; saving does not require them.</summary>
-        private sealed record LabelParticulars(WineCategory? Category, float? Alcohol, float? Volume, FoodBusinessOperatorType OperatorType, string? OperatorAddress);
+        private sealed record LabelParticulars(WineCategory? Category, WineSugarContent? SugarContent, float? Alcohol, float? Volume, FoodBusinessOperatorType OperatorType, string? OperatorAddress);
 
         private static IEnumerable<LabelGap> LegalGaps(LabelParticulars particulars)
         {
@@ -117,6 +117,9 @@ namespace ELabel.Data
 
             if (particulars.OperatorType == FoodBusinessOperatorType.None || string.IsNullOrWhiteSpace(particulars.OperatorAddress))
                 yield return LabelGap.NoOperator;
+
+            if (particulars.SugarContent is null && particulars.Category is WineCategory.SparklingWine or WineCategory.QualitySparklingWine or WineCategory.QualityAromaticSparklingWine or WineCategory.AeratedSparklingWine)
+                yield return LabelGap.NoSugarContent;
         }
 
         private static IEnumerable<LabelGap> Gaps(float kilocalorie, int ingredients, int untranslatedIngredients, bool hasImage, ulong? ean)

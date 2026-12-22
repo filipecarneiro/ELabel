@@ -305,11 +305,6 @@ namespace ELabel.Areas.Admin.Controllers
                 ModelState.AddModelError("Logistics.Sku", $"SKU '{wineProductEditDto.Logistics.Sku}' is already used by another product. Each label needs its own SKU (for example, add the vintage: 0849-25).");
             }
 
-            if (wineProductEditDto.PackagingOperator.SameAsOperatorError(wineProductEditDto.FoodBusinessOperator) is string sameAsOperatorError)
-            {
-                ModelState.AddModelError("FoodBusinessOperator.Address", sameAsOperatorError);
-            }
-
             if (FindRepeatedIngredientIds(wineProductEditDto.ProductIngredients).Count > 0)
             {
                 ModelState.AddModelError("CustomError", "Duplicated ingredient! Please remove the repeated ingredient from the list.");
@@ -524,14 +519,13 @@ namespace ELabel.Areas.Admin.Controllers
                 if (product.Brand?.Length > 100)
                     results.Add(new ValidationResult("The brand has more than 100 characters."));
 
-                if (product.Volume != null && !volumeRange.IsValid(product.Volume))
+                if (product.Volume is null)
+                    results.Add(new ValidationResult(Product.VolumeRequiredMessage));
+                else if (!volumeRange.IsValid(product.Volume))
                     results.Add(new ValidationResult(Product.VolumeRangeMessage));
 
                 foreach (object part in new object?[] { product.WineInformation, product.NutritionInformation, product.NutritionInformation?.Energy, product.Logistics, product.FoodBusinessOperator, product.PackagingOperator, product.Portability }.OfType<object>())
                     Validator.TryValidateObject(part, new ValidationContext(part), results, validateAllProperties: true);
-
-                if (product.PackagingOperator.SameAsOperatorError(product.FoodBusinessOperator) is string sameAsOperatorError)
-                    results.Add(new ValidationResult(sameAsOperatorError));
 
                 errors.AddRange(results.Select(result => $"Row {row} ('{product.Name}'): {result.ErrorMessage}"));
             }

@@ -85,6 +85,16 @@ namespace ELabel.Tests
             await context.SaveChangesAsync(TestContext.Current.CancellationToken);
         }
 
+        /// <summary>Fills the particulars a label cannot be saved without.</summary>
+        public static Product WithParticulars(Product product)
+        {
+            product.Volume = 0.75f;
+            product.WineInformation.Category = WineCategory.Wine;
+            product.WineInformation.Alcohol = 12.5f;
+            product.FoodBusinessOperator = new FoodBusinessOperator { Type = FoodBusinessOperatorType.Bottler, Address = "Baião, Portugal" };
+            return product;
+        }
+
         public static Product NewProduct(string name, ushort? vintage = null, string? sku = null, ulong? ean = null)
         {
             return new Product

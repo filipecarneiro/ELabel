@@ -10,6 +10,7 @@ namespace ELabel.Models
         // Strings so the range compares as float: 0.01f is below the double 0.01.
         public const string MinVolume = "0.01";
         public const string MaxVolume = "60";
+        public const string VolumeRequiredMessage = "Give the nominal volume, a compulsory particular of Article 40 of Delegated Regulation (EU) 2019/33.";
         public const string VolumeRangeMessage = "The net volume must be between 0.01 and 60 liters.";
 
         [MaxLength(100)]

@@ -53,6 +53,24 @@ namespace ELabel.Tests
             Assert.Equal([LabelGap.NoOperator], Assert.Single((await ReadAsync()).Incomplete).Gaps);
         }
 
+        [Theory]
+        [InlineData(WineCategory.QualitySparklingWine, null, true)]
+        [InlineData(WineCategory.QualitySparklingWine, WineSugarContent.Brut, false)]
+        [InlineData(WineCategory.SemiSparklingWine, null, false)]
+        public async Task A_sparkling_wine_without_its_sugar_content_is_missing_it(WineCategory category, WineSugarContent? sugar, bool missing)
+        {
+            Product product = await AddCompleteProductAsync("Espumante");
+            using (ApplicationDbContext context = _database.CreateContext())
+            {
+                Product stored = await context.Product.SingleAsync(p => p.Id == product.Id, Token);
+                stored.WineInformation.Category = category;
+                stored.WineInformation.SugarContent = sugar;
+                await context.SaveChangesAsync(Token);
+            }
+
+            Assert.Equal(missing, (await ReadAsync()).Incomplete.Any(label => label.Gaps.Contains(LabelGap.NoSugarContent)));
+        }
+
         [Fact]
         public async Task An_ingredient_the_glossary_does_not_name_lists_the_languages_it_lacks()
         {

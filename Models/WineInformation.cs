@@ -17,7 +17,7 @@ namespace ELabel.Models
         public ushort? Vintage { get; set; }
 
         [Column("WineCategory")]
-        [RequiredIf($"{nameof(Dealcoholisation)}!={nameof(Dealcoholisation.None)}", ErrorMessage = "A de-alcoholised wine needs its category.")]
+        [Compulsory(ErrorMessage = "Give the category of the wine, a compulsory particular of Article 119(1)(a) of Regulation (EU) No 1308/2013.")]
         [Display(Name = "Category", Description = "Category of the grapevine product in Annex VII Part II of Regulation (EU) No 1308/2013.")]
         [EnumDataType(typeof(WineCategory))]
         public WineCategory? Category { get; set; }
@@ -28,6 +28,8 @@ namespace ELabel.Models
         public WineColour? Colour { get; set; }
 
         [Column("WineSugarContent")]
+        [RequiredIf($"{nameof(Category)}={nameof(WineCategory.SparklingWine)}|{nameof(WineCategory.QualitySparklingWine)}|{nameof(WineCategory.QualityAromaticSparklingWine)}|{nameof(WineCategory.AeratedSparklingWine)}",
+                    ErrorMessage = "A sparkling wine needs its sugar content (Article 52 of Delegated Regulation (EU) 2019/33).")]
         [Display(Name = "Sugar content", Description = "Term of Annex III of Delegated Regulation (EU) 2019/33: compulsory for sparkling wines, optional for the others.")]
         [EnumDataType(typeof(WineSugarContent))]
         public WineSugarContent? SugarContent { get; set; }
@@ -40,7 +42,7 @@ namespace ELabel.Models
         public string? Appellation { get; set; }
 
         [Column("WineAlcohol")]
-        [RequiredIf($"{nameof(Dealcoholisation)}!={nameof(Dealcoholisation.None)}", ErrorMessage = "A de-alcoholised wine needs its alcohol.")]
+        [Compulsory(ErrorMessage = "Give the actual alcoholic strength, a compulsory particular of Article 119(1)(c) of Regulation (EU) No 1308/2013.")]
         [Display(Name = "Alcohol", Description = "Alcohol on label (% vol.)")]
         [DisplayFormat(DataFormatString = "{0:G} % vol.")]
         [Range(0, 100)]
@@ -52,6 +54,10 @@ namespace ELabel.Models
         public Dealcoholisation Dealcoholisation { get; set; }
 
         [Column("WineGrowingZone")]
+        [RequiredIf($"{nameof(Dealcoholisation)}={nameof(Dealcoholisation.PartiallyDealcoholised)}", $"{nameof(Category)}={nameof(WineCategory.Wine)}", $"{nameof(ProtectedIndication)}=false",
+                    RequiredIfAttribute.Or,
+                    $"{nameof(Dealcoholisation)}={nameof(Dealcoholisation.PartiallyDealcoholised)}", $"{nameof(Category)}={nameof(WineCategory.AeratedSparklingWine)}",
+                    ErrorMessage = "A partially de-alcoholised wine needs its wine-growing zone.")]
         [Display(Name = "Wine-growing zone", Description = "Zone of Appendix I to Annex VII of Regulation (EU) No 1308/2013 where the grapes were harvested. It sets the minimum strength of the category.")]
         [EnumDataType(typeof(WineGrowingZone))]
         public WineGrowingZone? GrowingZone { get; set; }
@@ -74,7 +80,7 @@ namespace ELabel.Models
             if (Dealcoholisation == Dealcoholisation.None)
                 yield break;
 
-            // A missing category or alcohol is reported by RequiredIf.
+            // A missing category or alcohol is reported by Compulsory.
             if (Category is not WineCategory category || Alcohol is not float alcohol)
                 yield break;
 
@@ -94,9 +100,8 @@ namespace ELabel.Models
             if (alcohol <= 0.5f)
                 yield return new ValidationResult("A partially de-alcoholised wine has more than 0,5 % vol.", [nameof(Alcohol)]);
 
-            if (CategoryMinimumAlcohol.For(category, GrowingZone, ProtectedIndication) is not float minimum)
-                yield return new ValidationResult("A partially de-alcoholised wine needs its wine-growing zone.", [nameof(GrowingZone)]);
-            else if (alcohol >= minimum)
+            // A missing wine-growing zone is reported by RequiredIf.
+            if (CategoryMinimumAlcohol.For(category, GrowingZone, ProtectedIndication) is float minimum && alcohol >= minimum)
                 yield return new ValidationResult($"A partially de-alcoholised wine has less than the {minimum.ToString(CultureInfo.InvariantCulture)} % vol. its category needs before de-alcoholisation.", [nameof(Alcohol)]);
         }
     }

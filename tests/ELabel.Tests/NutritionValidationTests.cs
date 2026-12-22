@@ -74,12 +74,13 @@ namespace ELabel.Tests
 
         private static ProductExcelDto Row(string sku)
         {
-            Product product = TestDatabase.NewProduct("Reserva", 2025, sku);
+            Product product = TestDatabase.WithParticulars(TestDatabase.NewProduct("Reserva", 2025, sku));
 
             return new ProductExcelDto
             {
                 Id = product.Id,
                 Name = product.Name,
+                Volume = product.Volume,
                 WineInformation = product.WineInformation,
                 PackagingGases = product.PackagingGases,
                 NutritionInformation = product.NutritionInformation,

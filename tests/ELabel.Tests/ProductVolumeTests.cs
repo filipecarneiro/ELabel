@@ -11,7 +11,6 @@ namespace ELabel.Tests
         [InlineData(0.75f)]
         [InlineData(1.5f)]
         [InlineData(60f)]
-        [InlineData(null)]
         public void Volumes_from_a_miniature_to_a_keg_are_accepted(float? volume)
         {
             Assert.Empty(Validate(volume));
@@ -26,6 +25,12 @@ namespace ELabel.Tests
             ValidationResult error = Assert.Single(Validate(volume));
 
             Assert.Equal(Product.VolumeRangeMessage, error.ErrorMessage);
+        }
+
+        [Fact]
+        public void A_missing_volume_is_refused_as_a_compulsory_particular()
+        {
+            Assert.Equal(Product.VolumeRequiredMessage, Assert.Single(Validate(null)).ErrorMessage);
         }
 
         private static List<ValidationResult> Validate(float? volume)

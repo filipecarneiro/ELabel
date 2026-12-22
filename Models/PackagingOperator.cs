@@ -66,12 +66,6 @@ namespace ELabel.Models
 
         public bool IsShown() => Role != PackagingOperatorRole.None && (!string.IsNullOrWhiteSpace(Name) || !string.IsNullOrWhiteSpace(TradeName) || !string.IsNullOrWhiteSpace(Address));
 
-        /// <summary>A shared contact needs the operator's address; its name falls back to the producer's.</summary>
-        public string? SameAsOperatorError(FoodBusinessOperator? foodBusinessOperator) =>
-            Role != PackagingOperatorRole.None && SameAsOperator && string.IsNullOrWhiteSpace(foodBusinessOperator?.Address)
-                ? "The packaging manufacturer is the same as the food business operator, so give the operator's address."
-                : null;
-
         public PackagingOperator DeepCopy()
         {
             return (PackagingOperator)this.MemberwiseClone();

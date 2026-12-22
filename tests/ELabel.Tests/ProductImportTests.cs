@@ -56,8 +56,7 @@ namespace ELabel.Tests
         [Fact]
         public void Valid_rows_report_nothing()
         {
-            ProductExcelDto row = Row("RED-24");
-            row.Volume = 0.75f;
+            ProductExcelDto row = Row("RED-24", WineCategory.Wine);
 
             Assert.Empty(ProductController.ValidateImportedProducts([row]));
         }
@@ -65,13 +64,13 @@ namespace ELabel.Tests
         [Fact]
         public void Rows_breaking_the_form_rules_are_reported_with_their_excel_row()
         {
-            ProductExcelDto good = Row("RED-24");
-            ProductExcelDto volume = Row("RED-25");
+            ProductExcelDto good = Row("RED-24", WineCategory.Wine);
+            ProductExcelDto volume = Row("RED-25", WineCategory.Wine);
             volume.Name = "Magnum";
             volume.Volume = 750;
-            ProductExcelDto sku = Row("red 25");
+            ProductExcelDto sku = Row("red 25", WineCategory.Wine);
             sku.Name = "Lower";
-            ProductExcelDto vintage = Row("RED-26");
+            ProductExcelDto vintage = Row("RED-26", WineCategory.Wine);
             vintage.Name = "Future";
             vintage.WineInformation.Vintage = 3000;
 
@@ -86,7 +85,7 @@ namespace ELabel.Tests
         [Fact]
         public void A_row_without_a_name_is_reported()
         {
-            ProductExcelDto row = Row("RED-24");
+            ProductExcelDto row = Row("RED-24", WineCategory.Wine);
             row.Name = " ";
 
             Assert.Equal(["Row 2 (' '): The name is required."], ProductController.ValidateImportedProducts([row]));
@@ -125,13 +124,14 @@ namespace ELabel.Tests
 
         private static ProductExcelDto Row(string? sku, WineCategory? category = null)
         {
-            Product product = TestDatabase.NewProduct("Row", 2025, sku);
+            Product product = TestDatabase.WithParticulars(TestDatabase.NewProduct("Row", 2025, sku));
             product.WineInformation.Category = category;
 
             return new ProductExcelDto
             {
                 Id = product.Id,
                 Name = product.Name,
+                Volume = product.Volume,
                 WineInformation = product.WineInformation,
                 PackagingGases = product.PackagingGases,
                 NutritionInformation = product.NutritionInformation,

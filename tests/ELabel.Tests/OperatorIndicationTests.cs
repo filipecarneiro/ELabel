@@ -82,7 +82,7 @@ namespace ELabel.Tests
         [InlineData(null, null, null, null, null)]
         public void A_named_bottler_needs_an_address_and_a_Member_State_needs_its_place(string? bottlerName, string? bottlerAddress, string? place, string? country, string? member)
         {
-            FoodBusinessOperator client = new() { Type = FoodBusinessOperatorType.BottledFor, BottlerName = bottlerName, BottlerAddress = bottlerAddress, BottlingPlace = place, BottlingCountry = country };
+            FoodBusinessOperator client = new() { Type = FoodBusinessOperatorType.BottledFor, Address = "Baião", BottlerName = bottlerName, BottlerAddress = bottlerAddress, BottlingPlace = place, BottlingCountry = country };
 
             List<ValidationResult> results = [];
             Validator.TryValidateObject(client, new ValidationContext(client), results, validateAllProperties: true);
@@ -137,7 +137,7 @@ namespace ELabel.Tests
         [Fact]
         public void The_additional_information_moves_to_the_product_and_keeps_its_Excel_column()
         {
-            Product product = TestDatabase.NewProduct("Noted", 2025, "NOTED-25");
+            Product product = TestDatabase.WithParticulars(TestDatabase.NewProduct("Noted", 2025, "NOTED-25"));
             product.AdditionalInformation = "VAT No. PT 500000000";
 
             ProductExcelDto row = product.ToExcelDto();

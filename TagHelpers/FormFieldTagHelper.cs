@@ -76,7 +76,7 @@ namespace ELabel.TagHelpers
             get
             {
                 IReadOnlyList<object> validators = Expression.Metadata.ValidatorMetadata;
-                if (validators.OfType<RequiredAttribute>().Any())
+                if (validators.Any(validator => validator is RequiredAttribute or CompulsoryAttribute))
                     return true;
 
                 return validators.OfType<RequiredIfAttribute>().FirstOrDefault() is RequiredIfAttribute condition

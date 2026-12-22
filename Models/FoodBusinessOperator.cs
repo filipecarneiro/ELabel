@@ -12,6 +12,7 @@ namespace ELabel.Models
         [Column("FBOType")]
         [Ganss.Excel.Column("FBOType")]
         [Display(Name = "Type", Description = "Indication before the name, from Article 46 of Delegated Regulation (EU) 2019/33. Choose packager instead of bottler when the wine is not in bottles, such as a bag-in-box, a can or a keg, and bottled for when another company bottled it on your behalf.")]
+        [Compulsory(ErrorMessage = "Choose the indication of the bottler or of the operator that replaces it (Article 46 of Delegated Regulation (EU) 2019/33).")]
         public FoodBusinessOperatorType Type { get; set; }
 
         [Column("FBOName")]
@@ -25,6 +26,7 @@ namespace ELabel.Models
         [Column("FBOAddress")]
         [Ganss.Excel.Column("FBOAddress")]
         [Display(Name = "Address", Description = "For the wine label the local administrative area and the Member State are enough (Article 46(1)(f) of Delegated Regulation (EU) 2019/33). Give the full postal address when the packaging manufacturer reuses it, as Article 15(6) of Regulation (EU) 2025/40 requires one.")]
+        [Compulsory(ErrorMessage = "Give the address of the operator, at least its local administrative area and Member State.")]
         [StringLength(200)]
         [DataType(DataType.MultilineText)]
         [MaxLength(200)]
