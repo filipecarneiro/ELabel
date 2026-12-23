@@ -10,7 +10,7 @@ namespace ELabel.Models
     /// <remarks>
     /// (...)categories listed in this Part must be designated by the name of that category, followed by their specific name or, if appropriate, E number.
     /// </remarks>
-    /// <see cref="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20180101#tocId396"/>
+    /// <see cref="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02011R1169-20250401#tocId396"/>
     public enum IngredientListForCategoryFormat
     {
         [Display(Name = "Parentheses", Description = "category (ingredient1, ingredient2)")]

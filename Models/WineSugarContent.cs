@@ -7,7 +7,7 @@ namespace ELabel.Models
      *  
      *  EU Commission Delegated Regulation (EU) 2019/33 for **Sparkling wine** (Part A) and **Others** (Part B)
      *  ANNEX III
-     *  https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20231208#anx_III
+     *  https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02019R0033-20250118#anx_III
      * 
      *  Sparkling wines: Brut nature, Extra brut, Brut, Extra dry, Dry, Medium dry or Sweet. (7)
      *  Other wines: Dry, Medium dry, Medium sweet or Sweet (4)

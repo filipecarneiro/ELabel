@@ -10,7 +10,7 @@ namespace ELabel.Models
     /// <remarks>
     /// Regulated by Article 46 of Commission Delegated Regulation (EU) 2019/33.
     /// </remarks>
-    /// <see cref="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20231208#art_46"/>
+    /// <see cref="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02019R0033-20250118#art_46"/>
     public enum FoodBusinessOperatorType
     {
         [Display(Name = "(no title)", Description = "")]
