@@ -7,7 +7,7 @@ using Testcontainers.MsSql;
 namespace ELabel.ImageTests
 {
     /// <summary>
-    /// The image named by ELABEL_IMAGE next to SQL Server on one network, as the compose sample runs them.
+    /// The image named by ELABEL_IMAGE next to SQL Server on one network.
     /// </summary>
     public sealed class ImageStack : IAsyncLifetime
     {
@@ -34,7 +34,7 @@ namespace ELabel.ImageTests
 
             CancellationToken token = TestContext.Current.CancellationToken;
             _network = new NetworkBuilder().Build();
-            _database = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-CU19-ubuntu-22.04")
+            _database = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2025-CU11-GDR1-ubuntu-24.04")
                 .WithPassword(_saPassword)
                 .WithNetwork(_network)
                 .WithNetworkAliases(DatabaseAlias)

@@ -20,8 +20,7 @@ namespace ELabel.IntegrationTests
 
         private int _clients;
 
-        // The image the compose sample runs, so migrations are tested against the same server.
-        private readonly MsSqlContainer _database = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-CU19-ubuntu-22.04").Build();
+        private readonly MsSqlContainer _database = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2025-CU11-GDR1-ubuntu-24.04").Build();
 
         public async ValueTask InitializeAsync()
         {
