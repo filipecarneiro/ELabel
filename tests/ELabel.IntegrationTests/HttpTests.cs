@@ -64,6 +64,7 @@ namespace ELabel.IntegrationTests
         [InlineData("/Admin/Ingredient/Create")]
         [InlineData("/Admin/Product/Export")]
         [InlineData("/Admin/Product/Pdf/00000000-0000-0000-0000-000000000001?culture=pt")]
+        [InlineData("/Home/Info")]
         public async Task The_admin_needs_a_signed_in_user(string path)
         {
             HttpResponseMessage response = await NewClient().GetAsync(path, Token);
@@ -81,6 +82,17 @@ namespace ELabel.IntegrationTests
 
             Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
             Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/Admin/Product", Token)).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/Home/Info", Token)).StatusCode);
+        }
+
+        [Theory]
+        [InlineData("/")]
+        [InlineData("/Home/Privacy")]
+        public async Task The_home_pages_are_public(string path)
+        {
+            HttpResponseMessage response = await NewClient().GetAsync(path, Token);
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         }
 
         [Fact]

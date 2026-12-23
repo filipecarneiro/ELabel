@@ -12,7 +12,7 @@ namespace ELabel.Tests
     {
         private static readonly Assembly App = typeof(ApplicationDbContext).Assembly;
 
-        // The label and its images are public; everything else needs a signed-in user.
+        // The label, its images and the home pages are public; everything else needs a signed-in user.
         private static readonly string[] PublicControllers = ["HomeController", "LabelController", "ImageController"];
 
         [Fact]
@@ -37,7 +37,11 @@ namespace ELabel.Tests
                 .Where(method => method.GetCustomAttribute<AllowAnonymousAttribute>() != null)
                 .Select(method => $"{method.DeclaringType!.Name}.{method.Name}");
 
-            string[] expected = [.. PublicControllers, "LoginModel", "LogoutModel", "ProductController.Preview"];
+            string[] expected =
+            [
+                "LabelController", "ImageController", "LoginModel", "LogoutModel", "ProductController.Preview",
+                "HomeController.Index", "HomeController.Privacy", "HomeController.Error"
+            ];
             Assert.Equal(expected.Order(), anonymousTypes.Concat(anonymousActions).Order());
         }
 

@@ -7,7 +7,6 @@ using System.Diagnostics;
 
 namespace ELabel.Controllers
 {
-    [AllowAnonymous]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -21,16 +20,19 @@ namespace ELabel.Controllers
             _baseUrlProvider = baseUrlProvider;
         }
 
+        [AllowAnonymous]
         public IActionResult Index()
         {
             return View();
         }
 
+        [AllowAnonymous]
         public IActionResult Privacy()
         {
             return View();
         }
 
+        // Shows the proxy settings and the request headers, so only a signed-in user sees it.
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Info()
         {
@@ -52,6 +54,7 @@ namespace ELabel.Controllers
             return View();
         }
 
+        [AllowAnonymous]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error([FromRoute] int? id)
         {
