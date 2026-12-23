@@ -23,6 +23,10 @@ jobs:
           TAG: ${{ github.event.release.tag_name }}
         run: echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
 
+      # The default builder can refuse the SBOM and provenance of the published image.
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
       - name: Build the image for the smoke tests
         uses: docker/build-push-action@v7
         with:
@@ -71,5 +75,7 @@ jobs:
           file: ./Dockerfile
           build-args: VERSION=${{ steps.version.outputs.version }}
           push: true
+          provenance: mode=max
+          sbom: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
