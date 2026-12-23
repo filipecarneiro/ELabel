@@ -70,9 +70,11 @@ namespace ELabel.ImageTests
             {
                 ["Name"] = "Image PDF",
                 ["Volume"] = "0.75",
-                ["WineInformation.Type"] = "1",
+                ["WineInformation.Category"] = "1",
+                ["WineInformation.Alcohol"] = "12.5",
                 ["__RequestVerificationToken"] = AntiforgeryToken().Match(form).Groups[1].Value
             }), Token);
+            Assert.Equal(HttpStatusCode.Redirect, created.StatusCode);
             string id = created.Headers.Location!.OriginalString.Split('/')[^1];
 
             HttpResponseMessage pdf = await client.GetAsync($"/Admin/Product/Pdf/{id}?culture=el", Token);
