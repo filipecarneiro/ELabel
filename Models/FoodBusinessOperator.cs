@@ -76,11 +76,10 @@ namespace ELabel.Models
 
         [Column("FBOBottlingCountry")]
         [Ganss.Excel.Column("FBOBottlingCountry")]
-        [Display(Name = "Member State of bottling", Description = "Two-letter code, only when the wine was bottled in another Member State.")]
-        [RegularExpression("^[A-Z]{2}$", ErrorMessage = Logistics.CountryCodeMessage)]
-        [StringLength(2, ErrorMessage = Logistics.CountryCodeMessage)]
-        [DataType(DataType.Text)]
-        [MaxLength(2, ErrorMessage = Logistics.CountryCodeMessage)]
+        [Display(Name = "Member State of bottling", Description = "Only when the wine was bottled in another Member State.")]
+        [CountryCode(MemberStateOnly = true, ErrorMessage = Logistics.MemberStateMessage)]
+        [StringLength(2, ErrorMessage = Logistics.MemberStateMessage)]
+        [MaxLength(2, ErrorMessage = Logistics.MemberStateMessage)]
         public string? BottlingCountry { get; set; }
 
         public bool IsBottledFor() => Type == FoodBusinessOperatorType.BottledFor;

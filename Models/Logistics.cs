@@ -1,3 +1,4 @@
+using ELabel.Validation;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -8,11 +9,12 @@ namespace ELabel.Models
     [Display(Name = "Logistics", Description = "The country of origin gives the indication of provenance of Article 45 of Delegated Regulation (EU) 2019/33. The e-label shows the EAN/GTIN; the SKU stays in the admin.")]
     public class Logistics
     {
-        public const string CountryCodeMessage = "Enter the two-letter ISO 3166-1 code in capitals, such as PT.";
+        public const string CountryCodeMessage = "Choose a country from the list; a file gives its two-letter ISO 3166-1 code in capitals, such as PT.";
+        public const string MemberStateMessage = "Choose a Member State from the list; a file gives its two-letter ISO 3166-1 code in capitals, such as ES.";
 
         [Column("Country")]
-        [Display(Name = "Country of origin", Description = "Enter the ISO 3166-1 two-letter country code.")]
-        [RegularExpression("^[A-Z]{2}$", ErrorMessage = CountryCodeMessage)]
+        [Display(Name = "Country of origin", Description = "Stored and exported as its ISO 3166-1 code.")]
+        [CountryCode(ErrorMessage = CountryCodeMessage)]
         [StringLength(2, ErrorMessage = CountryCodeMessage)]
         [DataType(DataType.Text)]
         [MaxLength(2, ErrorMessage = CountryCodeMessage)]

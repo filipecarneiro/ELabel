@@ -1,3 +1,4 @@
+using ELabel.Localization;
 using ELabel.Validation;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Http;
@@ -160,6 +161,9 @@ namespace ELabel.TagHelpers
             ModelExplorer explorer = expression.ModelExplorer;
             Type type = expression.Metadata.UnderlyingOrModelType;
 
+            if (expression.Metadata.ValidatorMetadata.OfType<CountryCodeAttribute>().FirstOrDefault() is CountryCodeAttribute country)
+                return generator.GenerateSelect(ViewContext, explorer, "(none)", expression.Name, CountryItems(country, explorer.Model as string), allowMultiple: false, htmlAttributes: ControlAttributes("form-select"));
+
             if (expression.Metadata.IsEnum)
             {
                 IEnumerable<SelectListItem> items = (expression.Metadata.EnumGroupedDisplayNamesAndValues ?? []).Select(pair => new SelectListItem(pair.Key.Name, pair.Value));
@@ -182,6 +186,29 @@ namespace ELabel.TagHelpers
             // A file input never echoes a value.
             object? value = type == typeof(IFormFile) ? null : explorer.Model;
             return generator.GenerateTextBox(ViewContext, explorer, expression.Name, value, format: null, htmlAttributes: attributes);
+        }
+
+        /// <summary>
+        /// The countries by English name with their code, the Member States first; a stored code the list lacks stays as an option,
+        /// so saving reports it instead of clearing it.
+        /// </summary>
+        internal static IEnumerable<SelectListItem> CountryItems(CountryCodeAttribute country, string? current)
+        {
+            SelectListGroup memberStates = new() { Name = "Member States" };
+            SelectListGroup others = new() { Name = "Other countries" };
+            IEnumerable<SelectListItem> countries = CountryCodeAttribute.Names.Names
+                .Where(pair => !country.MemberStateOnly || MemberStates.Codes.Contains(pair.Key))
+                .Select(pair => (Code: pair.Key, Name: pair.Value.GetValueOrDefault("en") ?? pair.Key))
+                .OrderBy(pair => !MemberStates.Codes.Contains(pair.Code))
+                .ThenBy(pair => pair.Name, StringComparer.Create(System.Globalization.CultureInfo.InvariantCulture, ignoreCase: true))
+                .Select(pair => new SelectListItem($"{pair.Name} ({pair.Code})", pair.Code)
+                {
+                    Group = country.MemberStateOnly ? null : MemberStates.Codes.Contains(pair.Code) ? memberStates : others,
+                });
+
+            return !string.IsNullOrEmpty(current) && !country.IsValid(current)
+                ? countries.Prepend(new SelectListItem($"{current} (not in the list)", current))
+                : countries;
         }
 
         // Not ulong: it holds codes such as the EAN, whose digits a number input would round and let the wheel change.

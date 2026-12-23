@@ -148,6 +148,8 @@ namespace ELabel.IntegrationTests
             Assert.Matches("<input[^>]*aria-describedby=\"Volume-help\"[^>]*id=\"Volume\"|<input[^>]*id=\"Volume\"[^>]*aria-describedby=\"Volume-help\"", page);
             Assert.Contains("id=\"Volume-help\"", page);
             Assert.Matches("id=\"Volume\"[^>]*>\\s*<span class=\"input-group-text\">l</span>", page);
+            Assert.Matches("<select[^>]*id=\"Logistics_Country\"[^>]*>\\s*<option value=\"\">\\(none\\)</option>\\s*<optgroup label=\"Member States\">\\s*<option value=\"AT\">Austria \\(AT\\)</option>", page);
+            Assert.Matches("<select[^>]*id=\"FoodBusinessOperator_BottlingCountry\"[^>]*>\\s*<option value=\"\">\\(none\\)</option>\\s*<option value=\"AT\">Austria \\(AT\\)</option>", page);
             Match nav = Regex.Match(page, "<nav [^>]*id=\"section-nav\"[^>]*>(.*?)</nav>", RegexOptions.Singleline);
             Assert.True(nav.Success);
             Assert.Equal(10, Regex.Count(nav.Groups[1].Value, "<a class=\"nav-link text-nowrap\" href=\"#[a-z]+\">"));
