@@ -1,5 +1,6 @@
 version: 2
 
+# No version pull requests: updates are committed to main by hand. Security alerts do not depend on this file.
 updates:
   - package-ecosystem: nuget
     directories:
@@ -7,6 +8,7 @@ updates:
       - /tests/*
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
     groups:
       # One pull request for the minor and patch updates of the week; majors come one by one.
       nuget-minor-and-patch:
@@ -16,16 +18,19 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
 
   - package-ecosystem: docker-compose
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
     groups:
       github-actions:
         patterns: ["*"]
