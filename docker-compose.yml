@@ -14,6 +14,9 @@ services:
       ConnectionStrings__DefaultConnection: 'Server=elabel_db;Database=elabel;User id=sa;Password=${MSSQL_SA_PASSWORD};Trust Server Certificate=true'
       Producer__Name: 'My Winery'
       ELABEL_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      # Optional: the admin on a port of its own. See "Admin on a port of its own" in the README.
+#      ELABEL_ADMIN_PORT: 8081
+#      ELABEL_PUBLIC_URL: 'https://labels.example.com'
     depends_on:
       db:
         condition: service_healthy

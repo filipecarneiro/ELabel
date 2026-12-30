@@ -28,4 +28,24 @@ namespace ELabel.Extensions
             return $"{request.Scheme}://{request.Host}{request.PathBase}";
         }
     }
+
+    /// <summary>
+    /// The address of ELABEL_PUBLIC_URL, whichever one the request came to.
+    /// </summary>
+    public sealed class ConfiguredBaseUrlProvider(string publicUrl) : IBaseUrlProvider
+    {
+        public string GetBaseUrl() => publicUrl;
+    }
+
+    public static class BaseUrlProviderExtensions
+    {
+        public static IServiceCollection AddBaseUrlProvider(this IServiceCollection services, IConfiguration configuration)
+        {
+            string? publicUrl = PublicUrl.Read(configuration);
+
+            return publicUrl == null
+                ? services.AddScoped<IBaseUrlProvider, RequestBaseUrlProvider>()
+                : services.AddSingleton<IBaseUrlProvider>(new ConfiguredBaseUrlProvider(publicUrl));
+        }
+    }
 }

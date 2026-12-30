@@ -1045,6 +1045,90 @@ namespace ELabel.IntegrationTests
             Assert.Contains("site administrator", page);
         }
 
+        [Theory]
+        [InlineData("/Admin")]
+        [InlineData("/admin/product")]
+        [InlineData("/%41dmin/Product")]
+        [InlineData("/Admin/Product/Preview/00000000-0000-0000-0000-000000000001")]
+        [InlineData(LoginPath)]
+        [InlineData("/identity/account/logout")]
+        [InlineData("/Home/Info")]
+        [InlineData("/home/info/1")]
+        public async Task With_an_admin_port_the_admin_is_a_404_on_the_public_one(string path)
+        {
+            HttpResponseMessage response = await NewClient(AppWithAdminPort(), PublicPort).GetAsync(path, Token);
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+            Assert.DoesNotContain("href=\"/Admin\"", await response.Content.ReadAsStringAsync(Token));
+        }
+
+        [Fact]
+        public async Task With_an_admin_port_a_login_posted_to_the_public_one_is_a_404()
+        {
+            FormUrlEncodedContent form = new(new Dictionary<string, string> { ["Input.Username"] = DatabaseInitializer.AdminName, ["Input.Password"] = ELabelFactory.AdminPassword });
+
+            HttpResponseMessage response = await NewClient(AppWithAdminPort(), PublicPort).PostAsync(LoginPath, form, Token);
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [Theory]
+        [InlineData("/")]
+        [InlineData("/Home/Privacy")]
+        [InlineData("/healthz")]
+        [InlineData("/css/label.min.css")]
+        [InlineData("/l/HTTP-ADMINPORT-1")]
+        public async Task With_an_admin_port_the_public_pages_answer_on_both(string path)
+        {
+            await AddProductAsync("HTTP-ADMINPORT-1");
+            WebApplicationFactory<Program> app = AppWithAdminPort();
+
+            Assert.Equal(HttpStatusCode.OK, (await NewClient(app, PublicPort).GetAsync(path, Token)).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await NewClient(app, AdminPort).GetAsync(path, Token)).StatusCode);
+        }
+
+        [Fact]
+        public async Task With_an_admin_port_the_admin_works_there_and_its_qr_code_opens_the_public_address()
+        {
+            Product product = await AddProductAsync("HTTP-ADMINPORT-2");
+            HttpClient client = NewClient(AppWithAdminPort(), AdminPort);
+            HttpResponseMessage login = await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            string details = await client.GetStringAsync($"/Admin/Product/Details/{product.Id}", Token);
+
+            Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
+            Assert.Contains("https://labels.example/l/HTTP-ADMINPORT-2", details);
+            Assert.DoesNotContain("http://localhost/l/", details);
+            Assert.Contains("href=\"/Admin\"", await client.GetStringAsync("/", Token));
+        }
+
+        [Fact]
+        public async Task Without_an_admin_port_the_qr_code_keeps_the_address_in_use()
+        {
+            Product product = await AddProductAsync("HTTP-ADMINPORT-3");
+            HttpClient client = NewClient();
+            await PostLoginAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            string details = await client.GetStringAsync($"/Admin/Product/Details/{product.Id}", Token);
+
+            Assert.Contains("http://localhost/l/HTTP-ADMINPORT-3", details);
+            Assert.Contains("href=\"/Admin\"", await client.GetStringAsync("/", Token));
+        }
+
+        private const int PublicPort = 8080;
+        private const int AdminPort = 8081;
+
+        private WebApplicationFactory<Program> AppWithAdminPort() => _factory.WithWebHostBuilder(host => host
+            .UseSetting("ADMIN_PORT", AdminPort.ToString())
+            .UseSetting("PUBLIC_URL", "https://labels.example"));
+
+        private HttpClient NewClient(WebApplicationFactory<Program> app, int port)
+        {
+            HttpClient client = _factory.NewClient(app);
+            client.DefaultRequestHeaders.Add(ELabelFactory.LocalPortHeader, port.ToString());
+            return client;
+        }
+
         private HttpClient NewClient() => _factory.NewClient();
 
         private static async Task<HttpResponseMessage> PostLoginAsync(HttpClient client, string userName, string password, string? returnUrl = null)

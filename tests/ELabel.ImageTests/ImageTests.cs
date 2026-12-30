@@ -1,3 +1,4 @@
+using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Containers;
 using System.Net;
 using System.Text.RegularExpressions;
@@ -111,6 +112,26 @@ namespace ELabel.ImageTests
         }
 
         [Fact]
+        public async Task With_an_admin_port_the_image_listens_on_both_and_keeps_the_admin_on_one()
+        {
+            SkipWithoutImage();
+            await using IContainer app = _stack.AppContainer(withAdminPassword: true)
+                .WithEnvironment("ELABEL_ADMIN_PORT", "8081")
+                .WithEnvironment("ELABEL_PUBLIC_URL", "https://labels.example")
+                .WithPortBinding(8080, assignRandomHostPort: true)
+                .WithPortBinding(8081, assignRandomHostPort: true)
+                .WithWaitStrategy(Wait.ForUnixContainer().UntilHttpRequestIsSucceeded(request => request.ForPort(8080).ForPath("/healthz")))
+                .Build();
+            await app.StartAsync(Token);
+            HttpClient publicClient = NewClient(new Uri($"http://{app.Hostname}:{app.GetMappedPublicPort(8080)}"));
+            HttpClient adminClient = NewClient(new Uri($"http://{app.Hostname}:{app.GetMappedPublicPort(8081)}"));
+
+            Assert.Equal(HttpStatusCode.OK, (await publicClient.GetAsync("/", Token)).StatusCode);
+            Assert.Equal(HttpStatusCode.NotFound, (await publicClient.GetAsync(LoginPath, Token)).StatusCode);
+            Assert.Equal(HttpStatusCode.OK, (await adminClient.GetAsync(LoginPath, Token)).StatusCode);
+        }
+
+        [Fact]
         public async Task The_app_logs_no_errors_while_serving()
         {
             SkipWithoutImage();
@@ -133,10 +154,12 @@ namespace ELabel.ImageTests
             Assert.Equal(HttpStatusCode.Redirect, login.StatusCode);
         }
 
-        private HttpClient NewClient()
+        private HttpClient NewClient() => NewClient(_stack.BaseAddress);
+
+        private static HttpClient NewClient(Uri address)
         {
             HttpClientHandler handler = new() { AllowAutoRedirect = false };
-            return new HttpClient(handler) { BaseAddress = _stack.BaseAddress };
+            return new HttpClient(handler) { BaseAddress = address };
         }
 
         private static void SkipWithoutImage()

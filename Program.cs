@@ -31,6 +31,8 @@ builder.Services.Configure<Producer>(builder.Configuration.GetSection("Producer"
 // Load environment variable with ELABEL prefix
 builder.Configuration.AddEnvironmentVariables(prefix: "ELABEL_");
 
+builder.AddAdminPort();
+
 builder.Services.AddELabelIdentity();
 builder.Services.AddLoginRateLimiter();
 builder.Services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database");
@@ -52,7 +54,7 @@ builder.Services.AddSingleton<IProvenancePhrases>(ProvenancePhrases.LoadEmbedded
 builder.Services.AddControllersWithViews(IdentitySetup.RequireSignedInUser).AddViewLocalization();
 builder.Services.AddSingleton<IStringLocalizerFactory, ResourceManagerStringLocalizerFactory>();
 builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<IBaseUrlProvider, RequestBaseUrlProvider>();
+builder.Services.AddBaseUrlProvider(builder.Configuration);
 builder.Services.AddScoped<ELabel.Labels.LabelReader>();
 builder.Services.AddScoped<ELabel.Labels.LabelPdf>();
 builder.Services.AddScoped<ELabel.Data.DashboardReader>();
@@ -154,6 +156,7 @@ app.UseStaticFiles(new StaticFileOptions
 });
 
 app.UseRouting();
+app.UseAdminPort();
 app.UseRateLimiter();
 
 var locOptions = app.Services.GetService<IOptions<RequestLocalizationOptions>>();

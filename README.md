@@ -162,6 +162,35 @@ The app listens on HTTP and expects a reverse proxy to end TLS:
 - The app sends its own `Content-Security-Policy` (on the public pages), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` and `Permissions-Policy`. The proxy must not add them again, or browsers receive two values.
 - The app trusts `X-Forwarded-For` and `X-Forwarded-Proto` only from the proxy, so the login limit counts each visitor's own address. Name the proxy with `KnownProxy` (one IP address) or `KnownNetworks` (comma-separated CIDR ranges; by default the private ranges `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`).
 
+### Admin on a port of its own
+
+By default the labels and the admin share one port. To keep the admin off the Internet, give it another one:
+
+| Variable | Value |
+|---|---|
+| `ELABEL_ADMIN_PORT` | The port of the admin inside the container, such as `8081`. It must differ from the public port |
+| `ELABEL_PUBLIC_URL` | The address where consumers open the labels, such as `https://labels.example.com`. QR codes use it, because the admin is then open at another address |
+
+`ELABEL_ADMIN_PORT` needs `ELABEL_PUBLIC_URL`: the app does not start without it. With both:
+
+- The public port (`8080`) serves the labels, their images, the home page and `/healthz`. `/Admin`, `/Identity` and `/Home/Info` answer 404 there.
+- The admin port serves everything, so previews work.
+
+Publish the admin port only where administrators can reach it, on an internal address of the server for example:
+
+```yaml
+    ports:
+      - 80:8080
+      - 192.0.2.10:8081:8081
+    environment:
+      ELABEL_ADMIN_PORT: 8081
+      ELABEL_PUBLIC_URL: https://labels.example.com
+```
+
+- Without an address, Docker publishes the port on every interface, past host firewalls such as `ufw`.
+- The admin port speaks HTTP. Put a proxy that ends TLS in front of it, or reach it through a VPN or an SSH tunnel, so the password does not cross a network in clear text.
+- Open the admin by a host name other than the public one. A browser that received `Strict-Transport-Security` from the public site asks for HTTPS on every port of that name.
+
 ## 🙋 Contributing
 
 Contributions are welcome! Please read our [contributing guidelines](https://github.com/filipecarneiro/ELabel/blob/main/CONTRIBUTING.md) before getting started.

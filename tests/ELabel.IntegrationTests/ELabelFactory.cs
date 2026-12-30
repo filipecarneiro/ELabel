@@ -18,6 +18,9 @@ namespace ELabel.IntegrationTests
         /// <summary>Test-only header that gives a client its own remote address, as the test server has none.</summary>
         public const string ClientAddressHeader = "X-Test-Client-Address";
 
+        /// <summary>Test-only header that sets the port the client connected to, as the test server has none.</summary>
+        public const string LocalPortHeader = "X-Test-Local-Port";
+
         private int _clients;
 
         private readonly MsSqlContainer _database = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2025-CU11-GDR1-ubuntu-24.04").Build();
@@ -56,6 +59,8 @@ namespace ELabel.IntegrationTests
                 {
                     if (IPAddress.TryParse(context.Request.Headers[ClientAddressHeader], out IPAddress? address))
                         context.Connection.RemoteIpAddress = address;
+                    if (int.TryParse(context.Request.Headers[LocalPortHeader], out int port))
+                        context.Connection.LocalPort = port;
                     await nextMiddleware(context);
                 });
                 next(app);
