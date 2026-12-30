@@ -12,6 +12,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using System.Net;
 using System.Text.RegularExpressions;
 
@@ -326,6 +327,30 @@ namespace ELabel.IntegrationTests
 
             Assert.Equal(HttpStatusCode.OK, locked.StatusCode);
             Assert.Contains("Too many failed attempts", await locked.Content.ReadAsStringAsync(Token));
+        }
+
+        [Fact]
+        public async Task Each_failed_login_is_logged_with_the_address_and_never_the_name()
+        {
+            const string userName = "logged-user";
+            using RecordingLoggerProvider log = new();
+            WebApplicationFactory<Program> app = _factory.WithWebHostBuilder(host => host.ConfigureServices(services => services.AddSingleton<ILoggerProvider>(log)));
+            HttpClient client = _factory.NewClient(app);
+            string address = client.DefaultRequestHeaders.GetValues(ELabelFactory.ClientAddressHeader).Single();
+            string token = await GetLoginTokenAsync(client);
+            using (IServiceScope scope = app.Services.CreateScope())
+                await scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>().CreateAsync(new IdentityUser { UserName = userName }, "Logged-User-Password1");
+
+            await PostLoginAsync(client, token, "nobody-at-all", "wrong-Password1", null);
+            for (int attempt = 0; attempt <= IdentitySetup.MaxFailedLoginAttempts; attempt++)
+                await PostLoginAsync(client, token, userName, "wrong-Password1", null);
+
+            string[] failures = [.. log.Entries.Where(entry => entry.Level == LogLevel.Warning && entry.Message.StartsWith("Login from")).Select(entry => entry.Message)];
+            string wrong = $"Login from {address} failed: wrong username or password";
+            string locked = $"Login from {address} failed: the account is locked out";
+            // The attempt that reaches the limit already finds the account locked.
+            Assert.Equal([.. Enumerable.Repeat(wrong, IdentitySetup.MaxFailedLoginAttempts), locked, locked], failures);
+            Assert.DoesNotContain(log.Entries, entry => entry.Message.Contains(userName) || entry.Message.Contains("nobody-at-all") || entry.Message.Contains("wrong-Password1"));
         }
 
         [Fact]

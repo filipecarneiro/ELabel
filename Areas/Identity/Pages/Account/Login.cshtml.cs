@@ -115,16 +115,15 @@ namespace ELabel.Areas.Identity.Pages.Account
                     return LocalRedirect(returnUrl);
                 }
 
+                LogFailure(result.IsLockedOut ? "the account is locked out"
+                    : result.RequiresTwoFactor ? "the account requires two-factor authentication, which is not supported"
+                    : "wrong username or password");
+
                 if (result.IsLockedOut)
                 {
-                    _logger.LogWarning("Login refused for {UserName}: the account is locked out", Input.Username);
                     ModelState.AddModelError(string.Empty, "Too many failed attempts. Try again later.");
                     return Page();
                 }
-
-                // There is no two-factor page: such an account is refused here, with the reason in the log.
-                if (result.RequiresTwoFactor)
-                    _logger.LogWarning("Login refused for {UserName}: the account requires two-factor authentication, which is not supported", Input.Username);
 
                 ModelState.AddModelError(string.Empty, "Invalid login attempt.");
                 return Page();
@@ -132,6 +131,12 @@ namespace ELabel.Areas.Identity.Pages.Account
 
             // If we got this far, something failed, redisplay form
             return Page();
+        }
+
+        // Never the username: people type their password there by mistake, and an attacker chooses the text.
+        private void LogFailure(string reason)
+        {
+            _logger.LogWarning("Login from {ClientAddress} failed: {Reason}", HttpContext.Connection.RemoteIpAddress, reason);
         }
     }
 }
