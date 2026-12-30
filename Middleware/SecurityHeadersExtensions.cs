@@ -1,3 +1,5 @@
+using ELabel.Turnstile;
+
 namespace ELabel.Middleware
 {
     /// <summary>
@@ -14,15 +16,33 @@ namespace ELabel.Middleware
             "base-uri 'none'; form-action 'self'; frame-ancestors 'none'; " +
             "require-trusted-types-for 'script'; trusted-types 'none'";
 
+        private const string TurnstileOrigin = "https://challenges.cloudflare.com";
+
         public const string CrossOriginOpenerPolicy = "same-origin";
 
         public const string PermissionsPolicy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()";
 
-        // The admin and its login share a layout that this policy does not cover, so they get no CSP.
+        // The scripts and styles of the admin are not ready for a policy, so it gets no CSP.
         private static readonly PathString[] AdminPaths = [new("/Admin"), new("/Identity")];
+
+        private static readonly PathString LoginPath = new("/Identity/Account/Login");
+
+        /// <summary>
+        /// The policy of the login page: its own files, and Turnstile only when it is on. No Trusted Types, as jQuery writes HTML.
+        /// </summary>
+        public static string LoginContentSecurityPolicy(bool withTurnstile)
+        {
+            string turnstile = withTurnstile ? $" {TurnstileOrigin}" : "";
+
+            return $"default-src 'none'; script-src 'self'{turnstile}; frame-src {(withTurnstile ? TurnstileOrigin : "'none'")}; " +
+                "style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; " +
+                "base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+        }
 
         public static IApplicationBuilder UseSecurityHeaders(this IApplicationBuilder app)
         {
+            string loginPolicy = LoginContentSecurityPolicy(app.ApplicationServices.GetRequiredService<TurnstileSettings>().Enabled);
+
             return app.Use(async (context, next) =>
             {
                 IHeaderDictionary headers = context.Response.Headers;
@@ -32,7 +52,9 @@ namespace ELabel.Middleware
                 headers["Permissions-Policy"] = PermissionsPolicy;
                 headers["Cross-Origin-Opener-Policy"] = CrossOriginOpenerPolicy;
 
-                if (!AdminPaths.Any(path => context.Request.Path.StartsWithSegments(path)))
+                if (context.Request.Path.StartsWithSegments(LoginPath))
+                    headers.ContentSecurityPolicy = loginPolicy;
+                else if (!AdminPaths.Any(path => context.Request.Path.StartsWithSegments(path)))
                     headers.ContentSecurityPolicy = PublicContentSecurityPolicy;
 
                 await next(context);

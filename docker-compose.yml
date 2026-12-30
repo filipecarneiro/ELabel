@@ -17,6 +17,9 @@ services:
       # Optional: the admin on a port of its own. See "Admin on a port of its own" in the README.
 #      ELABEL_ADMIN_PORT: 8081
 #      ELABEL_PUBLIC_URL: 'https://labels.example.com'
+      # Optional: Cloudflare Turnstile on the login. See "Bot check on the login" in the README.
+#      ELABEL_TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY}
+#      ELABEL_TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY}
     depends_on:
       db:
         condition: service_healthy

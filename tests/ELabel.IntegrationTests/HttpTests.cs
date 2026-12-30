@@ -2,11 +2,13 @@ using ELabel.Data;
 using ELabel.Mappings;
 using ELabel.Middleware;
 using ELabel.Models;
+using ELabel.Turnstile;
 using Ganss.Excel;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
@@ -354,6 +356,81 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
+        public async Task Without_turnstile_the_login_page_loads_nothing_from_cloudflare()
+        {
+            Assert.DoesNotContain("turnstile", await NewClient().GetStringAsync(LoginPath, Token), StringComparison.OrdinalIgnoreCase);
+        }
+
+        [Fact]
+        public async Task With_turnstile_the_login_page_shows_the_widget_and_its_policy_allows_it()
+        {
+            HttpResponseMessage response = await _factory.NewClient(AppWithTurnstile(HttpStatusCode.OK, "{}")).GetAsync(LoginPath, Token);
+
+            string page = await response.Content.ReadAsStringAsync(Token);
+            Assert.Contains("data-sitekey=\"test-site-key\"", page);
+            Assert.DoesNotContain("test-secret-key", page);
+            Assert.Equal(SecurityHeadersExtensions.LoginContentSecurityPolicy(withTurnstile: true), response.Headers.GetValues("Content-Security-Policy").Single());
+        }
+
+        [Theory]
+        [InlineData(HttpStatusCode.OK, """{"success":true}""", null)]
+        [InlineData(HttpStatusCode.OK, """{"success":false,"error-codes":["invalid-input-response"]}""", "Complete the verification below")]
+        [InlineData(HttpStatusCode.BadGateway, "<html></html>", "The verification service is not available")]
+        public async Task With_turnstile_the_right_password_enters_only_when_cloudflare_agrees(HttpStatusCode status, string answer, string? error)
+        {
+            HttpClient client = _factory.NewClient(AppWithTurnstile(status, answer));
+
+            HttpResponseMessage login = await PostLoginWithTurnstileAsync(client, DatabaseInitializer.AdminName, ELabelFactory.AdminPassword);
+
+            Assert.Equal(error == null ? HttpStatusCode.Redirect : HttpStatusCode.OK, login.StatusCode);
+            if (error != null)
+                Assert.Contains(error, await login.Content.ReadAsStringAsync(Token));
+        }
+
+        [Fact]
+        public async Task Logins_that_fail_turnstile_do_not_lock_the_account()
+        {
+            const string userName = "turnstile-user";
+            WebApplicationFactory<Program> app = AppWithTurnstile(HttpStatusCode.OK, """{"success":false,"error-codes":["invalid-input-response"]}""");
+            using IServiceScope scope = app.Services.CreateScope();
+            UserManager<IdentityUser> users = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+            IdentityUser user = new() { UserName = userName };
+            await users.CreateAsync(user, "Turnstile-User-Password1");
+            HttpClient client = _factory.NewClient(app);
+
+            for (int attempt = 0; attempt <= IdentitySetup.MaxFailedLoginAttempts; attempt++)
+                await PostLoginWithTurnstileAsync(client, userName, "wrong-Password1");
+
+            using IServiceScope check = app.Services.CreateScope();
+            UserManager<IdentityUser> checkUsers = check.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+            Assert.Equal(0, await checkUsers.GetAccessFailedCountAsync((await checkUsers.FindByNameAsync(userName))!));
+        }
+
+        private WebApplicationFactory<Program> AppWithTurnstile(HttpStatusCode status, string answer) => _factory.WithWebHostBuilder(host => host
+            .UseSetting("TURNSTILE_SITE_KEY", "test-site-key")
+            .UseSetting("TURNSTILE_SECRET_KEY", "test-secret-key")
+            .ConfigureTestServices(services => services.AddHttpClient<TurnstileVerifier>().ConfigurePrimaryHttpMessageHandler(() => new FakeCloudflare(status, answer))));
+
+        private static async Task<HttpResponseMessage> PostLoginWithTurnstileAsync(HttpClient client, string userName, string password)
+        {
+            FormUrlEncodedContent form = new(new Dictionary<string, string>
+            {
+                ["Input.Username"] = userName,
+                ["Input.Password"] = password,
+                [TurnstileVerifier.TokenField] = "token-of-the-widget",
+                ["__RequestVerificationToken"] = await GetLoginTokenAsync(client)
+            });
+
+            return await client.PostAsync(LoginPath, form, Token);
+        }
+
+        private sealed class FakeCloudflare(HttpStatusCode status, string answer) : HttpMessageHandler
+        {
+            protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>
+                Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent(answer) });
+        }
+
+        [Fact]
         public async Task A_label_is_public_and_found_by_its_sku()
         {
             Product product = await AddProductAsync("HTTP-TEST-24");
@@ -512,12 +589,12 @@ namespace ELabel.IntegrationTests
         }
 
         [Fact]
-        public async Task The_admin_login_gets_the_security_headers_but_no_content_security_policy()
+        public async Task The_admin_login_gets_the_security_headers_and_a_policy_of_its_own()
         {
             HttpResponseMessage response = await NewClient().GetAsync(LoginPath, Token);
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.False(response.Headers.Contains("Content-Security-Policy"));
+            Assert.Equal(SecurityHeadersExtensions.LoginContentSecurityPolicy(withTurnstile: false), response.Headers.GetValues("Content-Security-Policy").Single());
             Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
             Assert.Equal("DENY", response.Headers.GetValues("X-Frame-Options").Single());
             Assert.Equal("same-origin", response.Headers.GetValues("Cross-Origin-Opener-Policy").Single());

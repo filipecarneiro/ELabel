@@ -191,6 +191,21 @@ Publish the admin port only where administrators can reach it, on an internal ad
 - The admin port speaks HTTP. Put a proxy that ends TLS in front of it, or reach it through a VPN or an SSH tunnel, so the password does not cross a network in clear text.
 - Open the admin by a host name other than the public one. A browser that received `Strict-Transport-Security` from the public site asks for HTTPS on every port of that name.
 
+### Bot check on the login
+
+The login can ask [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) to tell people from bots. It is off by default. To turn it on, create a widget in Cloudflare for the host name where you open the admin, and set both keys:
+
+| Variable | Value |
+|---|---|
+| `ELABEL_TURNSTILE_SITE_KEY` | The site key, which is public |
+| `ELABEL_TURNSTILE_SECRET_KEY` | The secret key. Keep it in the `.env` file, as the passwords |
+
+- With only one of them the app does not start.
+- The server must reach `challenges.cloudflare.com`. When Cloudflare does not answer, nobody can sign in and the log says why; to sign in meanwhile, remove both keys and restart.
+- Only the login page loads the widget. The labels still load nothing from other companies.
+
+Every failed login is logged as a warning with the address it came from, never with the name that was typed.
+
 ## 🙋 Contributing
 
 Contributions are welcome! Please read our [contributing guidelines](https://github.com/filipecarneiro/ELabel/blob/main/CONTRIBUTING.md) before getting started.

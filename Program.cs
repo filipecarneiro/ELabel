@@ -3,6 +3,7 @@ using ELabel.Extensions;
 using ELabel.Localization;
 using ELabel.Middleware;
 using ELabel.Models;
+using ELabel.Turnstile;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
@@ -35,6 +36,7 @@ builder.AddAdminPort();
 
 builder.Services.AddELabelIdentity();
 builder.Services.AddLoginRateLimiter();
+builder.Services.AddTurnstile(builder.Configuration);
 builder.Services.AddHealthChecks().AddCheck<DatabaseHealthCheck>("database");
 
 // Only the scaffolded Login and Logout pages exist: the default Identity UI would expose Register to anyone.

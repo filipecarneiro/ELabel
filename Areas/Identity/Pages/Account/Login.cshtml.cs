@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication;
 using ELabel.Data;
 using ELabel.Extensions;
+using ELabel.Turnstile;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -24,11 +25,13 @@ namespace ELabel.Areas.Identity.Pages.Account
     public class LoginModel : PageModel
     {
         private readonly SignInManager<IdentityUser> _signInManager;
+        private readonly TurnstileVerifier _turnstile;
         private readonly ILogger<LoginModel> _logger;
 
-        public LoginModel(SignInManager<IdentityUser> signInManager, ILogger<LoginModel> logger)
+        public LoginModel(SignInManager<IdentityUser> signInManager, TurnstileVerifier turnstile, ILogger<LoginModel> logger)
         {
             _signInManager = signInManager;
+            _turnstile = turnstile;
             _logger = logger;
         }
 
@@ -38,6 +41,9 @@ namespace ELabel.Areas.Identity.Pages.Account
         /// </summary>
         [BindProperty]
         public InputModel Input { get; set; }
+
+        [BindProperty(Name = TurnstileVerifier.TokenField)]
+        public string TurnstileToken { get; set; }
 
         /// <summary>
         ///     This API supports the ASP.NET Core Identity default UI infrastructure and is not intended to be used
@@ -108,6 +114,10 @@ namespace ELabel.Areas.Identity.Pages.Account
 
             if (ModelState.IsValid)
             {
+                // Before the password, so a bot that fails the check cannot lock the account.
+                if (!await PassesTurnstileAsync())
+                    return Page();
+
                 var result = await _signInManager.PasswordSignInAsync(Input.Username, Input.Password, Input.RememberMe, lockoutOnFailure: true);
                 if (result.Succeeded)
                 {
@@ -131,6 +141,25 @@ namespace ELabel.Areas.Identity.Pages.Account
 
             // If we got this far, something failed, redisplay form
             return Page();
+        }
+
+        private async Task<bool> PassesTurnstileAsync()
+        {
+            switch (await _turnstile.VerifyAsync(TurnstileToken, HttpContext.RequestAborted))
+            {
+                case TurnstileOutcome.Passed:
+                    return true;
+
+                case TurnstileOutcome.Refused:
+                    LogFailure("the Turnstile check was not passed");
+                    ModelState.AddModelError(string.Empty, "Complete the verification below and try again.");
+                    return false;
+
+                default:
+                    LogFailure("Turnstile is not available");
+                    ModelState.AddModelError(string.Empty, "The verification service is not available. Try again later.");
+                    return false;
+            }
         }
 
         // Never the username: people type their password there by mistake, and an attacker chooses the text.
